@@ -1,0 +1,39 @@
+// One list of missed words, shared by the Mandarin games that are served from the same site.
+// Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
+const Shared = (() => {
+  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run' };
+  const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  function read() {
+    const out = { words: Object.create(null), days: {} };
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (const [hz, w] of Object.entries(o.words || {})) if (w && w.n > 0 && typeof w.py === 'string' && typeof w.en === 'string' && NAMES[w.from]) out.words[hz] = { n: Math.min(9, w.n), py: w.py, en: w.en, from: w.from, at: +w.at || 0, seen: w.seen && typeof w.seen === 'object' ? w.seen : {} };
+      for (const [d, list] of Object.entries(o.days || {})) if (Array.isArray(list)) out.days[d] = list.filter(g => NAMES[g]);
+    } catch (e) {}
+    return out;
+  }
+  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  // ok: true = right, false = missed, null = seen but not judged. Right answers in any game clear a word.
+  function note(game, word, ok) {
+    const o = read(), now = Date.now(); let w = o.words[word.hz];
+    if (!w) { if (ok !== false) return; w = o.words[word.hz] = { n: 0, seen: {} }; }
+    if (ok === false) Object.assign(w, { n: Math.min(9, w.n + 2), py: word.py, en: word.en, from: game, at: now });
+    else if (ok) w.n--;
+    w.seen[game] = now;
+    if (w.n < 1) delete o.words[word.hz];
+    write(o);
+  }
+  // Extra weight for words last missed in a different game. Takes one snapshot, so call it once per round.
+  function boost(game) { const { words } = read(); return hz => { const w = words[hz]; return w && w.from !== game ? Math.min(6, w.n) : 0; }; }
+  // Words missed in another game since this one last asked them, at most once a day. Returns that game's name.
+  function wanted(game) {
+    const { words } = read(), today = day();
+    return hz => { const w = words[hz], seen = w && +w.seen[game] || 0; return w && w.from !== game && w.at > seen && (!seen || day(new Date(seen)) < today) ? NAMES[w.from] : ''; };
+  }
+  function done(game) {
+    const o = read(), list = o.days[day()] || (o.days[day()] = []); if (!list.includes(game)) list.push(game); write(o);
+    try { if (parent !== window) parent.postMessage({ mandarinDone: game }, '*'); } catch (e) {}
+  }
+  return { KEY, NAMES, day, read, write, note, boost, wanted, done };
+})();
+if (typeof module !== 'undefined') module.exports = Shared;

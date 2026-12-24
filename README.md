@@ -4,6 +4,8 @@
 
 A Mandarin tone game for beginners. Hear a word, pick its tone, then say it and see the shape of your voice drawn over the target.
 
+Words you miss here also come up more in the other Mandarin games on this site ([Say It First](https://0xroshii.github.io/say-it-first/), [Tone Trainer](https://0xroshii.github.io/tone-trainer/), [Delivery Run](https://0xroshii.github.io/delivery-run/)), through a list kept only in your browser.
+
 ## Highlights
 - **Mix-ups:** nine pairs that beginners confuse, such as jiā / jiǎn, sì / shí and liù / jiǔ.
 - **One syllable** and **two syllables:** pick the tone for each. Words you miss come up more often.

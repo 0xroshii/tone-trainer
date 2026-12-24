@@ -145,6 +145,46 @@ function fits(tone, sh) {
 }
 if (typeof module !== 'undefined') module.exports = { pitchTrack, contour, shape, fits };
 </script>
+<script>// One list of missed words, shared by the Mandarin games that are served from the same site.
+// Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
+const Shared = (() => {
+  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run' };
+  const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  function read() {
+    const out = { words: Object.create(null), days: {} };
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (const [hz, w] of Object.entries(o.words || {})) if (w && w.n > 0 && typeof w.py === 'string' && typeof w.en === 'string' && NAMES[w.from]) out.words[hz] = { n: Math.min(9, w.n), py: w.py, en: w.en, from: w.from, at: +w.at || 0, seen: w.seen && typeof w.seen === 'object' ? w.seen : {} };
+      for (const [d, list] of Object.entries(o.days || {})) if (Array.isArray(list)) out.days[d] = list.filter(g => NAMES[g]);
+    } catch (e) {}
+    return out;
+  }
+  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  // ok: true = right, false = missed, null = seen but not judged. Right answers in any game clear a word.
+  function note(game, word, ok) {
+    const o = read(), now = Date.now(); let w = o.words[word.hz];
+    if (!w) { if (ok !== false) return; w = o.words[word.hz] = { n: 0, seen: {} }; }
+    if (ok === false) Object.assign(w, { n: Math.min(9, w.n + 2), py: word.py, en: word.en, from: game, at: now });
+    else if (ok) w.n--;
+    w.seen[game] = now;
+    if (w.n < 1) delete o.words[word.hz];
+    write(o);
+  }
+  // Extra weight for words last missed in a different game. Takes one snapshot, so call it once per round.
+  function boost(game) { const { words } = read(); return hz => { const w = words[hz]; return w && w.from !== game ? Math.min(6, w.n) : 0; }; }
+  // Words missed in another game since this one last asked them, at most once a day. Returns that game's name.
+  function wanted(game) {
+    const { words } = read(), today = day();
+    return hz => { const w = words[hz], seen = w && +w.seen[game] || 0; return w && w.from !== game && w.at > seen && (!seen || day(new Date(seen)) < today) ? NAMES[w.from] : ''; };
+  }
+  function done(game) {
+    const o = read(), list = o.days[day()] || (o.days[day()] = []); if (!list.includes(game)) list.push(game); write(o);
+    try { if (parent !== window) parent.postMessage({ mandarinDone: game }, '*'); } catch (e) {}
+  }
+  return { KEY, NAMES, day, read, write, note, boost, wanted, done };
+})();
+if (typeof module !== 'undefined') module.exports = Shared;
+</script>
 <script>{
 const $app = document.getElementById('app'), KEY = 'tone-trainer.v1', ROUND = 10;
 const NAME = ['light', 'high', 'rising', 'low', 'falling'];
@@ -271,10 +311,10 @@ function home() {
   on('go', b => begin(b.dataset.mode)); on('copy', copy);
 }
 function begin(mode) {
-  const left = POOL[mode].slice(), queue = [];
+  const left = POOL[mode].slice(), queue = [], more = Shared.boost('tone-trainer');
   while (queue.length < ROUND) {
     if (!left.length) left.push(...POOL[mode].filter(p => p !== queue[queue.length - 1]));
-    const wt = p => S.weight[p.id] || p.start; let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
+    const wt = p => (S.weight[p.id] || p.start) + Math.max(...(p.pair ? [p.pair.a, p.pair.b] : [p.word]).map(w => more(w.hz))); let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
     while (i < left.length - 1 && (x -= wt(left[i])) > 0) i++;
     queue.push(left.splice(i, 1)[0]);
   }
@@ -288,6 +328,7 @@ function answer(ok, picked) {
   const w = R.word; R.done = true; R.ok = ok; if (ok) R.right++; else R.missed.push(w);
   S.weight[R.q.id] = Math.max(1, Math.min(8, (S.weight[R.q.id] || R.q.start) + (ok ? -1 : 2))); tally(S.modes, R.mode, ok);
   if (picked) w.t.forEach((t, i) => { tally(S.tones, t, t === picked[i]); if (t !== picked[i]) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
+  Shared.note('tone-trainer', { hz: w.hz, py: flat(w), en: w.en }, ok);
   save(); draw(); scrollTo(0, 0); document.getElementById('live').textContent = `${ok ? 'Right' : 'Not quite'}. ${flat(w)}, ${w.en}`;
 }
 function next() { hush(); R.n++; if (R.n < ROUND) ask(); else finish(); }
@@ -319,7 +360,7 @@ function draw() {
   on('tone', b => { if (R.done) return; R.picks[+b.dataset.i] = +b.dataset.n; if (w.t.every((_, i) => R.picks[i] !== undefined)) answer(w.t.every((t, i) => t === R.picks[i]), R.picks.slice()); else draw(); });
 }
 function finish() {
-  const { right, missed, mode } = R; cancelRec(); dropTake(); R = null; S.rounds++; save();
+  const { right, missed, mode } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
   $app.innerHTML = `<h1>${right} of ${ROUND}</h1><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
   ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${flat(w)}<small>${w.en}</small></span><span>${w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
   <button class="main" data-act="again">Another round</button><button data-act="home">Finish</button>`;

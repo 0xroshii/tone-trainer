@@ -124,10 +124,10 @@ function home() {
   on('go', b => begin(b.dataset.mode)); on('copy', copy);
 }
 function begin(mode) {
-  const left = POOL[mode].slice(), queue = [];
+  const left = POOL[mode].slice(), queue = [], more = Shared.boost('tone-trainer');
   while (queue.length < ROUND) {
     if (!left.length) left.push(...POOL[mode].filter(p => p !== queue[queue.length - 1]));
-    const wt = p => S.weight[p.id] || p.start; let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
+    const wt = p => (S.weight[p.id] || p.start) + Math.max(...(p.pair ? [p.pair.a, p.pair.b] : [p.word]).map(w => more(w.hz))); let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
     while (i < left.length - 1 && (x -= wt(left[i])) > 0) i++;
     queue.push(left.splice(i, 1)[0]);
   }
@@ -141,6 +141,7 @@ function answer(ok, picked) {
   const w = R.word; R.done = true; R.ok = ok; if (ok) R.right++; else R.missed.push(w);
   S.weight[R.q.id] = Math.max(1, Math.min(8, (S.weight[R.q.id] || R.q.start) + (ok ? -1 : 2))); tally(S.modes, R.mode, ok);
   if (picked) w.t.forEach((t, i) => { tally(S.tones, t, t === picked[i]); if (t !== picked[i]) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
+  Shared.note('tone-trainer', { hz: w.hz, py: flat(w), en: w.en }, ok);
   save(); draw(); scrollTo(0, 0); document.getElementById('live').textContent = `${ok ? 'Right' : 'Not quite'}. ${flat(w)}, ${w.en}`;
 }
 function next() { hush(); R.n++; if (R.n < ROUND) ask(); else finish(); }
@@ -172,7 +173,7 @@ function draw() {
   on('tone', b => { if (R.done) return; R.picks[+b.dataset.i] = +b.dataset.n; if (w.t.every((_, i) => R.picks[i] !== undefined)) answer(w.t.every((t, i) => t === R.picks[i]), R.picks.slice()); else draw(); });
 }
 function finish() {
-  const { right, missed, mode } = R; cancelRec(); dropTake(); R = null; S.rounds++; save();
+  const { right, missed, mode } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
   $app.innerHTML = `<h1>${right} of ${ROUND}</h1><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
   ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${flat(w)}<small>${w.en}</small></span><span>${w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
   <button class="main" data-act="again">Another round</button><button data-act="home">Finish</button>`;
