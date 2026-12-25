@@ -249,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = { pitchTrack, contour, shape
 <script>// One list of missed words, shared by the Mandarin games that are served from the same site.
 // Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
 const Shared = (() => {
-  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run' };
+  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
   const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   function read() {
     const out = { words: Object.create(null), days: {} };

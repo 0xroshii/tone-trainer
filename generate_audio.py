@@ -17,7 +17,7 @@ OUT = ROOT / 'audio'
 VOICES = ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural']   # female, male
 RATES = ['+0%', '-25%']                                   # normal, slow
 LIMIT = 6
-FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or '/Users/lucy/.hermes/tools/ffmpeg-9.0.1-darwin-arm64/ffmpeg'
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or str(Path.home() / '.hermes/tools/ffmpeg-9.0.1-darwin-arm64/ffmpeg')
 TRIM = ('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse,'
         'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.09,areverse')
 
