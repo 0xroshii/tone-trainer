@@ -44,6 +44,9 @@ button:disabled{opacity:1;cursor:default}
 .rec{animation:p 1.1s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 8px #c4204f44}}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details{display:block}
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}li:first-child{border:0}
+u{text-decoration:none;background:var(--sun);border-radius:8px;padding:0 4px}
+.grid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:5px;align-items:center;text-align:center}.grid button{padding:2px 0;min-height:52px;font-size:16px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}.grid small{font-weight:500;font-size:12px;color:var(--soft)}
+.grid .weak{background:#f8d3cb;border-color:var(--bad)}.grid .fair{background:#fbeec2}.grid .strong{background:#cfeccf;border-color:var(--good)}.grid button[aria-pressed=true]{outline:3px solid var(--ink)}
 textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 @media(prefers-reduced-motion:reduce){.rec{animation:none}}
 </style>
@@ -51,18 +54,67 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 <body>
 <main id="app"></main>
 <div id="live" aria-live="polite" style="position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<script>// t = the tone you hear on each syllable (0 is light). "." joins the syllables of one word.
-const w = (hz, py, t, en) => ({ id: hz, hz, py, t: String(t).split('').map(Number), en });
+<script>const CLIPS = {"一下":["d81b2bf5dcec.mp3","d853205fad21.mp3","564984563a78.mp3","027e37450ce5.mp3"],"一个":["04b0695f9e2b.mp3","5761642a8dfe.mp3","6d54926790ab.mp3","56fc78f4c057.mp3"],"一块":["53c122e9c70b.mp3","d76e5981d5c9.mp3","0dc016278718.mp3","5aa22841d9de.mp3"],"一天":["93ae8eddbfc3.mp3","c955a40f496f.mp3","76194e99d7cf.mp3","3d5c4af86853.mp3"],"一年":["bb2cd87b8465.mp3","e56ae9fff2e5.mp3","233cb2151568.mp3","470c4c8db8d2.mp3"],"一杯":["df25808e9caa.mp3","261cd7eb797f.mp3","bb72c28db324.mp3","0425db7d4e7b.mp3"],"一样":["cfde66c0eb4e.mp3","d63767aa74cb.mp3","8467e2932ddf.mp3","dbf2276aaa29.mp3"],"一点儿":["0081c1f99437.mp3","cb7b7e405af2.mp3","204d5897070d.mp3","aeda3de18203.mp3"],"一百":["40ca66a6b9ba.mp3","07874139892e.mp3","acdf424f3735.mp3","ab438c046168.mp3"],"一起":["e2df5b637861.mp3","5c8fed822ffe.mp3","a42098a8ff3c.mp3","536388d9c3c8.mp3"],"七":["7d738dbea370.mp3","ed888fae2fdd.mp3","73505afc2181.mp3","713aee67a5a2.mp3"],"三":["04d597ccb4ea.mp3","d7fdd7cdc962.mp3","905f71cd79fe.mp3","89e2cfa4d2f5.mp3"],"上学":["886a8639342f.mp3","6900f9f57f39.mp3","3309169491e1.mp3","6783e28d0adb.mp3"],"下午":["dca9cca9a0b7.mp3","4dcf661cc5a9.mp3","108b0e78ecc6.mp3","45e96fc763e7.mp3"],"不喜欢":["26e8aa929310.mp3","c56d237632af.mp3","60916f02af66.mp3","3727e9dd31cc.mp3"],"不喝":["638b7b18a715.mp3","67c5e49f3c8b.mp3","8618f141a257.mp3","317d94adb43f.mp3"],"不好":["15b8f2bf85a0.mp3","f479508ed4dd.mp3","f19d2f9404be.mp3","6451fc74c6c3.mp3"],"不客气":["68ea9a6c3a65.mp3","3c716a59b5bc.mp3","f3401c0bb67e.mp3","c8092aadfe5c.mp3"],"不对":["fa4a07bfdf0b.mp3","f9a2b4d1c525.mp3","b8180cf32ee7.mp3","16d02b61a281.mp3"],"不忙":["92282f514afe.mp3","b07298595b29.mp3","8b75738ebd6a.mp3","27cbc779e8ef.mp3"],"不是":["479741de59e7.mp3","23f0f7810419.mp3","3f5e96854f6c.mp3","94de18d40324.mp3"],"不要":["8184814b82a1.mp3","629d6b642121.mp3","19a1cc43e0e0.mp3","890a84d47b17.mp3"],"不错":["332c3c081ff2.mp3","013db017473b.mp3","8b4380c384dc.mp3","7788372d0f22.mp3"],"东西":["468c12cc7842.mp3","98f4918419e2.mp3","22a9f4c37548.mp3","48edd544de86.mp3"],"两":["0c91895ab24e.mp3","7e0c2745ff69.mp3","8bb7fd1a4f1c.mp3","65d54f5f3ef6.mp3"],"中国":["9a085336e7af.mp3","5a518d4eda60.mp3","4e5b7241bf30.mp3","e1171f339379.mp3"],"九":["fb770aff8bf4.mp3","775e032d5424.mp3","56b15b0407d5.mp3","69d7668b0174.mp3"],"书":["b0d2c6df7c8e.mp3","a6a65dfdfe6f.mp3","082ca1ef5b8e.mp3","879378c3814d.mp3"],"买":["877d093bf3c4.mp3","e24469ba51a5.mp3","aad26c7e14e9.mp3","829c66ea09fd.mp3"],"二":["4089c1e626c9.mp3","6c408fda1163.mp3","4c658434bfdc.mp3","96279a526f56.mp3"],"五":["72225d699db1.mp3","7a188dd62cb6.mp3","8d175e196198.mp3","d25065fbb30d.mp3"],"交易":["270317bdfa32.mp3","89db527a5c14.mp3","6b4e55509fb6.mp3","bb8ab638a3ef.mp3"],"人":["cf5b7092ca81.mp3","cc46a489b729.mp3","b8e4896bb2a7.mp3","7c5c9e84d172.mp3"],"今天":["021e7483827a.mp3","51b4ed255d65.mp3","e32465c91442.mp3","f1e99c9d057c.mp3"],"今年":["b9e2657ae4ae.mp3","44e87459529f.mp3","56f24b937839.mp3","8ced68c5c434.mp3"],"你":["7b4ffc5cd2e1.mp3","89d693d7fab5.mp3","cd101e19509a.mp3","e73ea2d8e6bc.mp3"],"你们":["a724614bedb6.mp3","95c157e829ac.mp3","cc85f4084426.mp3","b64b0d1d2f40.mp3"],"你好":["d14638e97f7e.mp3","f11004d3464f.mp3","d41ee10a9e8f.mp3","dde8d62a0d51.mp3"],"八":["547efa8977b6.mp3","43484011cefc.mp3","b69668da2792.mp3","7e62b5f6b3b7.mp3"],"六":["9eb5f35aa733.mp3","6c082a8e9d04.mp3","4b5252f62d97.mp3","e0d96a269733.mp3"],"再见":["06be779fdfa9.mp3","307e9e8ad7fc.mp3","52e9a8acf1fe.mp3","8133cd3bfde4.mp3"],"冷":["e2fef8dd7d38.mp3","ffb12de708af.mp3","479277ee3bb8.mp3","3e891acf3e1a.mp3"],"减":["8a3df8cb21b7.mp3","6175a0c62763.mp3","38563c7a98a4.mp3","854c16936f4e.mp3"],"加":["639dd260c040.mp3","98c1f467e7c8.mp3","73ba3f89c86c.mp3","7e3927b9ae2f.mp3"],"医院":["2753c83390e4.mp3","23159ac57edb.mp3","42250a42a86a.mp3","e4695e73adab.mp3"],"十":["9606465b5b43.mp3","7a3cfdab288b.mp3","1b12dd74824a.mp3","a5652488b4d6.mp3"],"十一":["75dafb25e465.mp3","731e0b243f49.mp3","270d84a7396f.mp3","3e72aec9b7f7.mp3"],"十四":["babdeda64358.mp3","0b9ff4b2b023.mp3","ee6f53e47180.mp3","4045fbceffd4.mp3"],"卖":["a5e756e82f47.mp3","b4441107dd4d.mp3","a6363cbc22d2.mp3","709b5aae917e.mp3"],"去":["7292872e1416.mp3","04394713e01d.mp3","3c2406e7ec49.mp3","d66c711a8564.mp3"],"可乐":["feaf5c93f95f.mp3","21f88dc40055.mp3","724c0f5ff404.mp3","2172c687a214.mp3"],"可以":["d5dc55643780.mp3","974a86269bcb.mp3","c71386542717.mp3","957afaa65cde.mp3"],"吃":["d25fe5a7723f.mp3","a60b89896681.mp3","dfc5f1f4a4a0.mp3","e4b707bd3e53.mp3"],"同学":["00db7e4e5ad7.mp3","b8b675059ade.mp3","b8902dbe7050.mp3","a336c1863fa6.mp3"],"名字":["ac2a92af0a46.mp3","05fd862e100d.mp3","7e1e561d10b8.mp3","3f5bcfad6b95.mp3"],"咖啡":["707d66388b3d.mp3","c0a2891513b2.mp3","293e65bccbf6.mp3","5057bc94456c.mp3"],"哪儿":["ec78aa7a55a5.mp3","e160455ffadb.mp3","4c96b6f042e4.mp3","1ba3d88a4a44.mp3"],"喜欢":["36caa077a121.mp3","5fbaa74d0caf.mp3","9249139f25e6.mp3","0682ff6b5599.mp3"],"喝":["9377fc0625af.mp3","4ec84a8c803c.mp3","9248c9704227.mp3","ff4733bddba4.mp3"],"喝水":["e21fe7960fdb.mp3","d8285c0fa52b.mp3","75904df23bb6.mp3","ef97468d5457.mp3"],"四":["48b572dfc103.mp3","1882a99edcf3.mp3","833675ec01e8.mp3","056574bf1b05.mp3"],"四十":["842286a4e213.mp3","31e78bb5ff15.mp3","8665c4dd0730.mp3","701f1206fe62.mp3"],"坐":["e70a08885e56.mp3","761b64164a89.mp3","a6d9ebe89b98.mp3","708bf8bbd76d.mp3"],"大":["8874df30f68b.mp3","d53dc252d3c8.mp3","082f3af06d0d.mp3","a2cef3d936e4.mp3"],"大学":["e1b2b934a28b.mp3","31e567ce11f9.mp3","bfceadb342bd.mp3","ffc4ea0d64c6.mp3"],"大家":["65dfcecde584.mp3","1cb142fe5a60.mp3","f2a5833c5b8f.mp3","b8fa3e4b3445.mp3"],"女儿":["1ed6aa2ee9e2.mp3","79e631be0126.mp3","59bb400f41b3.mp3","654e7d5f225d.mp3"],"好吃":["05b9dd38c8cb.mp3","a60c4510ddb1.mp3","a9ad1fc0f621.mp3","5fbe1af6ff97.mp3"],"妈妈":["b8e9a0e90b08.mp3","9ec813c19766.mp3","139f29e1a4b8.mp3","f8ee5bb1c986.mp3"],"学习":["d9086ff07412.mp3","c17b19ded601.mp3","4b295cf07895.mp3","e2a88c959cb5.mp3"],"学校":["00877291b066.mp3","daf421ed3692.mp3","019277ff8a0f.mp3","c3bc642bfd5d.mp3"],"小时":["11bd8dd6697c.mp3","5ea4b60fc856.mp3","3d05bbf7313e.mp3","873be43b98e3.mp3"],"开始":["a72958d65e99.mp3","f5702e11a2b6.mp3","7b0e333b9575.mp3","0bf7afeacc1b.mp3"],"弟弟":["85ca021f953b.mp3","f35c4243deaa.mp3","d49a7c7d322c.mp3","daf656f67caa.mp3"],"很可爱":["d0db8cd6cb4d.mp3","8fe3c1db4d8b.mp3","5c5da315c88a.mp3","5404ba3eb126.mp3"],"很多猫":["7b7abc76f929.mp3","967e74edf6e3.mp3","a81c5d03898c.mp3","4ae95692ebbe.mp3"],"很好":["2227051d5b70.mp3","91c591e03e39.mp3","f47844d7af31.mp3","2967343781e0.mp3"],"很忙":["aa399a0659a8.mp3","eb07e5c50156.mp3","ede959f096da.mp3","bdb7bdf9cff9.mp3"],"忙":["4edd3d69f84f.mp3","10560e9e0b55.mp3","ae4bf8a99408.mp3","3624f4895716.mp3"],"我":["5579236387ff.mp3","7236ebf88bf4.mp3","daea19a65e8e.mp3","7c0561918fcb.mp3"],"房间":["4c4c718f6ed3.mp3","11e3cb419279.mp3","b723636b6601.mp3","ff23b6287978.mp3"],"手表":["2b5adf769c33.mp3","1cd5299b3a6a.mp3","05338890badd.mp3","9e47c9a501c6.mp3"],"日内":["7afc40ab3aea.mp3","3b16aa853254.mp3","a039c7fc1da9.mp3","a0c3089e8a30.mp3"],"日内交易":["9c9a4ef5a309.mp3","a8ef74f8d2b7.mp3","f5358dd6b34f.mp3","632bb09ec8f6.mp3"],"明天":["9453f4a43315.mp3","a47756a9571c.mp3","d17eaf008dde.mp3","6d97a7e5ccee.mp3"],"昨天":["e616a56598d8.mp3","a73e13aff3f4.mp3","396033f1697d.mp3","dd2d09f2bc53.mp3"],"有点儿":["25927a007ad3.mp3","0e1ec6260ea5.mp3","2ce485eb52fd.mp3","e9066b4ec987.mp3"],"朋友":["3ec5da09902a.mp3","ce235fdf464c.mp3","4aaf91a0cd00.mp3","10b293492dcc.mp3"],"来":["a4d4d1591d50.mp3","56e66b8e9011.mp3","e6963bc26e67.mp3","f747768c0f48.mp3"],"杯":["f6083ee5efc3.mp3","6ff525ca45f5.mp3","a2b45a258e96.mp3","053b1e73012c.mp3"],"杯子":["0f30f3b100ba.mp3","67b4ae788ff6.mp3","6fcbd7151999.mp3","bcf61fd7580b.mp3"],"椅子":["99b66330c6f3.mp3","8c6c7c393511.mp3","c0a184c005aa.mp3","57d9afb7f5b3.mp3"],"欢迎":["41d1fbe6fbc5.mp3","2b913172bcd3.mp3","5a4971380c82.mp3","3fa0050e19cb.mp3"],"每天":["56e766952083.mp3","c6d658cb8884.mp3","40b363f613cb.mp3","17cbf187292f.mp3"],"气泡水":["b6245b128ecd.mp3","bb29f94d20ef.mp3","c81a0e09684d.mp3","d01a3fe46a06.mp3"],"水":["d84ba48d5355.mp3","a499b9d86366.mp3","6293e811edd5.mp3","15b27a8459d6.mp3"],"水果":["743734c3a5ef.mp3","fe33ee8eabb3.mp3","ba476870cec3.mp3","863f20b3d433.mp3"],"汉语":["deaa4be4aefb.mp3","a9acb6353731.mp3","9d98d40514e3.mp3","a7882d91a0d5.mp3"],"汽水":["3919cdae3375.mp3","4e3d154ceef6.mp3","401b1d9e2579.mp3","fba0de0f587b.mp3"],"汽车":["18b886a4758d.mp3","d24e859dbfe9.mp3","0abf5d9ca5b7.mp3","3005000864c1.mp3"],"没有":["aacafd302b08.mp3","ca93a9801b05.mp3","c1285d5fca12.mp3","3ccf034ea9ea.mp3"],"炒股":["6fcbc779438d.mp3","db6c01171eab.mp3","85a2bb166363.mp3","bd475d423183.mp3"],"热":["4771476d77b9.mp3","b869c9c628f8.mp3","23dfe0ceee1d.mp3","790e6c32d589.mp3"],"爷爷":["32dd45c464a4.mp3","8ab151cd7a14.mp3","7176edf5cf5e.mp3","714f4007517f.mp3"],"爸爸":["b42020e96635.mp3","5e6236f0112f.mp3","036eab8747ab.mp3","fc9b08403e45.mp3"],"牛奶":["c76f155b386a.mp3","fec7164b22bf.mp3","1780f81f69e2.mp3","f144f19135ac.mp3"],"狗":["5f75f87e8d09.mp3","dc4b33154c67.mp3","a6bb134849a3.mp3","0cfd741d3cac.mp3"],"猫":["60088590e7a5.mp3","32269120ee02.mp3","42c101350754.mp3","ed71e3be152a.mp3"],"现在":["8e5e612ff0d8.mp3","c155d590ed09.mp3","2184179062e4.mp3","9729b2ea5d9d.mp3"],"白色":["7b24f768ca13.mp3","b566f207395a.mp3","cbf5489c1425.mp3","101b937a91cf.mp3"],"百":["984c503b192f.mp3","29455843fb25.mp3","97daa6724681.mp3","e7328f0f3d28.mp3"],"睡":["92f5413a753c.mp3","a3d18726fad1.mp3","9d489886262d.mp3","814048e01cbf.mp3"],"知道":["f3f259c133a8.mp3","ce458978231d.mp3","791f2bb98deb.mp3","916848dd7ac9.mp3"],"第一":["3363983f5f6b.mp3","1ae430b976d6.mp3","c74afb0e7686.mp3","0905e245cc02.mp3"],"米饭":["e62ff32b7fae.mp3","08dd0c128f20.mp3","71808a290239.mp3","a861f32e747c.mp3"],"美国":["30c514e50990.mp3","f352b4daafef.mp3","395f30ea141d.mp3","3248df3db3ea.mp3"],"老师":["08d8cd76e0fa.mp3","a51d3b9bfba3.mp3","61dd82ba94d6.mp3","bc5ff9b921a5.mp3"],"考试":["e5630500f887.mp3","c4b8200249a2.mp3","33518a166dba.mp3","c3af28b0e9fe.mp3"],"苏打水":["b44e0bcd376a.mp3","dc72ad13c3ea.mp3","7a196e9cc8c8.mp3","487eef336a05.mp3"],"苹果":["10c049652481.mp3","e9db4d791acb.mp3","68734cc192b1.mp3","623e3b3aa16d.mp3"],"茶":["5b0920b9b0fe.mp3","dc24c035aff3.mp3","99f84fce74c4.mp3","967f833fef30.mp3"],"菜":["ebdfc2554bfe.mp3","61c343c74d14.mp3","a18a426a1d1c.mp3","dbe483dcbca8.mp3"],"读":["a71be8eb1a7a.mp3","e3127bfcf89a.mp3","0ab985e3af42.mp3","81f77cb787a1.mp3"],"谢谢":["c556c01ed743.mp3","e63c325cd8f6.mp3","1fcb12ca4cbd.mp3","4eb41a55f9ee.mp3"],"贵":["954f845b1383.mp3","ddb6c31d11c3.mp3","5b573e461ce4.mp3","e5821dad1369.mp3"],"身体":["9d6109412deb.mp3","12968fbd9338.mp3","73c743a53c18.mp3","3c7146f5e970.mp3"],"车":["efb0a5ee11e8.mp3","60bf3e28a144.mp3","b2833fe67549.mp3","4aacb7a81568.mp3"],"这只猫":["d554be2c7788.mp3","9ffbd3b7a82a.mp3","4625a0482087.mp3","dba81c7741b5.mp3"],"迟到":["b40d3ea878b0.mp3","f51cebdbb05c.mp3","8147c03d21a3.mp3","d71882d4d9b5.mp3"],"那儿":["aedb529dbe92.mp3","479b65e32747.mp3","0e5abf4f490d.mp3","dabffbe4def4.mp3"],"那只猫":["aeb4947d9569.mp3","42b4577482fd.mp3","91fd10a33e2d.mp3","e09f8db52891.mp3"],"钱":["712943578810.mp3","0e9a3b2cd429.mp3","2e98b20b3aeb.mp3","e0654a80f3d2.mp3"],"银行":["3b5ce4277e49.mp3","2394c895130a.mp3","1c3a04d68bb2.mp3","e4641b4c9c43.mp3"],"问题":["ae8dfe267339.mp3","3e5f42fcd7c1.mp3","af0cad9be00a.mp3","50c493f9e33d.mp3"],"零":["51f298cfdbca.mp3","1919777a6c19.mp3","6b2b8ba141b1.mp3","2d5281455b87.mp3"],"面包":["da22696c40e6.mp3","0c67df3ed83e.mp3","99731f0b24a0.mp3","0470081461b9.mp3"],"飞机":["30f4d11c2bea.mp3","2c30186ab2c4.mp3","061b8fb21b3b.mp3","a0fc1f23ba75.mp3"],"高兴":["25b97a306e6d.mp3","3b8bd54c4ea7.mp3","67c3d76e99a3.mp3","4a05262d0d29.mp3"]};</script>
+<script>// Plays recorded Mandarin clips (audio/<hash>.mp3) and falls back to the device voice.
+// CLIPS maps the exact text of a clip to [normal female, normal male, slow female, slow male].
+// build.py fills CLIPS for index.html; the one-file offline build gets {} and always uses the device voice.
+// Both Mandarin games carry an identical copy of this file.
+const Clips = (() => {
+  const list = typeof CLIPS === 'object' && CLIPS ? CLIPS : {}, LATE = 2500;
+  let el = null, run = 0, timer = 0;
+  const any = Object.keys(list).length > 0;
+  const has = parts => parts.length > 0 && parts.every(p => Array.isArray(list[p]));
+  function stop() {
+    run++; clearTimeout(timer);
+    if (el) { el.onended = el.onerror = el.onplaying = null; try { el.pause(); } catch (e) {} }
+  }
+  // parts: clip texts in order. who: 0 female, 1 male. Calls fallback() at most once if a clip cannot play.
+  // Returns false straight away when there is no clip, so the caller can use the device voice.
+  function play(text, parts, slow, who, fallback) {
+    stop();
+    if (!any || !has(parts) || typeof Audio === 'undefined') return false;
+    const mine = run; let i = 0;
+    if (!el) { el = new Audio(); el.preload = 'auto'; }
+    const fail = () => { if (mine !== run) return; stop(); fallback(); };
+    const one = () => {
+      if (mine !== run) return;
+      clearTimeout(timer); timer = setTimeout(fail, LATE);
+      el.onplaying = () => { if (mine === run) clearTimeout(timer); };
+      el.onended = () => { if (mine === run && ++i < parts.length) setTimeout(one, 60); };
+      el.onerror = fail;
+      el.dataset.say = text; el.src = 'audio/' + list[parts[i]][(slow ? 2 : 0) + (who ? 1 : 0)];
+      try { const p = el.play(); if (p && p.catch) p.catch(fail); } catch (e) { fail(); }
+    };
+    one(); return true;
+  }
+  return { any, has, play, stop };
+})();
+</script>
+<script>// t = the tone you hear on each syllable (0 is light). "." joins the syllables of one word, a space separates words.
+// b = the written tones, only when they differ from what you hear (third tone before third tone, 一, 不).
+const w = (hz, py, t, en, b) => ({ id: hz, hz, py, t: String(t).split('').map(Number), en, ...(b ? { b: String(b).split('').map(Number) } : {}) });
+// hot: an active trap in Roshi's mistakes list, so it starts heavier.
 const PAIRS = [
- { a: w('加','jiā',1,'plus'), b: w('减','jiǎn',3,'minus'), tip: 'Plus stays high. Minus drops low and ends on an n.' },
- { a: w('四','sì',4,'four'), b: w('十','shí',2,'ten'), tip: 'Four falls. Ten rises.' },
- { a: w('六','liù',4,'six'), b: w('九','jiǔ',3,'nine'), tip: 'Six falls fast. Nine sits low.' },
- { a: w('杯','bēi',1,'cup'), b: w('百','bǎi',3,'hundred'), tip: 'Cup stays high, like “bay”. Hundred is low, like “bye”.' },
+ { hot: 1, a: w('加','jiā',1,'plus'), b: w('减','jiǎn',3,'minus'), tip: 'Plus stays high. Minus drops low and ends on an n.' },
+ { hot: 1, a: w('四','sì',4,'four'), b: w('十','shí',2,'ten'), tip: 'Four falls. Ten rises, with a curled sh.' },
+ { hot: 1, a: w('六','liù',4,'six'), b: w('九','jiǔ',3,'nine'), tip: 'Six falls fast. Nine sits low.' },
+ { hot: 1, a: w('杯','bēi',1,'cup'), b: w('百','bǎi',3,'hundred'), tip: 'Cup stays high, like “bay”. Hundred is low, like “bye”.' },
  { a: w('四','sì',4,'four'), b: w('七','qī',1,'seven'), tip: 'Four falls. Seven stays high.' },
- { a: w('六','liù',4,'six'), b: w('两','liǎng',3,'two (of something)'), tip: 'Six falls fast. Two is low and ends on ng.' },
+ { hot: 1, a: w('六','liù',4,'six'), b: w('两','liǎng',3,'two (of something)'), tip: 'Six falls fast. Two is low and ends on ng.' },
  { a: w('买','mǎi',3,'buy'), b: w('卖','mài',4,'sell'), tip: 'Same letters. Buy sits low, sell falls.' },
  { a: w('水','shuǐ',3,'water'), b: w('睡','shuì',4,'sleep'), tip: 'Same letters. Water sits low, sleep falls.' },
- { a: w('哪儿','nǎr',3,'where'), b: w('那儿','nàr',4,'there'), tip: 'Same letters. The question sits low, the answer falls.' }
+ { a: w('哪儿','nǎr',3,'where'), b: w('那儿','nàr',4,'there'), tip: 'Same letters. The question sits low, the answer falls.' },
+ { hot: 1, a: w('很可爱','hěn kě.ài',234,'(very) cute',334), b: w('很多猫','hěn duō māo',311,'many cats'), tip: 'Cute has no duō: hén kě’ài. Many cats is hěn duō māo.' },
+ { hot: 1, a: w('这只猫','zhè zhī māo',411,'this cat'), b: w('那只猫','nà zhī māo',411,'that cat'), tip: 'Same tones. This starts with zh, that starts with n. Zhī stays high in both.' },
+ { hot: 1, a: w('汽水','qì.shuǐ',43,'soda'), b: w('气泡水','qì.pào shuǐ',443,'sparkling water'), tip: 'Soda is two syllables. Sparkling water adds pào: “bubble”.' },
+ { a: w('气泡水','qì.pào shuǐ',443,'sparkling water'), b: w('苏打水','sū.dá shuǐ',123,'soda water'), tip: 'Sparkling water falls, falls. Soda water starts high, then rises.' },
+ { hot: 1, a: w('炒股','chǎo.gǔ',23,'trade stocks',33), b: w('日内交易','rì.nèi jiāo.yì',4414,'day trading'), tip: 'Chǎo gǔ is two low tones, so the first one rises. Rì nèi jiāo yì: fall, fall, high, fall. No L in yì.' },
+ { a: w('一点儿','yì.diǎnr',43,'a little',13), b: w('有点儿','yǒu.diǎnr',23,'a bit (too)',33), tip: 'Yì diǎnr is a little of something. Yǒu diǎnr is “a bit too”, and yǒu rises before diǎnr.' },
+ { a: w('知道','zhī.dao',10,'know'), b: w('迟到','chí.dào',24,'be late'), tip: 'Know: zh, high, then light. Late: ch, rising, then a full fall.' },
+ { a: w('零','líng',2,'zero'), b: w('两','liǎng',3,'two (of something)'), tip: 'Zero rises and ends on ng. Two dips and has an a in the middle.' },
+ { a: w('二','èr',4,'two (counting)'), b: w('两','liǎng',3,'two (of something)'), tip: 'Èr is for counting and maths. Liǎng goes before a measure word: liǎng bēi.' },
+ { hot: 1, a: w('一杯','yì bēi',41,'one cup',11), b: w('一百','yì bǎi',43,'one hundred',13), tip: 'Yì bēi ends high, like “eBay”. Yì bǎi ends low, like “ee-bye”.' },
+ { a: w('十四','shí.sì',24,'fourteen'), b: w('四十','sì.shí',42,'forty'), tip: 'Fourteen: rise, then fall. Forty: fall, then rise.' }
 ];
 const ONE = [
  w('七','qī',1,'seven'),w('八','bā',1,'eight'),w('三','sān',1,'three'),w('喝','hē',1,'drink'),w('吃','chī',1,'eat'),w('车','chē',1,'car'),w('猫','māo',1,'cat'),w('书','shū',1,'book'),
@@ -77,7 +129,56 @@ const TWO = [
  w('老师','lǎo.shī',31,'teacher'),w('好吃','hǎo.chī',31,'tasty'),w('女儿','nǚ.ér',32,'daughter'),w('米饭','mǐ.fàn',34,'cooked rice'),w('喜欢','xǐ.huan',30,'like'),w('你们','nǐ.men',30,'you all'),
  w('大家','dà.jiā',41,'everyone'),w('上学','shàng.xué',42,'go to school'),w('下午','xià.wǔ',43,'afternoon'),w('汉语','hàn.yǔ',43,'Chinese language'),w('再见','zài.jiàn',44,'goodbye'),w('现在','xiàn.zài',44,'now'),w('谢谢','xiè.xie',40,'thank you')
 ];
-if (typeof module !== 'undefined') module.exports = { PAIRS, ONE, TWO };
+// Every two-syllable tone pair: first tone 1 to 4, second tone 1 to 4 or light. Three words each.
+// The 3+3 cell is written 3+3 but spoken 2+3, so either answer counts there.
+const CELLS = [];
+const TONE_PAIRS = {
+ '1-1': [w('今天','jīn.tiān',11,'today'), w('飞机','fēi.jī',11,'airplane'), w('咖啡','kā.fēi',11,'coffee')],
+ '1-2': [w('中国','zhōng.guó',12,'China'), w('欢迎','huān.yíng',12,'welcome'), w('今年','jīn.nián',12,'this year')],
+ '1-3': [w('喝水','hē shuǐ',13,'drink water'), w('身体','shēn.tǐ',13,'body, health'), w('开始','kāi.shǐ',13,'begin')],
+ '1-4': [w('医院','yī.yuàn',14,'hospital'), w('高兴','gāo.xìng',14,'happy'), w('交易','jiāo.yì',14,'trade, deal')],
+ '1-0': [w('妈妈','mā.ma',10,'mom'), w('杯子','bēi.zi',10,'cup'), w('东西','dōng.xi',10,'thing')],
+ '2-1': [w('明天','míng.tiān',21,'tomorrow'), w('房间','fáng.jiān',21,'room'), w('昨天','zuó.tiān',21,'yesterday')],
+ '2-2': [w('学习','xué.xí',22,'study'), w('银行','yín.háng',22,'bank'), w('同学','tóng.xué',22,'classmate')],
+ '2-3': [w('苹果','píng.guǒ',23,'apple'), w('牛奶','niú.nǎi',23,'milk'), w('没有','méi.yǒu',23,'not have')],
+ '2-4': [w('学校','xué.xiào',24,'school'), w('迟到','chí.dào',24,'be late'), w('白色','bái.sè',24,'white')],
+ '2-0': [w('朋友','péng.you',20,'friend'), w('名字','míng.zi',20,'name'), w('爷爷','yé.ye',20,'grandpa')],
+ '3-1': [w('老师','lǎo.shī',31,'teacher'), w('好吃','hǎo.chī',31,'tasty'), w('每天','měi.tiān',31,'every day')],
+ '3-2': [w('女儿','nǚ.ér',32,'daughter'), w('美国','Měi.guó',32,'USA'), w('小时','xiǎo.shí',32,'hour')],
+ '3-3': [w('你好','nǐ hǎo',23,'hello',33), w('可以','kě.yǐ',23,'can, may',33), w('水果','shuǐ.guǒ',23,'fruit',33)],
+ '3-4': [w('米饭','mǐ.fàn',34,'cooked rice'), w('可乐','kě.lè',34,'Coke'), w('考试','kǎo.shì',34,'exam')],
+ '3-0': [w('喜欢','xǐ.huan',30,'like'), w('你们','nǐ.men',30,'you all'), w('椅子','yǐ.zi',30,'chair')],
+ '4-1': [w('大家','dà.jiā',41,'everyone'), w('面包','miàn.bāo',41,'bread'), w('汽车','qì.chē',41,'car')],
+ '4-2': [w('上学','shàng.xué',42,'go to school'), w('问题','wèn.tí',42,'question'), w('大学','dà.xué',42,'university')],
+ '4-3': [w('下午','xià.wǔ',43,'afternoon'), w('汉语','hàn.yǔ',43,'Chinese language'), w('汽水','qì.shuǐ',43,'soda')],
+ '4-4': [w('再见','zài.jiàn',44,'goodbye'), w('现在','xiàn.zài',44,'now'), w('日内','rì.nèi',44,'intraday')],
+ '4-0': [w('谢谢','xiè.xie',40,'thank you'), w('弟弟','dì.di',40,'younger brother'), w('爸爸','bà.ba',40,'dad')]
+};
+for (const [cell, list] of Object.entries(TONE_PAIRS)) { CELLS.push(cell); list.forEach(x => x.cell = cell); }
+// Spoken tone changes. k = the syllable that is asked about; py is what you hear, pb what is written.
+const sd = (rule, hz, pb, py, b, t, k, en) => ({ ...w(hz, py, t, en, b), pb, k, rule });
+const RULES = {
+ 33: ['Third before third', 'A third tone before another third tone is said as a rising tone.'],
+ 3: ['Third stays low', 'A third tone before tones 1, 2 or 4 stays low. Only a following third tone makes it rise.'],
+ yi: ['一 changes', '一 falls (yì) before tones 1, 2 and 3, and rises (yí) before tone 4. It stays high (yī) when counting or at the end.'],
+ bu: ['不 changes', '不 rises (bú) before a falling fourth tone. Everywhere else it falls (bù).']
+};
+const SANDHI = [
+ sd(33,'你好','nǐ hǎo','ní hǎo',33,23,0,'hello'), sd(33,'很好','hěn hǎo','hén hǎo',33,23,0,'very good'), sd(33,'可以','kě.yǐ','ké.yǐ',33,23,0,'can, may'),
+ sd(33,'水果','shuǐ.guǒ','shuí.guǒ',33,23,0,'fruit'), sd(33,'炒股','chǎo.gǔ','cháo.gǔ',33,23,0,'trade stocks'), sd(33,'手表','shǒu.biǎo','shóu.biǎo',33,23,0,'watch'),
+ sd(33,'很可爱','hěn kě.ài','hén kě.ài',334,234,0,'(very) cute'),
+ sd(3,'好吃','hǎo.chī','hǎo.chī',31,31,0,'tasty'), sd(3,'很忙','hěn máng','hěn máng',32,32,0,'very busy'), sd(3,'米饭','mǐ.fàn','mǐ.fàn',34,34,0,'cooked rice'),
+ sd('yi','一杯','yī bēi','yì bēi',11,41,0,'one cup'), sd('yi','一点儿','yī.diǎnr','yì.diǎnr',13,43,0,'a little'), sd('yi','一天','yī tiān','yì tiān',11,41,0,'one day'),
+ sd('yi','一起','yī.qǐ','yì.qǐ',13,43,0,'together'), sd('yi','一年','yī nián','yì nián',12,42,0,'one year'),
+ sd('yi','一个','yī.gè','yí.ge',14,20,0,'one (of something)'), sd('yi','一块','yī kuài','yí kuài',14,24,0,'one yuan, one piece'), sd('yi','一样','yī.yàng','yí.yàng',14,24,0,'the same'), sd('yi','一下','yī.xià','yí.xià',14,24,0,'a moment'),
+ sd('yi','十一','shí.yī','shí.yī',21,21,1,'eleven'), sd('yi','第一','dì.yī','dì.yī',41,41,1,'first'),
+ sd('bu','不客气','bù kè.qi','bú kè.qi',440,240,0,'you’re welcome'), sd('bu','不对','bù duì','bú duì',44,24,0,'not right'), sd('bu','不要','bù yào','bú yào',44,24,0,'don’t want'),
+ sd('bu','不是','bù shì','bú shì',44,24,0,'is not'), sd('bu','不错','bù.cuò','bú.cuò',44,24,0,'not bad'),
+ sd('bu','不好','bù hǎo','bù hǎo',43,43,0,'not good'), sd('bu','不喝','bù hē','bù hē',41,41,0,'don’t drink'), sd('bu','不忙','bù máng','bù máng',42,42,0,'not busy'), sd('bu','不喜欢','bù xǐ.huan','bù xǐ.huan',430,430,0,'don’t like')
+];
+// Every word that is spoken aloud, for the clip maker.
+const SPOKEN = [...new Set([...PAIRS.flatMap(p => [p.a.hz, p.b.hz]), ...ONE, ...TWO, ...Object.values(TONE_PAIRS).flat(), ...SANDHI].map(x => typeof x === 'string' ? x : x.hz))];
+if (typeof module !== 'undefined') module.exports = { PAIRS, ONE, TWO, TONE_PAIRS, CELLS, SANDHI, RULES, SPOKEN };
 </script>
 <script>// Reads the pitch of a short recording. Pure functions: samples in, numbers out.
 const HOP = .01;
@@ -191,18 +292,25 @@ const NAME = ['light', 'high', 'rising', 'low', 'falling'];
 const MODES = {
   pairs: ['Mix-ups', 'Two words that get confused. Which did you hear?'],
   one: ['One syllable', 'Pick the tone you hear.'],
-  two: ['Two syllables', 'Pick a tone for each syllable.']
+  two: ['Two syllables', 'Pick a tone for each syllable.'],
+  tonepairs: ['Tone pairs', 'All 20 two-syllable tone pairs. Weak pairs come up more.'],
+  sandhi: ['Sandhi gauntlet', 'Tones that change when spoken: 3+3, 一 and 不.']
 };
-// Pairs start heavier when they are common trouble spots.
+// Pairs start heavier when they are active trouble spots.
 const POOL = {
-  pairs: PAIRS.map((p, i) => ({ id: `${p.a.hz}/${p.b.hz}`, start: i < 2 ? 4 : 2, pair: p })),
-  one: ONE.map(w => ({ id: w.hz, start: 2, word: w })), two: TWO.map(w => ({ id: w.hz, start: 2, word: w }))
+  pairs: PAIRS.map(p => ({ id: `${p.a.hz}/${p.b.hz}`, start: p.hot ? 4 : 2, pair: p })),
+  one: ONE.map(w => ({ id: w.hz, start: 2, word: w })), two: TWO.map(w => ({ id: w.hz, start: 2, word: w })),
+  tonepairs: Object.values(TONE_PAIRS).flat().map(w => ({ id: 'tp:' + w.hz, start: w.cell === '3-3' ? 3 : 2, word: w })),
+  sandhi: SANDHI.map(w => ({ id: 's:' + w.hz, start: w.rule === 3 ? 2 : 3, word: w }))
 };
 const flat = w => w.py.replace(/\./g, '');
+const sylls = py => py.split(/[.\s]+/);
+const same = (a, b) => !!a && a.length === b.length && a.every((x, i) => x === b[i]);
+const tn = n => n ? String(n) : 'light', plus = t => t.map(tn).join('+');
 const bare = s => s.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
 
 /* ---------- saved progress (never includes recordings) ---------- */
-let S = { weight: {}, modes: {}, tones: {}, mix: {}, rounds: 0 }, canSave = true;
+let S = { weight: {}, modes: {}, tones: {}, mix: {}, cells: {}, sandhi: {}, rounds: 0, voice: 'mix' }, canSave = true;
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k of Object.keys(S)) if (o[k] && typeof o[k] === typeof S[k]) S[k] = o[k]; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
 function tally(box, key, ok) { const v = box[key] || (box[key] = [0, 0]); v[1]++; if (ok) v[0]++; }
@@ -215,13 +323,17 @@ function pickVoice() {
   voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
 }
 pickVoice();
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (!R) home(); };
-setTimeout(() => { if (!voicesKnown) { voicesKnown = true; if (!R) home(); } }, 2500);
-function hush() { talk++; try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = player.onerror = null; player.pause(); player = null; } }
-function say(text, rate = .8) {
-  hush(); if (!('speechSynthesis' in window)) return; if (!voice) pickVoice();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); };
+setTimeout(() => { if (!voicesKnown) { voicesKnown = true; if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); } }, 2500);
+function hush() { talk++; Clips.stop(); try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = player.onerror = null; player.pause(); player = null; } }
+function speak(text, rate) {
+  if (!('speechSynthesis' in window)) return; if (!voice) pickVoice();
   const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate; speechSynthesis.speak(u);
 }
+// Recorded neural voices first (female and male take turns by question), then the device voice.
+const VOICES = { mix: 'female and male', f: 'female', m: 'male' };
+const who = () => S.voice === 'f' ? 0 : S.voice === 'm' ? 1 : (R ? R.n % 2 : 0);
+function say(text, rate = .8) { hush(); if (!Clips.play(text, [text], rate < .6, who(), () => speak(text, rate))) speak(text, rate); }
 
 /* ---------- recording: kept in memory for one word only ---------- */
 let rec = null, stream = null, url = null, timer = 0, attempt = 0;
@@ -268,7 +380,8 @@ addEventListener('pagehide', () => { hush(); cancelRec(); });
 function target(t) {
   const one = (n, last, prev) => n === 1 ? [[0, 5], [1, 5]] : n === 2 ? [[0, 3], [1, 5]] : n === 4 ? [[0, 5], [1, last ? 1 : 2]] : n === 3 ? (last ? [[0, 2], [.35, 1], [.65, 1], [1, 3]] : [[0, 2], [.5, 1], [1, 1]]) : (l => [[0, l], [.55, l]])([0, 2, 3, 4, 1][prev]);
   if (t.length === 1) return [one(t[0], true)];
-  return t.map((n, i) => one(n, i === 1, t[0]).map(([x, y]) => [(i ? .53 : 0) + x * .47, y]));
+  const gap = .06, wd = (1 - gap * (t.length - 1)) / t.length;
+  return t.map((n, i) => one(n, i === t.length - 1, t[i - 1]).map(([x, y]) => [i * (wd + gap) + x * wd, y]));
 }
 const X = x => 14 + x * 292, Y = l => 136 - (l - 1) * 29;
 const path = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
@@ -299,26 +412,52 @@ function verdict(word, line) {
 let R = null;
 function on(a, fn) { $app.querySelectorAll(`[data-act="${a}"]`).forEach(b => b.onclick = () => fn(b)); }
 const pct = v => v && v[1] ? `${v[0]} of ${v[1]} right` : 'New';
+// A tone pair cell is weak after 3 tries below 70% right.
+const rate_ = v => v && v[1] ? v[0] / v[1] : null;
+const weakCells = () => CELLS.filter(c => S.cells[c] && S.cells[c][1] >= 3 && rate_(S.cells[c]) < .7).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b]));
 const worstMix = () => Object.entries(S.mix).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [a, b] = k.split('>'); return [`${NAME[a]} heard as ${NAME[b]}`, n]; });
 const heavy = () => POOL.pairs.filter(p => (S.weight[p.id] || 0) > p.start).sort((a, b) => S.weight[b.id] - S.weight[a.id]).slice(0, 3);
 function home() {
-  const mix = worstMix(), hv = heavy(), played = Object.keys(S.modes).length;
+  R = null; const mix = worstMix(), hv = heavy(), played = Object.keys(S.modes).length, wc = weakCells();
+  const rules = Object.keys(RULES).filter(k => S.sandhi[k]);
   $app.innerHTML = `<h1>Tone Trainer</h1><p>Hear it, pick the tone, then say it and see the shape of your voice.</p>
-  ${voicesKnown && !voice ? '<p class="note">No Mandarin voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
+  ${voicesKnown && !voice && !Clips.any ? '<p class="note">No Mandarin voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
   ${Object.entries(MODES).map(([m, [n, d]]) => `<button class="mode" data-act="go" data-mode="${m}"><span>${n}<small>${d}</small></span><span>${pct(S.modes[m])}</span></button>`).join('')}
+  <button class="mode" data-act="map"><span>Tone pair map<small>See which of the 20 pairs are weak, hear them, drill one.</small></span><span>${wc.length ? `${wc.length} weak` : 'Open'}</span></button>
   <section class="card"><div class="mini" style="grid-template-columns:repeat(4,1fr);text-align:center">${[1, 2, 3, 4].map(n => `<span>${icon(n)}<br><b>${n}</b> ${NAME[n]}</span>`).join('')}</div></section>
-  ${played ? `<details class="card"><summary>My tones</summary><ul>${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>` : '<p>Recordings are never saved or sent anywhere.</p>'}`;
-  on('go', b => begin(b.dataset.mode)); on('copy', copy);
+  ${played ? `<details class="card"><summary>My tones</summary><ul>${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${wc.slice(0, 4).map(c => `<li><span>Tone pair ${c.replace('-', '+').replace('0', 'light')}</span><span>${pct(S.cells[c])}</span></li>`).join('')}${rules.map(k => `<li><span>${RULES[k][0]}</span><span>${pct(S.sandhi[k])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>` : '<p>Recordings are never saved or sent anywhere.</p>'}
+  ${Clips.any ? `<button data-act="voice">Voice: ${VOICES[S.voice] || VOICES.mix}</button>` : ''}`;
+  on('go', b => begin(b.dataset.mode)); on('copy', copy); on('map', () => map());
+  on('voice', () => { S.voice = { mix: 'f', f: 'm', m: 'mix' }[S.voice] || 'mix'; save(); home(); say('你好'); });
 }
-function begin(mode) {
-  const left = POOL[mode].slice(), queue = [], more = Shared.boost('tone-trainer');
+/* ---------- the tone pair map: 4 first tones by 5 second tones ---------- */
+function map(sel) {
+  hush(); R = null; const cls = c => { const v = S.cells[c], r = rate_(v); return !v || v[1] < 3 ? '' : r < .7 ? 'weak' : r < .9 ? 'fair' : 'strong'; };
+  const lab = c => c.replace('-', '+').replace('0', '·');
+  $app.innerHTML = `<div class="top"><button data-act="home">Back</button><span>Tone pair map</span></div>
+  <p>Rows are the first tone, columns the second. · is the light tone. Red pairs are weak, green are strong.</p>
+  <div class="grid" role="group" aria-label="Tone pairs"><span></span>${[1, 2, 3, 4, 0].map(n => `<b>${n || '·'}</b>`).join('')}
+  ${[1, 2, 3, 4].map(a => `<b>${a}</b>${[1, 2, 3, 4, 0].map(b => { const c = `${a}-${b}`, v = S.cells[c]; return `<button data-act="cell" data-c="${c}" class="${cls(c)}" aria-pressed="${sel === c}" aria-label="Tone pair ${c}, ${pct(v)}">${lab(c)}<small>${v ? Math.round(100 * v[0] / v[1]) + '%' : '–'}</small></button>`; }).join('')}`).join('')}</div>
+  ${sel ? `<section class="card"><h2>Tone pair ${lab(sel)}${sel === '3-3' ? ', said as 2+3' : ''}</h2><p class="soft">${pct(S.cells[sel])}</p>
+  ${TONE_PAIRS[sel].map((w, i) => `<div class="row"><button class="mode" data-act="hw" data-i="${i}"><span>${flat(w)} ${w.hz}<small>${w.en}</small></span></button><button style="flex:none" data-act="hs" data-i="${i}">Slowly</button></div>`).join('')}
+  ${chart(TONE_PAIRS[sel][0], null)}
+  <button class="main" data-act="drill">Drill ${lab(sel)} against its row</button></section>` : '<p class="note">Tap a pair to hear its words and drill it.</p>'}`;
+  on('home', () => { hush(); home(); }); on('cell', b => map(b.dataset.c));
+  if (sel) { on('hw', b => say(TONE_PAIRS[sel][+b.dataset.i].hz)); on('hs', b => say(TONE_PAIRS[sel][+b.dataset.i].hz, .45)); on('drill', () => begin('tonepairs', sel)); }
+  scrollTo(0, 0);
+}
+// focus: drill one tone pair cell against the other cells that start with the same tone.
+function begin(mode, focus) {
+  const pool = focus ? POOL[mode].filter(p => p.word.cell[0] === focus[0]) : POOL[mode];
+  const left = pool.slice(), queue = [], more = Shared.boost('tone-trainer'), wc = weakCells();
+  const extra = p => p.word && p.word.cell ? (focus ? (p.word.cell === focus ? 8 : 0) : wc.includes(p.word.cell) ? 2 : 0) : 0;
   while (queue.length < ROUND) {
-    if (!left.length) left.push(...POOL[mode].filter(p => p !== queue[queue.length - 1]));
-    const wt = p => (S.weight[p.id] || p.start) + Math.max(...(p.pair ? [p.pair.a, p.pair.b] : [p.word]).map(w => more(w.hz))); let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
+    if (!left.length) left.push(...pool.filter(p => p !== queue[queue.length - 1]));
+    const wt = p => (S.weight[p.id] || p.start) + extra(p) + Math.max(...(p.pair ? [p.pair.a, p.pair.b] : [p.word]).map(w => more(w.hz))); let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
     while (i < left.length - 1 && (x -= wt(left[i])) > 0) i++;
     queue.push(left.splice(i, 1)[0]);
   }
-  R = { mode, queue, n: 0, right: 0, missed: [], mic: '' }; ask();
+  R = { mode, focus, queue, n: 0, right: 0, missed: [], mic: '' }; ask();
 }
 function ask() {
   cancelRec(); dropTake(); const q = R.queue[R.n];
@@ -327,26 +466,37 @@ function ask() {
 function answer(ok, picked) {
   const w = R.word; R.done = true; R.ok = ok; if (ok) R.right++; else R.missed.push(w);
   S.weight[R.q.id] = Math.max(1, Math.min(8, (S.weight[R.q.id] || R.q.start) + (ok ? -1 : 2))); tally(S.modes, R.mode, ok);
-  if (picked) w.t.forEach((t, i) => { tally(S.tones, t, t === picked[i]); if (t !== picked[i]) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
+  if (R.mode === 'sandhi') tally(S.sandhi, w.rule, ok);
+  else if (picked) w.t.forEach((t, i) => { const good = ok || t === picked[i]; tally(S.tones, t, good); if (!good) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
+  if (w.cell) tally(S.cells, w.cell, ok);
   Shared.note('tone-trainer', { hz: w.hz, py: flat(w), en: w.en }, ok);
   save(); draw(); scrollTo(0, 0); document.getElementById('live').textContent = `${ok ? 'Right' : 'Not quite'}. ${flat(w)}, ${w.en}`;
 }
 function next() { hush(); R.n++; if (R.n < ROUND) ask(); else finish(); }
 function leave() { hush(); cancelRec(); dropTake(); R = null; home(); }
+// Which syllables are asked: one in the sandhi gauntlet, all of them otherwise.
+const asked = w => R.mode === 'sandhi' ? [w.k] : w.t.map((_, i) => i);
 function draw() {
-  if (!R) return; const w = R.word, p = R.q.pair;
+  if (!R) return; const w = R.word, p = R.q.pair, sh = R.mode === 'sandhi';
   const top = `<div class="top"><button data-act="leave">Stop</button><div class="bar" role="progressbar" aria-label="Words finished" aria-valuemin="0" aria-valuemax="${ROUND}" aria-valuenow="${R.n}"><i style="width:${100 * R.n / ROUND}%"></i></div><span>${R.n + 1}/${ROUND}</span></div>`;
   if (!R.done) {
-    const syl = w.py.split('.').map(bare), hear = `<div class="row" style="width:100%"><button data-act="hear">Hear it again</button><button data-act="slow">Slowly</button></div>`;
-    const head = p ? '<h2>Which word did you hear?</h2>' : `<div class="bare">${syl.join('')}</div><h2>${w.t.length > 1 ? 'Which tones did you hear?' : 'Which tone did you hear?'}</h2>`;
+    const syl = sylls(w.py).map(bare), hear = `<div class="row" style="width:100%"><button data-act="hear">Hear it again</button><button data-act="slow">Slowly</button></div>`;
+    const head = p ? '<h2>Which word did you hear?</h2>'
+      : sh ? `<div class="word">${w.hz}</div><div class="bare">${syl.map((s, i) => i === w.k ? `<u>${s}</u>` : s).join(' ')}</div><h2>Which tone does “${syl[w.k]}” have here?</h2>`
+      : `<div class="bare">${syl.join('')}</div><h2>${w.t.length > 1 ? 'Which tones did you hear?' : 'Which tone did you hear?'}</h2>`;
     const pick = p ? `<div class="row pair">${['a', 'b'].map(k => `<button data-act="pair" data-k="${k}">${flat(p[k])}<small>${p[k].en}</small></button>`).join('')}</div>`
-      : w.t.length === 1 ? `<div class="tones">${[1, 2, 3, 4].map(n => `<button data-act="tone" data-i="0" data-n="${n}">${icon(n)}<span>${n} ${NAME[n]}</span></button>`).join('')}</div>`
+      : w.t.length === 1 || sh ? `<div class="tones">${[1, 2, 3, 4].map(n => `<button data-act="tone" data-i="${sh ? w.k : 0}" data-n="${n}">${icon(n)}<span>${n} ${NAME[n]}</span></button>`).join('')}</div>`
       : `<section class="card">${syl.map((s, i) => `<b>${s}</b><div class="mini" role="group" aria-label="Tone for ${s}"${i ? '' : ' style="grid-template-columns:repeat(4,1fr)"'}>${[1, 2, 3, 4, ...(i ? [0] : [])].map(n => `<button data-act="tone" data-i="${i}" data-n="${n}" aria-pressed="${R.picks[i] === n}">${icon(n)}${NAME[n]}</button>`).join('')}</div>`).join('')}</section>`;
     $app.innerHTML = `${top}<section class="card grow">${head}${hear}</section>${pick}`;
   } else {
-    const tones = w.t.map(n => n ? `${n} ${NAME[n]}` : 'light').join(', then '), got = !R.ok && !p ? ` You picked ${R.picks.map(n => NAME[n]).join(', then ')}.` : '';
-    $app.innerHTML = `${top}<section class="card"><div><b class="${R.ok ? 'good' : 'bad'}">${R.ok ? 'Right' : 'Not quite'}</b><div class="word">${flat(w)}</div><span class="soft">${w.en}. Tone ${tones}.${got}</span></div>
-    ${chart(w, R.line)}
+    const tones = w.t.map(n => n ? `${n} ${NAME[n]}` : 'light').join(', then ');
+    const got = R.ok || p ? '' : sh ? ` You picked ${NAME[R.picks[w.k]]}.` : ` You picked ${R.picks.map(n => NAME[n]).join(', then ')}.`;
+    const changed = w.b && !same(w.b, w.t);
+    const written = sh ? `<p class="verdict"><b>Written</b> ${w.pb} (${plus(w.b)})<br><b>Said</b> ${w.py} (${plus(w.t)})<br>${RULES[w.rule][1]}</p>`
+      : changed ? `<p class="verdict"><b>Written</b> ${plus(w.b)}, <b>said</b> ${plus(w.t)}. A third tone before a third tone rises.</p>` : '';
+    const cell = w.cell ? ` Tone pair ${w.cell.replace('-', '+').replace('0', 'light')}.` : '';
+    $app.innerHTML = `${top}<section class="card"><div><b class="${R.ok ? 'good' : 'bad'}">${R.ok ? 'Right' : 'Not quite'}</b><div class="word">${flat(w)} <span class="soft">${w.hz}</span></div><span class="soft">${w.en}. Tone ${tones}.${cell}${got}</span></div>
+    ${written}${chart(w, R.line)}
     ${R.read ? `<p class="verdict">${R.read}</p>` : p ? `<p class="verdict">${p.tip}</p>` : ''}
     ${R.mic ? '' : `<div class="row">${p ? `<button data-act="ha">Hear ${flat(p.a)}</button><button data-act="hb">Hear ${flat(p.b)}</button>` : '<button data-act="hear">Hear it</button><button data-act="slow">Slowly</button>'}</div>`}
     ${url ? '<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>' : ''}
@@ -356,19 +506,26 @@ function draw() {
   on('leave', leave); on('hear', () => say(w.hz)); on('slow', () => say(w.hz, .45)); on('next', next); on('rec', startRec); on('stop', stopRec);
   on('mine', () => playMine(false)); on('both', () => playMine(true));
   if (p) { on('ha', () => say(p.a.hz)); on('hb', () => say(p.b.hz)); }
-  on('pair', b => { if (!R.done) { const c = p[b.dataset.k]; answer(c === w, w.t[0] !== c.t[0] || c === w ? c.t : null); } });
-  on('tone', b => { if (R.done) return; R.picks[+b.dataset.i] = +b.dataset.n; if (w.t.every((_, i) => R.picks[i] !== undefined)) answer(w.t.every((t, i) => t === R.picks[i]), R.picks.slice()); else draw(); });
+  // Tone mix-ups are only counted when both words are one syllable.
+  on('pair', b => { if (!R.done) { const c = p[b.dataset.k]; answer(c === w, w.t.length === 1 && c.t.length === 1 && (w.t[0] !== c.t[0] || c === w) ? c.t : null); } });
+  on('tone', b => {
+    if (R.done) return; R.picks[+b.dataset.i] = +b.dataset.n; const idx = asked(w);
+    if (!idx.every(i => R.picks[i] !== undefined)) return draw();
+    if (sh) answer(R.picks[w.k] === w.t[w.k], null);
+    else answer(same(R.picks, w.t) || (!!w.b && same(R.picks, w.b)), R.picks.slice());
+  });
 }
 function finish() {
-  const { right, missed, mode } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
+  const { right, missed, mode, focus } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
   $app.innerHTML = `<h1>${right} of ${ROUND}</h1><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
   ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${flat(w)}<small>${w.en}</small></span><span>${w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
-  <button class="main" data-act="again">Another round</button><button data-act="home">Finish</button>`;
-  const list = [...new Set(missed)]; on('w', b => say(list[+b.dataset.i].hz)); on('again', () => begin(mode)); on('home', () => { hush(); home(); }); scrollTo(0, 0);
+  <button class="main" data-act="again">Another round</button>${mode === 'tonepairs' ? '<button data-act="map">Tone pair map</button>' : ''}<button data-act="home">Finish</button>`;
+  const list = [...new Set(missed)]; on('w', b => say(list[+b.dataset.i].hz)); on('again', () => begin(mode, focus)); on('home', () => { hush(); home(); }); on('map', () => map(focus)); scrollTo(0, 0);
 }
 function report() {
   const d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  return `### ${iso}: Tone Trainer\n- Rounds: ${S.rounds}\n${Object.entries(MODES).map(([m, [n]]) => `- ${n}: ${pct(S.modes[m])}`).join('\n')}\n- By tone: ${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `${NAME[n]} ${pct(S.tones[n])}`).join('; ') || 'none yet'}\n- Mixed up most: ${[...heavy().map(p => `${flat(p.pair.a)}/${flat(p.pair.b)}`), ...worstMix().map(([t, n]) => `${t} x${n}`)].join('; ') || 'none'}\n- Listening scores only. Speaking is not scored.`;
+  const cells = CELLS.filter(c => S.cells[c]).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b])).slice(0, 5);
+  return `### ${iso}: Tone Trainer\n- Rounds: ${S.rounds}\n${Object.entries(MODES).map(([m, [n]]) => `- ${n}: ${pct(S.modes[m])}`).join('\n')}\n- By tone: ${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `${NAME[n]} ${pct(S.tones[n])}`).join('; ') || 'none yet'}\n- Weakest tone pairs: ${cells.map(c => `${c.replace('-', '+')} ${pct(S.cells[c])}`).join('; ') || 'none yet'}\n- Sandhi: ${Object.keys(RULES).filter(k => S.sandhi[k]).map(k => `${RULES[k][0]} ${pct(S.sandhi[k])}`).join('; ') || 'none yet'}\n- Mixed up most: ${[...heavy().map(p => `${flat(p.pair.a)}/${flat(p.pair.b)}`), ...worstMix().map(([t, n]) => `${t} x${n}`)].join('; ') || 'none'}\n- Listening scores only. Speaking is not scored.`;
 }
 async function copy() {
   const box = document.getElementById('copied'), text = report();
