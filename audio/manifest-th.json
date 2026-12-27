@@ -1,0 +1,644 @@
+{
+ "lang": "th-TH",
+ "voices": [
+  "th-TH-PremwadeeNeural",
+  "th-TH-NiwatNeural"
+ ],
+ "rates": [
+  "+0%",
+  "-25%"
+ ],
+ "order": "normal female, normal male, slow female, slow male",
+ "clips": {
+  "กาแฟ": [
+   "th/1ad96f6325c9.mp3",
+   "th/d8f4a9ef2f4f.mp3",
+   "th/3d03ac21f64a.mp3",
+   "th/daade1e757da.mp3"
+  ],
+  "กิน": [
+   "th/33c9b2bc574d.mp3",
+   "th/5400ca5f4333.mp3",
+   "th/9fe2eb7cdd1d.mp3",
+   "th/08360486d741.mp3"
+  ],
+  "กินข้าว": [
+   "th/50373151ebce.mp3",
+   "th/f83c5fd4df38.mp3",
+   "th/fa6fe81aa338.mp3",
+   "th/cff70e854350.mp3"
+  ],
+  "กินไข่": [
+   "th/5ace57a2dcd8.mp3",
+   "th/47175b002286.mp3",
+   "th/eb5e1e41916f.mp3",
+   "th/00fb89ece224.mp3"
+  ],
+  "กี่โมง": [
+   "th/97c29dbd60a9.mp3",
+   "th/f0adecfb4a2b.mp3",
+   "th/53d0c326b793.mp3",
+   "th/35759e13f863.mp3"
+  ],
+  "ของใหม่": [
+   "th/f7eb8fe60d1c.mp3",
+   "th/f9aa4749449f.mp3",
+   "th/027f587d25a7.mp3",
+   "th/3ed95cd2aa38.mp3"
+  ],
+  "ขาย": [
+   "th/592d886ba86b.mp3",
+   "th/330d7a802e59.mp3",
+   "th/bbae6319c242.mp3",
+   "th/652067df5fa3.mp3"
+  ],
+  "ขาว": [
+   "th/8be44b0035f7.mp3",
+   "th/753705b015b5.mp3",
+   "th/7cb938e8bf0d.mp3",
+   "th/fe2591eed773.mp3"
+  ],
+  "ข่า": [
+   "th/42d780b55bb3.mp3",
+   "th/26201946f9c2.mp3",
+   "th/73480b7b12f9.mp3",
+   "th/18aa1b2bae6e.mp3"
+  ],
+  "ข่าว": [
+   "th/65c10ae5b53f.mp3",
+   "th/e4cbbbd4288b.mp3",
+   "th/82bc5ff95d91.mp3",
+   "th/f329154b3015.mp3"
+  ],
+  "ข้างหน้า": [
+   "th/ce360e8b1b18.mp3",
+   "th/50bb15e3776e.mp3",
+   "th/97f1bdaac929.mp3",
+   "th/88cdab462c63.mp3"
+  ],
+  "ข้างหลัง": [
+   "th/8d7d8ee5091e.mp3",
+   "th/eda2f389fcc6.mp3",
+   "th/a365db56bd3b.mp3",
+   "th/2f4aa241850d.mp3"
+  ],
+  "ข้าว": [
+   "th/c7645f0dbdee.mp3",
+   "th/5ecd34292cf4.mp3",
+   "th/40a010d6aeb8.mp3",
+   "th/7bfe01e4f4e2.mp3"
+  ],
+  "ข้าวผัด": [
+   "th/c7d032686539.mp3",
+   "th/82c7ba8bc066.mp3",
+   "th/c450f2defab8.mp3",
+   "th/ad4202f24a04.mp3"
+  ],
+  "คน": [
+   "th/092dcdcad0c0.mp3",
+   "th/a9e424da92af.mp3",
+   "th/614f1e04729e.mp3",
+   "th/243476b78b4f.mp3"
+  ],
+  "คา": [
+   "th/6bccdf622d5c.mp3",
+   "th/1937a0f83f3a.mp3",
+   "th/f31ba84094d6.mp3",
+   "th/a3d1c003efa6.mp3"
+  ],
+  "ค่า": [
+   "th/953508475862.mp3",
+   "th/d2d2321720be.mp3",
+   "th/5a079cd85fea.mp3",
+   "th/ecf5322872c3.mp3"
+  ],
+  "ค่าย": [
+   "th/2b6fad8933f5.mp3",
+   "th/72623ca9fc69.mp3",
+   "th/119d5a887b82.mp3",
+   "th/1881e85e421e.mp3"
+  ],
+  "ค้า": [
+   "th/73f0d21aa65a.mp3",
+   "th/299e5c61f1bd.mp3",
+   "th/93d10c5b8b3a.mp3",
+   "th/95c6b589207d.mp3"
+  ],
+  "ช่าง": [
+   "th/cc7d7e9f17ab.mp3",
+   "th/c03fa6078efc.mp3",
+   "th/ef75cc4b9905.mp3",
+   "th/904901134e3a.mp3"
+  ],
+  "ช้อนส้อม": [
+   "th/c3ea4d6c6569.mp3",
+   "th/1fae31599241.mp3",
+   "th/5b3b1790932a.mp3",
+   "th/6ecba8eaf85c.mp3"
+  ],
+  "ช้า": [
+   "th/091bc8e3eb50.mp3",
+   "th/635df3b21de2.mp3",
+   "th/788ef121bb1b.mp3",
+   "th/847f18750cb5.mp3"
+  ],
+  "ช้าง": [
+   "th/0b002c8de481.mp3",
+   "th/ac1754116c5a.mp3",
+   "th/ae1487cf9a88.mp3",
+   "th/8cf2bb2820ee.mp3"
+  ],
+  "ซวย": [
+   "th/5a71ff422bd0.mp3",
+   "th/5394846ce8c3.mp3",
+   "th/be8fab02ff6f.mp3",
+   "th/6a0a3b88bc2c.mp3"
+  ],
+  "ซื้อ": [
+   "th/c9dc31f9437b.mp3",
+   "th/10254ee31875.mp3",
+   "th/85544185ac87.mp3",
+   "th/8396c49603b2.mp3"
+  ],
+  "ซื้อของ": [
+   "th/b60e2bcf9e37.mp3",
+   "th/4ef5b54d78c0.mp3",
+   "th/bf3834fe926e.mp3",
+   "th/2d25ef1a26ce.mp3"
+  ],
+  "ซื้อข้าว": [
+   "th/34233565ab31.mp3",
+   "th/986507e9dc05.mp3",
+   "th/ebe757625552.mp3",
+   "th/789c756c15d4.mp3"
+  ],
+  "ซื้อน้ำ": [
+   "th/af77c8356455.mp3",
+   "th/be4b7b304471.mp3",
+   "th/2a70600dd244.mp3",
+   "th/8a9ea1cf9005.mp3"
+  ],
+  "ญี่ปุ่น": [
+   "th/a5616a86f743.mp3",
+   "th/ebc48de1db22.mp3",
+   "th/589235b9eaa3.mp3",
+   "th/3a88017dcfef.mp3"
+  ],
+  "ดี": [
+   "th/2cd8b1089e1b.mp3",
+   "th/ad2323a3dc3f.mp3",
+   "th/c307aeb77ea9.mp3",
+   "th/66cf3c0652be.mp3"
+  ],
+  "ดื่มน้ำ": [
+   "th/61fe4ff08628.mp3",
+   "th/ab253f20000c.mp3",
+   "th/606bfd0a91f2.mp3",
+   "th/a18715236e70.mp3"
+  ],
+  "ตอนเช้า": [
+   "th/15d53f45b06e.mp3",
+   "th/5b45d4317a25.mp3",
+   "th/3f6c5d62d0b8.mp3",
+   "th/e9a4b458b5a5.mp3"
+  ],
+  "ตื่นสาย": [
+   "th/88f97bdbe87c.mp3",
+   "th/fc9a1164ea70.mp3",
+   "th/fada5c8708de.mp3",
+   "th/c7de78901470.mp3"
+  ],
+  "ตื่นเช้า": [
+   "th/c3c9366b78c6.mp3",
+   "th/53ca4ebb57a3.mp3",
+   "th/989b6df7c299.mp3",
+   "th/912b76ac51b9.mp3"
+  ],
+  "ทางขวา": [
+   "th/f581548ac03f.mp3",
+   "th/cddbc3099810.mp3",
+   "th/99e6964ae4e3.mp3",
+   "th/60dbb3b8f918.mp3"
+  ],
+  "นักเรียน": [
+   "th/9377e77c92ba.mp3",
+   "th/b6f8618c81cb.mp3",
+   "th/8a4b6b87f226.mp3",
+   "th/c55901c2ac1b.mp3"
+  ],
+  "นำ": [
+   "th/6ecaba1263d0.mp3",
+   "th/4fcf6ac44fd1.mp3",
+   "th/ac2d381e14b6.mp3",
+   "th/61de7dffec6d.mp3"
+  ],
+  "น้ำ": [
+   "th/1fda88bb131f.mp3",
+   "th/9c61b5ef0104.mp3",
+   "th/83b04fc58471.mp3",
+   "th/fc53644062cc.mp3"
+  ],
+  "น้ำตาล": [
+   "th/4627132712fa.mp3",
+   "th/ac650391090c.mp3",
+   "th/3a3c977654a3.mp3",
+   "th/8d63e2dff565.mp3"
+  ],
+  "น้ำร้อน": [
+   "th/90a287718b46.mp3",
+   "th/c1ebb43f0302.mp3",
+   "th/276f4345b094.mp3",
+   "th/49e04e33b7ea.mp3"
+  ],
+  "น้ำแข็ง": [
+   "th/503fb266638f.mp3",
+   "th/bd61076db54f.mp3",
+   "th/b40c206039f5.mp3",
+   "th/6a3d1f68f7f1.mp3"
+  ],
+  "บ้าน": [
+   "th/63dccd01d37b.mp3",
+   "th/52199685c6c6.mp3",
+   "th/61721048a789.mp3",
+   "th/301ff4a5fa0f.mp3"
+  ],
+  "ปี": [
+   "th/ab17c41e96fa.mp3",
+   "th/0bcc669e4f71.mp3",
+   "th/8d78a754ca22.mp3",
+   "th/105c8f616fc6.mp3"
+  ],
+  "ปี่": [
+   "th/c7eb7535e2cc.mp3",
+   "th/0ca53b3f7096.mp3",
+   "th/87d9d78dd97e.mp3",
+   "th/1f308063390a.mp3"
+  ],
+  "ป่า": [
+   "th/ccb31ed5c90d.mp3",
+   "th/5246f9df9d65.mp3",
+   "th/73886c9027b2.mp3",
+   "th/838ee3ef8e60.mp3"
+  ],
+  "ป้า": [
+   "th/848f7a88d2eb.mp3",
+   "th/07502a628f2c.mp3",
+   "th/b09b76411b3d.mp3",
+   "th/906126b5b478.mp3"
+  ],
+  "มา": [
+   "th/75b471b4e2ba.mp3",
+   "th/38ac83708232.mp3",
+   "th/fe6ed25afb4f.mp3",
+   "th/3df1acabba75.mp3"
+  ],
+  "มาก": [
+   "th/27114aa3710b.mp3",
+   "th/6ef423dfc1d7.mp3",
+   "th/ed1909194220.mp3",
+   "th/dc0c1f470f9d.mp3"
+  ],
+  "ม้า": [
+   "th/010108645662.mp3",
+   "th/7ccf8ca2bebf.mp3",
+   "th/3f5f959c6a4b.mp3",
+   "th/3fb4f002e03b.mp3"
+  ],
+  "รถ": [
+   "th/cc53357568ff.mp3",
+   "th/6c66cae51e6e.mp3",
+   "th/d2072f4cc302.mp3",
+   "th/3fc4eb464738.mp3"
+  ],
+  "รถติด": [
+   "th/88ec7235d9a5.mp3",
+   "th/0c247996aec0.mp3",
+   "th/935e7feed983.mp3",
+   "th/fa77082870e7.mp3"
+  ],
+  "รัก": [
+   "th/cf86ceb1e42f.mp3",
+   "th/de1cf38b9f83.mp3",
+   "th/9700b9947133.mp3",
+   "th/c8e9a8ade08c.mp3"
+  ],
+  "รักเด็ก": [
+   "th/29565264864b.mp3",
+   "th/131cdb3b634c.mp3",
+   "th/2815fa0b2f9f.mp3",
+   "th/bb4ad7128b2e.mp3"
+  ],
+  "ร้อน": [
+   "th/5bf2f98a441f.mp3",
+   "th/facf3f1924d7.mp3",
+   "th/a56c968d52be.mp3",
+   "th/ad7e5af0792e.mp3"
+  ],
+  "วันนี้": [
+   "th/c3a57c3f9894.mp3",
+   "th/a35eca4a1824.mp3",
+   "th/4ff08b7219b9.mp3",
+   "th/fd470ff5de05.mp3"
+  ],
+  "วันหยุด": [
+   "th/21e0c31bc3b0.mp3",
+   "th/a04c6b7355e7.mp3",
+   "th/d5191c950b6d.mp3",
+   "th/8fae265079f7.mp3"
+  ],
+  "วันเสาร์": [
+   "th/d62030ef217d.mp3",
+   "th/622d3126ff84.mp3",
+   "th/6db7d1654db9.mp3",
+   "th/3b9061904cb0.mp3"
+  ],
+  "สวย": [
+   "th/5e978d561b56.mp3",
+   "th/293cd9f46d32.mp3",
+   "th/27bea379398c.mp3",
+   "th/f1c8e712b74d.mp3"
+  ],
+  "สวัสดี": [
+   "th/5e23e28fec91.mp3",
+   "th/fdfd97cc5a04.mp3",
+   "th/64a9bac506a6.mp3",
+   "th/58f13b2081e4.mp3"
+  ],
+  "สองคน": [
+   "th/a852a53b1be3.mp3",
+   "th/fd086721afbf.mp3",
+   "th/90c656e04fae.mp3",
+   "th/587d597d3a1f.mp3"
+  ],
+  "สาม": [
+   "th/4ad823b18910.mp3",
+   "th/ad592b709176.mp3",
+   "th/d75eb00a0cc1.mp3",
+   "th/888220445eeb.mp3"
+  ],
+  "สีขาว": [
+   "th/39f6cdc0fb86.mp3",
+   "th/97712e1ac375.mp3",
+   "th/8fb38948ff39.mp3",
+   "th/dc5a20b9b9fc.mp3"
+  ],
+  "สีฟ้า": [
+   "th/2cec0967c37e.mp3",
+   "th/d2884ef12be9.mp3",
+   "th/70d5203317d6.mp3",
+   "th/956085f07b6e.mp3"
+  ],
+  "สีส้ม": [
+   "th/7bd94911bf34.mp3",
+   "th/fa44402ec97f.mp3",
+   "th/cf408819358b.mp3",
+   "th/9eb199c7ba3e.mp3"
+  ],
+  "สีแดง": [
+   "th/3277c4a7164d.mp3",
+   "th/d185b5ea7452.mp3",
+   "th/c4ca0ff5e975.mp3",
+   "th/314fcd0f221b.mp3"
+  ],
+  "สี่": [
+   "th/ae02a8e6d02e.mp3",
+   "th/0e0166c4f5db.mp3",
+   "th/ad8c1f076f69.mp3",
+   "th/68f7fcb2e6fd.mp3"
+  ],
+  "สี่ทุ่ม": [
+   "th/2639d7ed13e1.mp3",
+   "th/b72497628465.mp3",
+   "th/cc777d6dec11.mp3",
+   "th/e9be12f5f7e9.mp3"
+  ],
+  "หนังสือ": [
+   "th/8398c150ce48.mp3",
+   "th/811419b5da49.mp3",
+   "th/b49d19933e5b.mp3",
+   "th/aab0bfcf6cb0.mp3"
+  ],
+  "หนาว": [
+   "th/1fec3e185755.mp3",
+   "th/4b13bc1a38b8.mp3",
+   "th/ce959372aedf.mp3",
+   "th/04d44e8f7564.mp3"
+  ],
+  "หน้า": [
+   "th/e40120aaa68e.mp3",
+   "th/0f95e46bba6a.mp3",
+   "th/bebd8b256552.mp3",
+   "th/b7ea3944ca7a.mp3"
+  ],
+  "หมอเก่ง": [
+   "th/b6f3108a63e5.mp3",
+   "th/6b1c58e4c628.mp3",
+   "th/456e46ed838f.mp3",
+   "th/602f9c709f09.mp3"
+  ],
+  "หมา": [
+   "th/e3214d1c38c2.mp3",
+   "th/298ee791bb50.mp3",
+   "th/64b9c60d2690.mp3",
+   "th/b3a609a0576b.mp3"
+  ],
+  "หลัง": [
+   "th/c97f7f8e1421.mp3",
+   "th/2d6660ed76a7.mp3",
+   "th/b56fc294222c.mp3",
+   "th/1515e8f76601.mp3"
+  ],
+  "หิวข้าว": [
+   "th/996e43a5bb0d.mp3",
+   "th/8404c907043b.mp3",
+   "th/ef0e7a87379c.mp3",
+   "th/06fc9825e217.mp3"
+  ],
+  "หิวน้ำ": [
+   "th/9e680651962a.mp3",
+   "th/b272f366dba7.mp3",
+   "th/bb1fde538ce5.mp3",
+   "th/e19d53deebca.mp3"
+  ],
+  "ห้องนอน": [
+   "th/9a84d795cbbf.mp3",
+   "th/ba547b322cf7.mp3",
+   "th/b6e6495946b4.mp3",
+   "th/0ff8c13940c8.mp3"
+  ],
+  "ห้องน้ำ": [
+   "th/1cba658e5fb8.mp3",
+   "th/df3e1283c337.mp3",
+   "th/2706127addeb.mp3",
+   "th/da274eac0d31.mp3"
+  ],
+  "ห้า": [
+   "th/c3bbea9ba10c.mp3",
+   "th/8eb8088845ca.mp3",
+   "th/6cade25a1eec.mp3",
+   "th/5f9adf2c7bad.mp3"
+  ],
+  "อยากได้": [
+   "th/b9c6291877b8.mp3",
+   "th/f96c9bb06a6c.mp3",
+   "th/283fa40c047e.mp3",
+   "th/7c39af1e5ec2.mp3"
+  ],
+  "อร่อย": [
+   "th/c8f4e5244c81.mp3",
+   "th/d0cef6d3987f.mp3",
+   "th/16ee672412be.mp3",
+   "th/30b7cce7d2c1.mp3"
+  ],
+  "เก่า": [
+   "th/7d078231e360.mp3",
+   "th/53330fed3561.mp3",
+   "th/2aee0c5bc605.mp3",
+   "th/531b52f8fbd4.mp3"
+  ],
+  "เก้า": [
+   "th/daad7bff8355.mp3",
+   "th/cd61f1d2a32a.mp3",
+   "th/54014b8fe234.mp3",
+   "th/e13060fefc52.mp3"
+  ],
+  "เก้าอี้": [
+   "th/6dbdf33edb2c.mp3",
+   "th/c495cfe54845.mp3",
+   "th/219d01eac09a.mp3",
+   "th/a3a6fd697b96.mp3"
+  ],
+  "เจ็ด": [
+   "th/07a58f646c10.mp3",
+   "th/1232ddf0804d.mp3",
+   "th/17b949ccf9cf.mp3",
+   "th/91987ca8d358.mp3"
+  ],
+  "เจ็ดสิบ": [
+   "th/8a997d5b2031.mp3",
+   "th/6e7dbeae2dc9.mp3",
+   "th/4c236d192f18.mp3",
+   "th/f78189fe226b.mp3"
+  ],
+  "เสือ": [
+   "th/b15954f65d33.mp3",
+   "th/4c50ce8bd066.mp3",
+   "th/a99675382f99.mp3",
+   "th/b1d97d6ebc7c.mp3"
+  ],
+  "เสื้อ": [
+   "th/d120b96428e4.mp3",
+   "th/24bb97bd29c3.mp3",
+   "th/0673d4133571.mp3",
+   "th/2185cf13621f.mp3"
+  ],
+  "แต่งงาน": [
+   "th/df354d454fcd.mp3",
+   "th/fc182061e961.mp3",
+   "th/95109860b57c.mp3",
+   "th/df9673968af9.mp3"
+  ],
+  "แปด": [
+   "th/89f7b188ec8b.mp3",
+   "th/e70daab60be2.mp3",
+   "th/bfeef1d61d9b.mp3",
+   "th/d471195b7a46.mp3"
+  ],
+  "แมว": [
+   "th/2401163790cb.mp3",
+   "th/738bdb16e88f.mp3",
+   "th/9d85670b9a89.mp3",
+   "th/ac407224e752.mp3"
+  ],
+  "โรงแรม": [
+   "th/148823c327db.mp3",
+   "th/5ec02cedf8f3.mp3",
+   "th/f9d9686aee93.mp3",
+   "th/3b9202370d31.mp3"
+  ],
+  "ใกล้": [
+   "th/de6b623c932d.mp3",
+   "th/d4b9ca008318.mp3",
+   "th/fc340186d6e7.mp3",
+   "th/2f0519e7703b.mp3"
+  ],
+  "ใช่": [
+   "th/bc060aa63758.mp3",
+   "th/4a224512f5b7.mp3",
+   "th/94f829073b1a.mp3",
+   "th/2b2c0495cfca.mp3"
+  ],
+  "ใหม่": [
+   "th/c9c037b44861.mp3",
+   "th/07f6db879357.mp3",
+   "th/96df406b051c.mp3",
+   "th/f6debb1dbad4.mp3"
+  ],
+  "ไกล": [
+   "th/295d8aaacbde.mp3",
+   "th/786dd9b1d98e.mp3",
+   "th/5c873088bdd6.mp3",
+   "th/a4aaacb138e6.mp3"
+  ],
+  "ไข่": [
+   "th/ab4f4f2977bb.mp3",
+   "th/b75d29a69f87.mp3",
+   "th/0a51975a34f0.mp3",
+   "th/78605ce8cefc.mp3"
+  ],
+  "ไข่ขาว": [
+   "th/37d785d8f8ba.mp3",
+   "th/03f00cfcb6f1.mp3",
+   "th/bcabde84866b.mp3",
+   "th/bfc0b4ce5f29.mp3"
+  ],
+  "ไข้": [
+   "th/5912d54a81bd.mp3",
+   "th/763f52d59dcf.mp3",
+   "th/6cdf6197bd28.mp3",
+   "th/b2e5f0592c0d.mp3"
+  ],
+  "ไป": [
+   "th/48778e770727.mp3",
+   "th/46d27362f50a.mp3",
+   "th/020bb8f10621.mp3",
+   "th/8e41e593c6aa.mp3"
+  ],
+  "ไปบ้าน": [
+   "th/45f3c9334d15.mp3",
+   "th/1b55203f4c60.mp3",
+   "th/bb2a56f31cf5.mp3",
+   "th/f00a240f1b0c.mp3"
+  ],
+  "ไม่": [
+   "th/1e024298e3fd.mp3",
+   "th/a0fcf8c64a24.mp3",
+   "th/cbffe686c1d2.mp3",
+   "th/19823c3a62bf.mp3"
+  ],
+  "ไม่ร้อน": [
+   "th/2378c39731a2.mp3",
+   "th/b7839c31f0b3.mp3",
+   "th/f73e004e324c.mp3",
+   "th/418d198bfa74.mp3"
+  ],
+  "ไม่สวย": [
+   "th/c764ac75468c.mp3",
+   "th/7e86d8fec785.mp3",
+   "th/458d09560290.mp3",
+   "th/950920637653.mp3"
+  ],
+  "ไม่แพง": [
+   "th/a1ac8fadfc5f.mp3",
+   "th/71c6cc862820.mp3",
+   "th/7bb3d7ce5811.mp3",
+   "th/18aa5dc5e7da.mp3"
+  ],
+  "ไหม": [
+   "th/21a2bff639f2.mp3",
+   "th/837319b26eab.mp3",
+   "th/010b09e42115.mp3",
+   "th/87734dcee210.mp3"
+  ]
+ }
+}

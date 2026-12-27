@@ -33,6 +33,7 @@ button:disabled{opacity:1;cursor:default}
 .intro{display:flex;align-items:center;gap:10px;padding:4px 0}
 .intro p{font-size:16px;line-height:1.33;margin-top:7px;max-width:38ch}
 .intro:after{content:'';flex:none;width:clamp(68px,20vw,94px);aspect-ratio:1;border-radius:50%;border:1px solid;box-shadow:0 2px #76542180,inset 0 0 0 4px var(--face),inset 0 0 0 5px #cfaa59;background:var(--face) var(--art) center/68% no-repeat}
+.tag-lang{display:inline-block;font:700 13px/1 ui-rounded,system-ui,sans-serif;letter-spacing:.02em;background:#ffeb9b;border:1px solid var(--ink);border-radius:99px;padding:4px 10px;margin-bottom:6px}
 .mode{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px}
 .mode small{display:block;font-weight:500;color:var(--soft);font-size:14px;line-height:1.32}
 .menu{display:grid;grid-template-columns:44px 1fr auto;gap:2px 10px;border-radius:15px}
@@ -41,7 +42,11 @@ button:disabled{opacity:1;cursor:default}
 .status{font-size:13px;line-height:1.2;font-weight:650;text-align:right}
 .status:after{content:'';display:inline-block;width:6px;height:6px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 2px 1px 6px}
 .mini.key{font-size:15px;text-align:center;grid-template-columns:repeat(4,1fr)}
+.mini.key.k5{grid-template-columns:repeat(5,1fr);font-size:13px;gap:4px}
+.mini.key.k5 svg{width:34px;height:26px}
 .key svg{display:block;margin:auto}
+.greek-key{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:14px}
+.greek-key span{background:#f6efda;border-radius:9px;padding:4px 8px;font-weight:650}
 .privacy{font-size:14px;text-align:center}
 
 /* Listening face. The dial is identical for all questions. */
@@ -59,16 +64,23 @@ button:disabled{opacity:1;cursor:default}
 .replay svg{width:20px;flex:none}
 .word,.bare{font-size:clamp(30px,8.7vw,40px);font-weight:800;line-height:1.12;overflow-wrap:anywhere}
 .bare{font-size:clamp(34px,10vw,48px)}
+.blank{display:inline-block;min-width:1.3em;border-bottom:3px solid var(--you);color:transparent;background:#ffeb9b;border-radius:6px;padding:0 4px;margin:0 2px;line-height:.95}
 .seal{width:88px;transform:rotate(-9deg)}
 .seal svg{display:block;width:100%}
 .result{display:flex;align-items:center;gap:16px}
 .soft{color:var(--soft)}
 .tones{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tones button{display:flex;align-items:center;gap:10px;min-height:64px}
+.tones.t5 button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
 .tones svg,.mini svg{width:44px;height:32px;flex:none}
 .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mini button{padding:4px 0;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .mini button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pair button{min-height:96px;font-size:clamp(22px,6.6vw,30px);line-height:1.2;padding:10px 6px;text-wrap:balance}
 .pair small{margin-top:4px;display:block;font-size:16px;font-weight:500;color:var(--soft)}
+.stress-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.stress-picks button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;gap:2px;font-size:22px;padding:8px 4px}
+.stress-picks small{font-size:13px;font-weight:500;color:var(--soft)}
+.digraphs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.digraphs button{min-height:68px;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .good{color:var(--good)}.bad{color:var(--bad)}
 .chart{width:100%;height:auto;display:block}
 /* The presentation attribute remains the fallback and the recording test selector. */
@@ -84,7 +96,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}li:first-child{border:0}
 u{text-decoration:none;background:var(--sun);border-radius:8px;padding:0 4px}
 .grid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:5px;align-items:center;text-align:center}.grid button{padding:2px 0;min-height:52px;font-size:16px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}.grid small{font-weight:500;font-size:12px;color:var(--soft)}
-.grid .weak{background:#f8d3cb;border-color:var(--bad)}.grid .fair{background:#fbeec2}.grid .strong{background:#cfeccf;border-color:var(--good)}.grid button[aria-pressed=true]{outline:3px solid var(--ink)}
+.grid .weak,.wmap .weak{background:#f8d3cb;border-color:var(--bad)}.grid .fair,.wmap .fair{background:#fbeec2}.grid .strong,.wmap .strong{background:#cfeccf;border-color:var(--good)}.grid button[aria-pressed=true],.wmap button[aria-pressed=true]{outline:3px solid var(--ink)}
+.wmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wmap button{min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;line-height:1.15}
+.wmap small{font-size:12px;font-weight:500;color:var(--soft)}
+.map-head{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-top:4px}
 textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 @media(max-height:780px){
   #app{gap:11px}
@@ -99,7 +115,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   .menu{padding:9px;gap:2px 7px;font-size:16px;grid-template-columns:38px 1fr auto}
   .menu svg{width:38px}.status{font-size:12px}
   .tones button{gap:6px;padding:6px;font-size:16px}
-  .mini button{font-size:13px}.mini.key{font-size:14px}
+  .mini button{font-size:13px}.mini.key{font-size:14px}.mini.key.k5{font-size:12px}
+  .mini.key.k5 svg{width:28px;height:22px}
   .replay button{font-size:15px;gap:4px}
 }
 @media(max-height:600px){
@@ -131,6 +148,9 @@ return Clips;
 });
 </script>
 <script>/*DECK*/</script>
+<script>const PACKS = {};</script>
+<script>/*PACK_TH*/</script>
+<script>/*PACK_EL*/</script>
 <script>/*PITCH*/</script>
 <script>/*SHARED*/</script>
 <script>/*MAIN*/</script>

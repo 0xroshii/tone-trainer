@@ -39,6 +39,7 @@ button:disabled{opacity:1;cursor:default}
 .intro{display:flex;align-items:center;gap:10px;padding:4px 0}
 .intro p{font-size:16px;line-height:1.33;margin-top:7px;max-width:38ch}
 .intro:after{content:'';flex:none;width:clamp(68px,20vw,94px);aspect-ratio:1;border-radius:50%;border:1px solid;box-shadow:0 2px #76542180,inset 0 0 0 4px var(--face),inset 0 0 0 5px #cfaa59;background:var(--face) var(--art) center/68% no-repeat}
+.tag-lang{display:inline-block;font:700 13px/1 ui-rounded,system-ui,sans-serif;letter-spacing:.02em;background:#ffeb9b;border:1px solid var(--ink);border-radius:99px;padding:4px 10px;margin-bottom:6px}
 .mode{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px}
 .mode small{display:block;font-weight:500;color:var(--soft);font-size:14px;line-height:1.32}
 .menu{display:grid;grid-template-columns:44px 1fr auto;gap:2px 10px;border-radius:15px}
@@ -47,7 +48,11 @@ button:disabled{opacity:1;cursor:default}
 .status{font-size:13px;line-height:1.2;font-weight:650;text-align:right}
 .status:after{content:'';display:inline-block;width:6px;height:6px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 2px 1px 6px}
 .mini.key{font-size:15px;text-align:center;grid-template-columns:repeat(4,1fr)}
+.mini.key.k5{grid-template-columns:repeat(5,1fr);font-size:13px;gap:4px}
+.mini.key.k5 svg{width:34px;height:26px}
 .key svg{display:block;margin:auto}
+.greek-key{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:14px}
+.greek-key span{background:#f6efda;border-radius:9px;padding:4px 8px;font-weight:650}
 .privacy{font-size:14px;text-align:center}
 
 /* Listening face. The dial is identical for all questions. */
@@ -65,16 +70,23 @@ button:disabled{opacity:1;cursor:default}
 .replay svg{width:20px;flex:none}
 .word,.bare{font-size:clamp(30px,8.7vw,40px);font-weight:800;line-height:1.12;overflow-wrap:anywhere}
 .bare{font-size:clamp(34px,10vw,48px)}
+.blank{display:inline-block;min-width:1.3em;border-bottom:3px solid var(--you);color:transparent;background:#ffeb9b;border-radius:6px;padding:0 4px;margin:0 2px;line-height:.95}
 .seal{width:88px;transform:rotate(-9deg)}
 .seal svg{display:block;width:100%}
 .result{display:flex;align-items:center;gap:16px}
 .soft{color:var(--soft)}
 .tones{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tones button{display:flex;align-items:center;gap:10px;min-height:64px}
+.tones.t5 button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
 .tones svg,.mini svg{width:44px;height:32px;flex:none}
 .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mini button{padding:4px 0;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .mini button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pair button{min-height:96px;font-size:clamp(22px,6.6vw,30px);line-height:1.2;padding:10px 6px;text-wrap:balance}
 .pair small{margin-top:4px;display:block;font-size:16px;font-weight:500;color:var(--soft)}
+.stress-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.stress-picks button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;gap:2px;font-size:22px;padding:8px 4px}
+.stress-picks small{font-size:13px;font-weight:500;color:var(--soft)}
+.digraphs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.digraphs button{min-height:68px;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .good{color:var(--good)}.bad{color:var(--bad)}
 .chart{width:100%;height:auto;display:block}
 /* The presentation attribute remains the fallback and the recording test selector. */
@@ -90,7 +102,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}li:first-child{border:0}
 u{text-decoration:none;background:var(--sun);border-radius:8px;padding:0 4px}
 .grid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:5px;align-items:center;text-align:center}.grid button{padding:2px 0;min-height:52px;font-size:16px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}.grid small{font-weight:500;font-size:12px;color:var(--soft)}
-.grid .weak{background:#f8d3cb;border-color:var(--bad)}.grid .fair{background:#fbeec2}.grid .strong{background:#cfeccf;border-color:var(--good)}.grid button[aria-pressed=true]{outline:3px solid var(--ink)}
+.grid .weak,.wmap .weak{background:#f8d3cb;border-color:var(--bad)}.grid .fair,.wmap .fair{background:#fbeec2}.grid .strong,.wmap .strong{background:#cfeccf;border-color:var(--good)}.grid button[aria-pressed=true],.wmap button[aria-pressed=true]{outline:3px solid var(--ink)}
+.wmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wmap button{min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;line-height:1.15}
+.wmap small{font-size:12px;font-weight:500;color:var(--soft)}
+.map-head{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-top:4px}
 textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 @media(max-height:780px){
   #app{gap:11px}
@@ -105,7 +121,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   .menu{padding:9px;gap:2px 7px;font-size:16px;grid-template-columns:38px 1fr auto}
   .menu svg{width:38px}.status{font-size:12px}
   .tones button{gap:6px;padding:6px;font-size:16px}
-  .mini button{font-size:13px}.mini.key{font-size:14px}
+  .mini button{font-size:13px}.mini.key{font-size:14px}.mini.key.k5{font-size:12px}
+  .mini.key.k5 svg{width:28px;height:22px}
   .replay button{font-size:15px;gap:4px}
 }
 @media(max-height:600px){
@@ -118,7 +135,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 <body>
 <main id="app"></main>
 <div id="live" aria-live="polite" style="position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<script>const CLIPS = {"一下":["d81b2bf5dcec.mp3","d853205fad21.mp3","564984563a78.mp3","027e37450ce5.mp3"],"一个":["04b0695f9e2b.mp3","5761642a8dfe.mp3","6d54926790ab.mp3","56fc78f4c057.mp3"],"一块":["53c122e9c70b.mp3","d76e5981d5c9.mp3","0dc016278718.mp3","5aa22841d9de.mp3"],"一天":["93ae8eddbfc3.mp3","c955a40f496f.mp3","76194e99d7cf.mp3","3d5c4af86853.mp3"],"一年":["bb2cd87b8465.mp3","e56ae9fff2e5.mp3","233cb2151568.mp3","470c4c8db8d2.mp3"],"一杯":["df25808e9caa.mp3","261cd7eb797f.mp3","bb72c28db324.mp3","0425db7d4e7b.mp3"],"一样":["cfde66c0eb4e.mp3","d63767aa74cb.mp3","8467e2932ddf.mp3","dbf2276aaa29.mp3"],"一点儿":["0081c1f99437.mp3","cb7b7e405af2.mp3","204d5897070d.mp3","aeda3de18203.mp3"],"一百":["40ca66a6b9ba.mp3","07874139892e.mp3","acdf424f3735.mp3","ab438c046168.mp3"],"一起":["e2df5b637861.mp3","5c8fed822ffe.mp3","a42098a8ff3c.mp3","536388d9c3c8.mp3"],"七":["7d738dbea370.mp3","ed888fae2fdd.mp3","73505afc2181.mp3","713aee67a5a2.mp3"],"三":["04d597ccb4ea.mp3","d7fdd7cdc962.mp3","905f71cd79fe.mp3","89e2cfa4d2f5.mp3"],"上学":["886a8639342f.mp3","6900f9f57f39.mp3","3309169491e1.mp3","6783e28d0adb.mp3"],"下午":["dca9cca9a0b7.mp3","4dcf661cc5a9.mp3","108b0e78ecc6.mp3","45e96fc763e7.mp3"],"不喜欢":["26e8aa929310.mp3","c56d237632af.mp3","60916f02af66.mp3","3727e9dd31cc.mp3"],"不喝":["638b7b18a715.mp3","67c5e49f3c8b.mp3","8618f141a257.mp3","317d94adb43f.mp3"],"不好":["15b8f2bf85a0.mp3","f479508ed4dd.mp3","f19d2f9404be.mp3","6451fc74c6c3.mp3"],"不客气":["68ea9a6c3a65.mp3","3c716a59b5bc.mp3","f3401c0bb67e.mp3","c8092aadfe5c.mp3"],"不对":["fa4a07bfdf0b.mp3","f9a2b4d1c525.mp3","b8180cf32ee7.mp3","16d02b61a281.mp3"],"不忙":["92282f514afe.mp3","b07298595b29.mp3","8b75738ebd6a.mp3","27cbc779e8ef.mp3"],"不是":["479741de59e7.mp3","23f0f7810419.mp3","3f5e96854f6c.mp3","94de18d40324.mp3"],"不要":["8184814b82a1.mp3","629d6b642121.mp3","19a1cc43e0e0.mp3","890a84d47b17.mp3"],"不错":["332c3c081ff2.mp3","013db017473b.mp3","8b4380c384dc.mp3","7788372d0f22.mp3"],"东西":["468c12cc7842.mp3","98f4918419e2.mp3","22a9f4c37548.mp3","48edd544de86.mp3"],"两":["0c91895ab24e.mp3","7e0c2745ff69.mp3","8bb7fd1a4f1c.mp3","65d54f5f3ef6.mp3"],"中国":["9a085336e7af.mp3","5a518d4eda60.mp3","4e5b7241bf30.mp3","e1171f339379.mp3"],"九":["fb770aff8bf4.mp3","775e032d5424.mp3","56b15b0407d5.mp3","69d7668b0174.mp3"],"书":["b0d2c6df7c8e.mp3","a6a65dfdfe6f.mp3","082ca1ef5b8e.mp3","879378c3814d.mp3"],"买":["877d093bf3c4.mp3","e24469ba51a5.mp3","aad26c7e14e9.mp3","829c66ea09fd.mp3"],"二":["4089c1e626c9.mp3","6c408fda1163.mp3","4c658434bfdc.mp3","96279a526f56.mp3"],"五":["72225d699db1.mp3","7a188dd62cb6.mp3","8d175e196198.mp3","d25065fbb30d.mp3"],"交易":["270317bdfa32.mp3","89db527a5c14.mp3","6b4e55509fb6.mp3","bb8ab638a3ef.mp3"],"人":["cf5b7092ca81.mp3","cc46a489b729.mp3","b8e4896bb2a7.mp3","7c5c9e84d172.mp3"],"今天":["021e7483827a.mp3","51b4ed255d65.mp3","e32465c91442.mp3","f1e99c9d057c.mp3"],"今年":["b9e2657ae4ae.mp3","44e87459529f.mp3","56f24b937839.mp3","8ced68c5c434.mp3"],"你":["7b4ffc5cd2e1.mp3","89d693d7fab5.mp3","cd101e19509a.mp3","e73ea2d8e6bc.mp3"],"你们":["a724614bedb6.mp3","95c157e829ac.mp3","cc85f4084426.mp3","b64b0d1d2f40.mp3"],"你好":["d14638e97f7e.mp3","f11004d3464f.mp3","d41ee10a9e8f.mp3","dde8d62a0d51.mp3"],"八":["547efa8977b6.mp3","43484011cefc.mp3","b69668da2792.mp3","7e62b5f6b3b7.mp3"],"六":["9eb5f35aa733.mp3","6c082a8e9d04.mp3","4b5252f62d97.mp3","e0d96a269733.mp3"],"再见":["06be779fdfa9.mp3","307e9e8ad7fc.mp3","52e9a8acf1fe.mp3","8133cd3bfde4.mp3"],"冷":["e2fef8dd7d38.mp3","ffb12de708af.mp3","479277ee3bb8.mp3","3e891acf3e1a.mp3"],"减":["8a3df8cb21b7.mp3","6175a0c62763.mp3","38563c7a98a4.mp3","854c16936f4e.mp3"],"加":["639dd260c040.mp3","98c1f467e7c8.mp3","73ba3f89c86c.mp3","7e3927b9ae2f.mp3"],"医院":["2753c83390e4.mp3","23159ac57edb.mp3","42250a42a86a.mp3","e4695e73adab.mp3"],"十":["9606465b5b43.mp3","7a3cfdab288b.mp3","1b12dd74824a.mp3","a5652488b4d6.mp3"],"十一":["75dafb25e465.mp3","731e0b243f49.mp3","270d84a7396f.mp3","3e72aec9b7f7.mp3"],"十四":["babdeda64358.mp3","0b9ff4b2b023.mp3","ee6f53e47180.mp3","4045fbceffd4.mp3"],"卖":["a5e756e82f47.mp3","b4441107dd4d.mp3","a6363cbc22d2.mp3","709b5aae917e.mp3"],"去":["7292872e1416.mp3","04394713e01d.mp3","3c2406e7ec49.mp3","d66c711a8564.mp3"],"可乐":["feaf5c93f95f.mp3","21f88dc40055.mp3","724c0f5ff404.mp3","2172c687a214.mp3"],"可以":["d5dc55643780.mp3","974a86269bcb.mp3","c71386542717.mp3","957afaa65cde.mp3"],"吃":["d25fe5a7723f.mp3","a60b89896681.mp3","dfc5f1f4a4a0.mp3","e4b707bd3e53.mp3"],"同学":["00db7e4e5ad7.mp3","b8b675059ade.mp3","b8902dbe7050.mp3","a336c1863fa6.mp3"],"名字":["ac2a92af0a46.mp3","05fd862e100d.mp3","7e1e561d10b8.mp3","3f5bcfad6b95.mp3"],"咖啡":["707d66388b3d.mp3","c0a2891513b2.mp3","293e65bccbf6.mp3","5057bc94456c.mp3"],"哪儿":["ec78aa7a55a5.mp3","e160455ffadb.mp3","4c96b6f042e4.mp3","1ba3d88a4a44.mp3"],"喜欢":["36caa077a121.mp3","5fbaa74d0caf.mp3","9249139f25e6.mp3","0682ff6b5599.mp3"],"喝":["9377fc0625af.mp3","4ec84a8c803c.mp3","9248c9704227.mp3","ff4733bddba4.mp3"],"喝水":["e21fe7960fdb.mp3","d8285c0fa52b.mp3","75904df23bb6.mp3","ef97468d5457.mp3"],"四":["48b572dfc103.mp3","1882a99edcf3.mp3","833675ec01e8.mp3","056574bf1b05.mp3"],"四十":["842286a4e213.mp3","31e78bb5ff15.mp3","8665c4dd0730.mp3","701f1206fe62.mp3"],"坐":["e70a08885e56.mp3","761b64164a89.mp3","a6d9ebe89b98.mp3","708bf8bbd76d.mp3"],"大":["8874df30f68b.mp3","d53dc252d3c8.mp3","082f3af06d0d.mp3","a2cef3d936e4.mp3"],"大学":["e1b2b934a28b.mp3","31e567ce11f9.mp3","bfceadb342bd.mp3","ffc4ea0d64c6.mp3"],"大家":["65dfcecde584.mp3","1cb142fe5a60.mp3","f2a5833c5b8f.mp3","b8fa3e4b3445.mp3"],"女儿":["1ed6aa2ee9e2.mp3","79e631be0126.mp3","59bb400f41b3.mp3","654e7d5f225d.mp3"],"好吃":["05b9dd38c8cb.mp3","a60c4510ddb1.mp3","a9ad1fc0f621.mp3","5fbe1af6ff97.mp3"],"妈妈":["b8e9a0e90b08.mp3","9ec813c19766.mp3","139f29e1a4b8.mp3","f8ee5bb1c986.mp3"],"学习":["d9086ff07412.mp3","c17b19ded601.mp3","4b295cf07895.mp3","e2a88c959cb5.mp3"],"学校":["00877291b066.mp3","daf421ed3692.mp3","019277ff8a0f.mp3","c3bc642bfd5d.mp3"],"小时":["11bd8dd6697c.mp3","5ea4b60fc856.mp3","3d05bbf7313e.mp3","873be43b98e3.mp3"],"开始":["a72958d65e99.mp3","f5702e11a2b6.mp3","7b0e333b9575.mp3","0bf7afeacc1b.mp3"],"弟弟":["85ca021f953b.mp3","f35c4243deaa.mp3","d49a7c7d322c.mp3","daf656f67caa.mp3"],"很可爱":["d0db8cd6cb4d.mp3","8fe3c1db4d8b.mp3","5c5da315c88a.mp3","5404ba3eb126.mp3"],"很多猫":["7b7abc76f929.mp3","967e74edf6e3.mp3","a81c5d03898c.mp3","4ae95692ebbe.mp3"],"很好":["2227051d5b70.mp3","91c591e03e39.mp3","f47844d7af31.mp3","2967343781e0.mp3"],"很忙":["aa399a0659a8.mp3","eb07e5c50156.mp3","ede959f096da.mp3","bdb7bdf9cff9.mp3"],"忙":["4edd3d69f84f.mp3","10560e9e0b55.mp3","ae4bf8a99408.mp3","3624f4895716.mp3"],"我":["5579236387ff.mp3","7236ebf88bf4.mp3","daea19a65e8e.mp3","7c0561918fcb.mp3"],"房间":["4c4c718f6ed3.mp3","11e3cb419279.mp3","b723636b6601.mp3","ff23b6287978.mp3"],"手表":["2b5adf769c33.mp3","1cd5299b3a6a.mp3","05338890badd.mp3","9e47c9a501c6.mp3"],"日内":["7afc40ab3aea.mp3","3b16aa853254.mp3","a039c7fc1da9.mp3","a0c3089e8a30.mp3"],"日内交易":["9c9a4ef5a309.mp3","a8ef74f8d2b7.mp3","f5358dd6b34f.mp3","632bb09ec8f6.mp3"],"明天":["9453f4a43315.mp3","a47756a9571c.mp3","d17eaf008dde.mp3","6d97a7e5ccee.mp3"],"昨天":["e616a56598d8.mp3","a73e13aff3f4.mp3","396033f1697d.mp3","dd2d09f2bc53.mp3"],"有点儿":["25927a007ad3.mp3","0e1ec6260ea5.mp3","2ce485eb52fd.mp3","e9066b4ec987.mp3"],"朋友":["3ec5da09902a.mp3","ce235fdf464c.mp3","4aaf91a0cd00.mp3","10b293492dcc.mp3"],"来":["a4d4d1591d50.mp3","56e66b8e9011.mp3","e6963bc26e67.mp3","f747768c0f48.mp3"],"杯":["f6083ee5efc3.mp3","6ff525ca45f5.mp3","a2b45a258e96.mp3","053b1e73012c.mp3"],"杯子":["0f30f3b100ba.mp3","67b4ae788ff6.mp3","6fcbd7151999.mp3","bcf61fd7580b.mp3"],"椅子":["99b66330c6f3.mp3","8c6c7c393511.mp3","c0a184c005aa.mp3","57d9afb7f5b3.mp3"],"欢迎":["41d1fbe6fbc5.mp3","2b913172bcd3.mp3","5a4971380c82.mp3","3fa0050e19cb.mp3"],"每天":["56e766952083.mp3","c6d658cb8884.mp3","40b363f613cb.mp3","17cbf187292f.mp3"],"气泡水":["b6245b128ecd.mp3","bb29f94d20ef.mp3","c81a0e09684d.mp3","d01a3fe46a06.mp3"],"水":["d84ba48d5355.mp3","a499b9d86366.mp3","6293e811edd5.mp3","15b27a8459d6.mp3"],"水果":["743734c3a5ef.mp3","fe33ee8eabb3.mp3","ba476870cec3.mp3","863f20b3d433.mp3"],"汉语":["deaa4be4aefb.mp3","a9acb6353731.mp3","9d98d40514e3.mp3","a7882d91a0d5.mp3"],"汽水":["3919cdae3375.mp3","4e3d154ceef6.mp3","401b1d9e2579.mp3","fba0de0f587b.mp3"],"汽车":["18b886a4758d.mp3","d24e859dbfe9.mp3","0abf5d9ca5b7.mp3","3005000864c1.mp3"],"没有":["aacafd302b08.mp3","ca93a9801b05.mp3","c1285d5fca12.mp3","3ccf034ea9ea.mp3"],"炒股":["6fcbc779438d.mp3","db6c01171eab.mp3","85a2bb166363.mp3","bd475d423183.mp3"],"热":["4771476d77b9.mp3","b869c9c628f8.mp3","23dfe0ceee1d.mp3","790e6c32d589.mp3"],"爷爷":["32dd45c464a4.mp3","8ab151cd7a14.mp3","7176edf5cf5e.mp3","714f4007517f.mp3"],"爸爸":["b42020e96635.mp3","5e6236f0112f.mp3","036eab8747ab.mp3","fc9b08403e45.mp3"],"牛奶":["c76f155b386a.mp3","fec7164b22bf.mp3","1780f81f69e2.mp3","f144f19135ac.mp3"],"狗":["5f75f87e8d09.mp3","dc4b33154c67.mp3","a6bb134849a3.mp3","0cfd741d3cac.mp3"],"猫":["60088590e7a5.mp3","32269120ee02.mp3","42c101350754.mp3","ed71e3be152a.mp3"],"现在":["8e5e612ff0d8.mp3","c155d590ed09.mp3","2184179062e4.mp3","9729b2ea5d9d.mp3"],"白色":["7b24f768ca13.mp3","b566f207395a.mp3","cbf5489c1425.mp3","101b937a91cf.mp3"],"百":["984c503b192f.mp3","29455843fb25.mp3","97daa6724681.mp3","e7328f0f3d28.mp3"],"睡":["92f5413a753c.mp3","a3d18726fad1.mp3","9d489886262d.mp3","814048e01cbf.mp3"],"知道":["f3f259c133a8.mp3","ce458978231d.mp3","791f2bb98deb.mp3","916848dd7ac9.mp3"],"第一":["3363983f5f6b.mp3","1ae430b976d6.mp3","c74afb0e7686.mp3","0905e245cc02.mp3"],"米饭":["e62ff32b7fae.mp3","08dd0c128f20.mp3","71808a290239.mp3","a861f32e747c.mp3"],"美国":["30c514e50990.mp3","f352b4daafef.mp3","395f30ea141d.mp3","3248df3db3ea.mp3"],"老师":["08d8cd76e0fa.mp3","a51d3b9bfba3.mp3","61dd82ba94d6.mp3","bc5ff9b921a5.mp3"],"考试":["e5630500f887.mp3","c4b8200249a2.mp3","33518a166dba.mp3","c3af28b0e9fe.mp3"],"苏打水":["b44e0bcd376a.mp3","dc72ad13c3ea.mp3","7a196e9cc8c8.mp3","487eef336a05.mp3"],"苹果":["10c049652481.mp3","e9db4d791acb.mp3","68734cc192b1.mp3","623e3b3aa16d.mp3"],"茶":["5b0920b9b0fe.mp3","dc24c035aff3.mp3","99f84fce74c4.mp3","967f833fef30.mp3"],"菜":["ebdfc2554bfe.mp3","61c343c74d14.mp3","a18a426a1d1c.mp3","dbe483dcbca8.mp3"],"读":["a71be8eb1a7a.mp3","e3127bfcf89a.mp3","0ab985e3af42.mp3","81f77cb787a1.mp3"],"谢谢":["c556c01ed743.mp3","e63c325cd8f6.mp3","1fcb12ca4cbd.mp3","4eb41a55f9ee.mp3"],"贵":["954f845b1383.mp3","ddb6c31d11c3.mp3","5b573e461ce4.mp3","e5821dad1369.mp3"],"身体":["9d6109412deb.mp3","12968fbd9338.mp3","73c743a53c18.mp3","3c7146f5e970.mp3"],"车":["efb0a5ee11e8.mp3","60bf3e28a144.mp3","b2833fe67549.mp3","4aacb7a81568.mp3"],"这只猫":["d554be2c7788.mp3","9ffbd3b7a82a.mp3","4625a0482087.mp3","dba81c7741b5.mp3"],"迟到":["b40d3ea878b0.mp3","f51cebdbb05c.mp3","8147c03d21a3.mp3","d71882d4d9b5.mp3"],"那儿":["aedb529dbe92.mp3","479b65e32747.mp3","0e5abf4f490d.mp3","dabffbe4def4.mp3"],"那只猫":["aeb4947d9569.mp3","42b4577482fd.mp3","91fd10a33e2d.mp3","e09f8db52891.mp3"],"钱":["712943578810.mp3","0e9a3b2cd429.mp3","2e98b20b3aeb.mp3","e0654a80f3d2.mp3"],"银行":["3b5ce4277e49.mp3","2394c895130a.mp3","1c3a04d68bb2.mp3","e4641b4c9c43.mp3"],"问题":["ae8dfe267339.mp3","3e5f42fcd7c1.mp3","af0cad9be00a.mp3","50c493f9e33d.mp3"],"零":["51f298cfdbca.mp3","1919777a6c19.mp3","6b2b8ba141b1.mp3","2d5281455b87.mp3"],"面包":["da22696c40e6.mp3","0c67df3ed83e.mp3","99731f0b24a0.mp3","0470081461b9.mp3"],"飞机":["30f4d11c2bea.mp3","2c30186ab2c4.mp3","061b8fb21b3b.mp3","a0fc1f23ba75.mp3"],"高兴":["25b97a306e6d.mp3","3b8bd54c4ea7.mp3","67c3d76e99a3.mp3","4a05262d0d29.mp3"]};</script>
+<script>const CLIPS = (() => { const m = {"zh-CN":{"一下":["d81b2bf5dcec.mp3","d853205fad21.mp3","564984563a78.mp3","027e37450ce5.mp3"],"一个":["04b0695f9e2b.mp3","5761642a8dfe.mp3","6d54926790ab.mp3","56fc78f4c057.mp3"],"一块":["53c122e9c70b.mp3","d76e5981d5c9.mp3","0dc016278718.mp3","5aa22841d9de.mp3"],"一天":["93ae8eddbfc3.mp3","c955a40f496f.mp3","76194e99d7cf.mp3","3d5c4af86853.mp3"],"一年":["bb2cd87b8465.mp3","e56ae9fff2e5.mp3","233cb2151568.mp3","470c4c8db8d2.mp3"],"一杯":["df25808e9caa.mp3","261cd7eb797f.mp3","bb72c28db324.mp3","0425db7d4e7b.mp3"],"一样":["cfde66c0eb4e.mp3","d63767aa74cb.mp3","8467e2932ddf.mp3","dbf2276aaa29.mp3"],"一点儿":["0081c1f99437.mp3","cb7b7e405af2.mp3","204d5897070d.mp3","aeda3de18203.mp3"],"一百":["40ca66a6b9ba.mp3","07874139892e.mp3","acdf424f3735.mp3","ab438c046168.mp3"],"一起":["e2df5b637861.mp3","5c8fed822ffe.mp3","a42098a8ff3c.mp3","536388d9c3c8.mp3"],"七":["7d738dbea370.mp3","ed888fae2fdd.mp3","73505afc2181.mp3","713aee67a5a2.mp3"],"三":["04d597ccb4ea.mp3","d7fdd7cdc962.mp3","905f71cd79fe.mp3","89e2cfa4d2f5.mp3"],"上学":["886a8639342f.mp3","6900f9f57f39.mp3","3309169491e1.mp3","6783e28d0adb.mp3"],"下午":["dca9cca9a0b7.mp3","4dcf661cc5a9.mp3","108b0e78ecc6.mp3","45e96fc763e7.mp3"],"不喜欢":["26e8aa929310.mp3","c56d237632af.mp3","60916f02af66.mp3","3727e9dd31cc.mp3"],"不喝":["638b7b18a715.mp3","67c5e49f3c8b.mp3","8618f141a257.mp3","317d94adb43f.mp3"],"不好":["15b8f2bf85a0.mp3","f479508ed4dd.mp3","f19d2f9404be.mp3","6451fc74c6c3.mp3"],"不客气":["68ea9a6c3a65.mp3","3c716a59b5bc.mp3","f3401c0bb67e.mp3","c8092aadfe5c.mp3"],"不对":["fa4a07bfdf0b.mp3","f9a2b4d1c525.mp3","b8180cf32ee7.mp3","16d02b61a281.mp3"],"不忙":["92282f514afe.mp3","b07298595b29.mp3","8b75738ebd6a.mp3","27cbc779e8ef.mp3"],"不是":["479741de59e7.mp3","23f0f7810419.mp3","3f5e96854f6c.mp3","94de18d40324.mp3"],"不要":["8184814b82a1.mp3","629d6b642121.mp3","19a1cc43e0e0.mp3","890a84d47b17.mp3"],"不错":["332c3c081ff2.mp3","013db017473b.mp3","8b4380c384dc.mp3","7788372d0f22.mp3"],"东西":["468c12cc7842.mp3","98f4918419e2.mp3","22a9f4c37548.mp3","48edd544de86.mp3"],"两":["0c91895ab24e.mp3","7e0c2745ff69.mp3","8bb7fd1a4f1c.mp3","65d54f5f3ef6.mp3"],"中国":["9a085336e7af.mp3","5a518d4eda60.mp3","4e5b7241bf30.mp3","e1171f339379.mp3"],"九":["fb770aff8bf4.mp3","775e032d5424.mp3","56b15b0407d5.mp3","69d7668b0174.mp3"],"书":["b0d2c6df7c8e.mp3","a6a65dfdfe6f.mp3","082ca1ef5b8e.mp3","879378c3814d.mp3"],"买":["877d093bf3c4.mp3","e24469ba51a5.mp3","aad26c7e14e9.mp3","829c66ea09fd.mp3"],"二":["4089c1e626c9.mp3","6c408fda1163.mp3","4c658434bfdc.mp3","96279a526f56.mp3"],"五":["72225d699db1.mp3","7a188dd62cb6.mp3","8d175e196198.mp3","d25065fbb30d.mp3"],"交易":["270317bdfa32.mp3","89db527a5c14.mp3","6b4e55509fb6.mp3","bb8ab638a3ef.mp3"],"人":["cf5b7092ca81.mp3","cc46a489b729.mp3","b8e4896bb2a7.mp3","7c5c9e84d172.mp3"],"今天":["021e7483827a.mp3","51b4ed255d65.mp3","e32465c91442.mp3","f1e99c9d057c.mp3"],"今年":["b9e2657ae4ae.mp3","44e87459529f.mp3","56f24b937839.mp3","8ced68c5c434.mp3"],"你":["7b4ffc5cd2e1.mp3","89d693d7fab5.mp3","cd101e19509a.mp3","e73ea2d8e6bc.mp3"],"你们":["a724614bedb6.mp3","95c157e829ac.mp3","cc85f4084426.mp3","b64b0d1d2f40.mp3"],"你好":["d14638e97f7e.mp3","f11004d3464f.mp3","d41ee10a9e8f.mp3","dde8d62a0d51.mp3"],"八":["547efa8977b6.mp3","43484011cefc.mp3","b69668da2792.mp3","7e62b5f6b3b7.mp3"],"六":["9eb5f35aa733.mp3","6c082a8e9d04.mp3","4b5252f62d97.mp3","e0d96a269733.mp3"],"再见":["06be779fdfa9.mp3","307e9e8ad7fc.mp3","52e9a8acf1fe.mp3","8133cd3bfde4.mp3"],"冷":["e2fef8dd7d38.mp3","ffb12de708af.mp3","479277ee3bb8.mp3","3e891acf3e1a.mp3"],"减":["8a3df8cb21b7.mp3","6175a0c62763.mp3","38563c7a98a4.mp3","854c16936f4e.mp3"],"加":["639dd260c040.mp3","98c1f467e7c8.mp3","73ba3f89c86c.mp3","7e3927b9ae2f.mp3"],"医院":["2753c83390e4.mp3","23159ac57edb.mp3","42250a42a86a.mp3","e4695e73adab.mp3"],"十":["9606465b5b43.mp3","7a3cfdab288b.mp3","1b12dd74824a.mp3","a5652488b4d6.mp3"],"十一":["75dafb25e465.mp3","731e0b243f49.mp3","270d84a7396f.mp3","3e72aec9b7f7.mp3"],"十四":["babdeda64358.mp3","0b9ff4b2b023.mp3","ee6f53e47180.mp3","4045fbceffd4.mp3"],"卖":["a5e756e82f47.mp3","b4441107dd4d.mp3","a6363cbc22d2.mp3","709b5aae917e.mp3"],"去":["7292872e1416.mp3","04394713e01d.mp3","3c2406e7ec49.mp3","d66c711a8564.mp3"],"可乐":["feaf5c93f95f.mp3","21f88dc40055.mp3","724c0f5ff404.mp3","2172c687a214.mp3"],"可以":["d5dc55643780.mp3","974a86269bcb.mp3","c71386542717.mp3","957afaa65cde.mp3"],"吃":["d25fe5a7723f.mp3","a60b89896681.mp3","dfc5f1f4a4a0.mp3","e4b707bd3e53.mp3"],"同学":["00db7e4e5ad7.mp3","b8b675059ade.mp3","b8902dbe7050.mp3","a336c1863fa6.mp3"],"名字":["ac2a92af0a46.mp3","05fd862e100d.mp3","7e1e561d10b8.mp3","3f5bcfad6b95.mp3"],"咖啡":["707d66388b3d.mp3","c0a2891513b2.mp3","293e65bccbf6.mp3","5057bc94456c.mp3"],"哪儿":["ec78aa7a55a5.mp3","e160455ffadb.mp3","4c96b6f042e4.mp3","1ba3d88a4a44.mp3"],"喜欢":["36caa077a121.mp3","5fbaa74d0caf.mp3","9249139f25e6.mp3","0682ff6b5599.mp3"],"喝":["9377fc0625af.mp3","4ec84a8c803c.mp3","9248c9704227.mp3","ff4733bddba4.mp3"],"喝水":["e21fe7960fdb.mp3","d8285c0fa52b.mp3","75904df23bb6.mp3","ef97468d5457.mp3"],"四":["48b572dfc103.mp3","1882a99edcf3.mp3","833675ec01e8.mp3","056574bf1b05.mp3"],"四十":["842286a4e213.mp3","31e78bb5ff15.mp3","8665c4dd0730.mp3","701f1206fe62.mp3"],"坐":["e70a08885e56.mp3","761b64164a89.mp3","a6d9ebe89b98.mp3","708bf8bbd76d.mp3"],"大":["8874df30f68b.mp3","d53dc252d3c8.mp3","082f3af06d0d.mp3","a2cef3d936e4.mp3"],"大学":["e1b2b934a28b.mp3","31e567ce11f9.mp3","bfceadb342bd.mp3","ffc4ea0d64c6.mp3"],"大家":["65dfcecde584.mp3","1cb142fe5a60.mp3","f2a5833c5b8f.mp3","b8fa3e4b3445.mp3"],"女儿":["1ed6aa2ee9e2.mp3","79e631be0126.mp3","59bb400f41b3.mp3","654e7d5f225d.mp3"],"好吃":["05b9dd38c8cb.mp3","a60c4510ddb1.mp3","a9ad1fc0f621.mp3","5fbe1af6ff97.mp3"],"妈妈":["b8e9a0e90b08.mp3","9ec813c19766.mp3","139f29e1a4b8.mp3","f8ee5bb1c986.mp3"],"学习":["d9086ff07412.mp3","c17b19ded601.mp3","4b295cf07895.mp3","e2a88c959cb5.mp3"],"学校":["00877291b066.mp3","daf421ed3692.mp3","019277ff8a0f.mp3","c3bc642bfd5d.mp3"],"小时":["11bd8dd6697c.mp3","5ea4b60fc856.mp3","3d05bbf7313e.mp3","873be43b98e3.mp3"],"开始":["a72958d65e99.mp3","f5702e11a2b6.mp3","7b0e333b9575.mp3","0bf7afeacc1b.mp3"],"弟弟":["85ca021f953b.mp3","f35c4243deaa.mp3","d49a7c7d322c.mp3","daf656f67caa.mp3"],"很可爱":["d0db8cd6cb4d.mp3","8fe3c1db4d8b.mp3","5c5da315c88a.mp3","5404ba3eb126.mp3"],"很多猫":["7b7abc76f929.mp3","967e74edf6e3.mp3","a81c5d03898c.mp3","4ae95692ebbe.mp3"],"很好":["2227051d5b70.mp3","91c591e03e39.mp3","f47844d7af31.mp3","2967343781e0.mp3"],"很忙":["aa399a0659a8.mp3","eb07e5c50156.mp3","ede959f096da.mp3","bdb7bdf9cff9.mp3"],"忙":["4edd3d69f84f.mp3","10560e9e0b55.mp3","ae4bf8a99408.mp3","3624f4895716.mp3"],"我":["5579236387ff.mp3","7236ebf88bf4.mp3","daea19a65e8e.mp3","7c0561918fcb.mp3"],"房间":["4c4c718f6ed3.mp3","11e3cb419279.mp3","b723636b6601.mp3","ff23b6287978.mp3"],"手表":["2b5adf769c33.mp3","1cd5299b3a6a.mp3","05338890badd.mp3","9e47c9a501c6.mp3"],"日内":["7afc40ab3aea.mp3","3b16aa853254.mp3","a039c7fc1da9.mp3","a0c3089e8a30.mp3"],"日内交易":["9c9a4ef5a309.mp3","a8ef74f8d2b7.mp3","f5358dd6b34f.mp3","632bb09ec8f6.mp3"],"明天":["9453f4a43315.mp3","a47756a9571c.mp3","d17eaf008dde.mp3","6d97a7e5ccee.mp3"],"昨天":["e616a56598d8.mp3","a73e13aff3f4.mp3","396033f1697d.mp3","dd2d09f2bc53.mp3"],"有点儿":["25927a007ad3.mp3","0e1ec6260ea5.mp3","2ce485eb52fd.mp3","e9066b4ec987.mp3"],"朋友":["3ec5da09902a.mp3","ce235fdf464c.mp3","4aaf91a0cd00.mp3","10b293492dcc.mp3"],"来":["a4d4d1591d50.mp3","56e66b8e9011.mp3","e6963bc26e67.mp3","f747768c0f48.mp3"],"杯":["f6083ee5efc3.mp3","6ff525ca45f5.mp3","a2b45a258e96.mp3","053b1e73012c.mp3"],"杯子":["0f30f3b100ba.mp3","67b4ae788ff6.mp3","6fcbd7151999.mp3","bcf61fd7580b.mp3"],"椅子":["99b66330c6f3.mp3","8c6c7c393511.mp3","c0a184c005aa.mp3","57d9afb7f5b3.mp3"],"欢迎":["41d1fbe6fbc5.mp3","2b913172bcd3.mp3","5a4971380c82.mp3","3fa0050e19cb.mp3"],"每天":["56e766952083.mp3","c6d658cb8884.mp3","40b363f613cb.mp3","17cbf187292f.mp3"],"气泡水":["b6245b128ecd.mp3","bb29f94d20ef.mp3","c81a0e09684d.mp3","d01a3fe46a06.mp3"],"水":["d84ba48d5355.mp3","a499b9d86366.mp3","6293e811edd5.mp3","15b27a8459d6.mp3"],"水果":["743734c3a5ef.mp3","fe33ee8eabb3.mp3","ba476870cec3.mp3","863f20b3d433.mp3"],"汉语":["deaa4be4aefb.mp3","a9acb6353731.mp3","9d98d40514e3.mp3","a7882d91a0d5.mp3"],"汽水":["3919cdae3375.mp3","4e3d154ceef6.mp3","401b1d9e2579.mp3","fba0de0f587b.mp3"],"汽车":["18b886a4758d.mp3","d24e859dbfe9.mp3","0abf5d9ca5b7.mp3","3005000864c1.mp3"],"没有":["aacafd302b08.mp3","ca93a9801b05.mp3","c1285d5fca12.mp3","3ccf034ea9ea.mp3"],"炒股":["6fcbc779438d.mp3","db6c01171eab.mp3","85a2bb166363.mp3","bd475d423183.mp3"],"热":["4771476d77b9.mp3","b869c9c628f8.mp3","23dfe0ceee1d.mp3","790e6c32d589.mp3"],"爷爷":["32dd45c464a4.mp3","8ab151cd7a14.mp3","7176edf5cf5e.mp3","714f4007517f.mp3"],"爸爸":["b42020e96635.mp3","5e6236f0112f.mp3","036eab8747ab.mp3","fc9b08403e45.mp3"],"牛奶":["c76f155b386a.mp3","fec7164b22bf.mp3","1780f81f69e2.mp3","f144f19135ac.mp3"],"狗":["5f75f87e8d09.mp3","dc4b33154c67.mp3","a6bb134849a3.mp3","0cfd741d3cac.mp3"],"猫":["60088590e7a5.mp3","32269120ee02.mp3","42c101350754.mp3","ed71e3be152a.mp3"],"现在":["8e5e612ff0d8.mp3","c155d590ed09.mp3","2184179062e4.mp3","9729b2ea5d9d.mp3"],"白色":["7b24f768ca13.mp3","b566f207395a.mp3","cbf5489c1425.mp3","101b937a91cf.mp3"],"百":["984c503b192f.mp3","29455843fb25.mp3","97daa6724681.mp3","e7328f0f3d28.mp3"],"睡":["92f5413a753c.mp3","a3d18726fad1.mp3","9d489886262d.mp3","814048e01cbf.mp3"],"知道":["f3f259c133a8.mp3","ce458978231d.mp3","791f2bb98deb.mp3","916848dd7ac9.mp3"],"第一":["3363983f5f6b.mp3","1ae430b976d6.mp3","c74afb0e7686.mp3","0905e245cc02.mp3"],"米饭":["e62ff32b7fae.mp3","08dd0c128f20.mp3","71808a290239.mp3","a861f32e747c.mp3"],"美国":["30c514e50990.mp3","f352b4daafef.mp3","395f30ea141d.mp3","3248df3db3ea.mp3"],"老师":["08d8cd76e0fa.mp3","a51d3b9bfba3.mp3","61dd82ba94d6.mp3","bc5ff9b921a5.mp3"],"考试":["e5630500f887.mp3","c4b8200249a2.mp3","33518a166dba.mp3","c3af28b0e9fe.mp3"],"苏打水":["b44e0bcd376a.mp3","dc72ad13c3ea.mp3","7a196e9cc8c8.mp3","487eef336a05.mp3"],"苹果":["10c049652481.mp3","e9db4d791acb.mp3","68734cc192b1.mp3","623e3b3aa16d.mp3"],"茶":["5b0920b9b0fe.mp3","dc24c035aff3.mp3","99f84fce74c4.mp3","967f833fef30.mp3"],"菜":["ebdfc2554bfe.mp3","61c343c74d14.mp3","a18a426a1d1c.mp3","dbe483dcbca8.mp3"],"读":["a71be8eb1a7a.mp3","e3127bfcf89a.mp3","0ab985e3af42.mp3","81f77cb787a1.mp3"],"谢谢":["c556c01ed743.mp3","e63c325cd8f6.mp3","1fcb12ca4cbd.mp3","4eb41a55f9ee.mp3"],"贵":["954f845b1383.mp3","ddb6c31d11c3.mp3","5b573e461ce4.mp3","e5821dad1369.mp3"],"身体":["9d6109412deb.mp3","12968fbd9338.mp3","73c743a53c18.mp3","3c7146f5e970.mp3"],"车":["efb0a5ee11e8.mp3","60bf3e28a144.mp3","b2833fe67549.mp3","4aacb7a81568.mp3"],"这只猫":["d554be2c7788.mp3","9ffbd3b7a82a.mp3","4625a0482087.mp3","dba81c7741b5.mp3"],"迟到":["b40d3ea878b0.mp3","f51cebdbb05c.mp3","8147c03d21a3.mp3","d71882d4d9b5.mp3"],"那儿":["aedb529dbe92.mp3","479b65e32747.mp3","0e5abf4f490d.mp3","dabffbe4def4.mp3"],"那只猫":["aeb4947d9569.mp3","42b4577482fd.mp3","91fd10a33e2d.mp3","e09f8db52891.mp3"],"钱":["712943578810.mp3","0e9a3b2cd429.mp3","2e98b20b3aeb.mp3","e0654a80f3d2.mp3"],"银行":["3b5ce4277e49.mp3","2394c895130a.mp3","1c3a04d68bb2.mp3","e4641b4c9c43.mp3"],"问题":["ae8dfe267339.mp3","3e5f42fcd7c1.mp3","af0cad9be00a.mp3","50c493f9e33d.mp3"],"零":["51f298cfdbca.mp3","1919777a6c19.mp3","6b2b8ba141b1.mp3","2d5281455b87.mp3"],"面包":["da22696c40e6.mp3","0c67df3ed83e.mp3","99731f0b24a0.mp3","0470081461b9.mp3"],"飞机":["30f4d11c2bea.mp3","2c30186ab2c4.mp3","061b8fb21b3b.mp3","a0fc1f23ba75.mp3"],"高兴":["25b97a306e6d.mp3","3b8bd54c4ea7.mp3","67c3d76e99a3.mp3","4a05262d0d29.mp3"]},"th-TH":{"กาแฟ":["th/1ad96f6325c9.mp3","th/d8f4a9ef2f4f.mp3","th/3d03ac21f64a.mp3","th/daade1e757da.mp3"],"กิน":["th/33c9b2bc574d.mp3","th/5400ca5f4333.mp3","th/9fe2eb7cdd1d.mp3","th/08360486d741.mp3"],"กินข้าว":["th/50373151ebce.mp3","th/f83c5fd4df38.mp3","th/fa6fe81aa338.mp3","th/cff70e854350.mp3"],"กินไข่":["th/5ace57a2dcd8.mp3","th/47175b002286.mp3","th/eb5e1e41916f.mp3","th/00fb89ece224.mp3"],"กี่โมง":["th/97c29dbd60a9.mp3","th/f0adecfb4a2b.mp3","th/53d0c326b793.mp3","th/35759e13f863.mp3"],"ของใหม่":["th/f7eb8fe60d1c.mp3","th/f9aa4749449f.mp3","th/027f587d25a7.mp3","th/3ed95cd2aa38.mp3"],"ขาย":["th/592d886ba86b.mp3","th/330d7a802e59.mp3","th/bbae6319c242.mp3","th/652067df5fa3.mp3"],"ขาว":["th/8be44b0035f7.mp3","th/753705b015b5.mp3","th/7cb938e8bf0d.mp3","th/fe2591eed773.mp3"],"ข่า":["th/42d780b55bb3.mp3","th/26201946f9c2.mp3","th/73480b7b12f9.mp3","th/18aa1b2bae6e.mp3"],"ข่าว":["th/65c10ae5b53f.mp3","th/e4cbbbd4288b.mp3","th/82bc5ff95d91.mp3","th/f329154b3015.mp3"],"ข้างหน้า":["th/ce360e8b1b18.mp3","th/50bb15e3776e.mp3","th/97f1bdaac929.mp3","th/88cdab462c63.mp3"],"ข้างหลัง":["th/8d7d8ee5091e.mp3","th/eda2f389fcc6.mp3","th/a365db56bd3b.mp3","th/2f4aa241850d.mp3"],"ข้าว":["th/c7645f0dbdee.mp3","th/5ecd34292cf4.mp3","th/40a010d6aeb8.mp3","th/7bfe01e4f4e2.mp3"],"ข้าวผัด":["th/c7d032686539.mp3","th/82c7ba8bc066.mp3","th/c450f2defab8.mp3","th/ad4202f24a04.mp3"],"คน":["th/092dcdcad0c0.mp3","th/a9e424da92af.mp3","th/614f1e04729e.mp3","th/243476b78b4f.mp3"],"คา":["th/6bccdf622d5c.mp3","th/1937a0f83f3a.mp3","th/f31ba84094d6.mp3","th/a3d1c003efa6.mp3"],"ค่า":["th/953508475862.mp3","th/d2d2321720be.mp3","th/5a079cd85fea.mp3","th/ecf5322872c3.mp3"],"ค่าย":["th/2b6fad8933f5.mp3","th/72623ca9fc69.mp3","th/119d5a887b82.mp3","th/1881e85e421e.mp3"],"ค้า":["th/73f0d21aa65a.mp3","th/299e5c61f1bd.mp3","th/93d10c5b8b3a.mp3","th/95c6b589207d.mp3"],"ช่าง":["th/cc7d7e9f17ab.mp3","th/c03fa6078efc.mp3","th/ef75cc4b9905.mp3","th/904901134e3a.mp3"],"ช้อนส้อม":["th/c3ea4d6c6569.mp3","th/1fae31599241.mp3","th/5b3b1790932a.mp3","th/6ecba8eaf85c.mp3"],"ช้า":["th/091bc8e3eb50.mp3","th/635df3b21de2.mp3","th/788ef121bb1b.mp3","th/847f18750cb5.mp3"],"ช้าง":["th/0b002c8de481.mp3","th/ac1754116c5a.mp3","th/ae1487cf9a88.mp3","th/8cf2bb2820ee.mp3"],"ซวย":["th/5a71ff422bd0.mp3","th/5394846ce8c3.mp3","th/be8fab02ff6f.mp3","th/6a0a3b88bc2c.mp3"],"ซื้อ":["th/c9dc31f9437b.mp3","th/10254ee31875.mp3","th/85544185ac87.mp3","th/8396c49603b2.mp3"],"ซื้อของ":["th/b60e2bcf9e37.mp3","th/4ef5b54d78c0.mp3","th/bf3834fe926e.mp3","th/2d25ef1a26ce.mp3"],"ซื้อข้าว":["th/34233565ab31.mp3","th/986507e9dc05.mp3","th/ebe757625552.mp3","th/789c756c15d4.mp3"],"ซื้อน้ำ":["th/af77c8356455.mp3","th/be4b7b304471.mp3","th/2a70600dd244.mp3","th/8a9ea1cf9005.mp3"],"ญี่ปุ่น":["th/a5616a86f743.mp3","th/ebc48de1db22.mp3","th/589235b9eaa3.mp3","th/3a88017dcfef.mp3"],"ดี":["th/2cd8b1089e1b.mp3","th/ad2323a3dc3f.mp3","th/c307aeb77ea9.mp3","th/66cf3c0652be.mp3"],"ดื่มน้ำ":["th/61fe4ff08628.mp3","th/ab253f20000c.mp3","th/606bfd0a91f2.mp3","th/a18715236e70.mp3"],"ตอนเช้า":["th/15d53f45b06e.mp3","th/5b45d4317a25.mp3","th/3f6c5d62d0b8.mp3","th/e9a4b458b5a5.mp3"],"ตื่นสาย":["th/88f97bdbe87c.mp3","th/fc9a1164ea70.mp3","th/fada5c8708de.mp3","th/c7de78901470.mp3"],"ตื่นเช้า":["th/c3c9366b78c6.mp3","th/53ca4ebb57a3.mp3","th/989b6df7c299.mp3","th/912b76ac51b9.mp3"],"ทางขวา":["th/f581548ac03f.mp3","th/cddbc3099810.mp3","th/99e6964ae4e3.mp3","th/60dbb3b8f918.mp3"],"นักเรียน":["th/9377e77c92ba.mp3","th/b6f8618c81cb.mp3","th/8a4b6b87f226.mp3","th/c55901c2ac1b.mp3"],"นำ":["th/6ecaba1263d0.mp3","th/4fcf6ac44fd1.mp3","th/ac2d381e14b6.mp3","th/61de7dffec6d.mp3"],"น้ำ":["th/1fda88bb131f.mp3","th/9c61b5ef0104.mp3","th/83b04fc58471.mp3","th/fc53644062cc.mp3"],"น้ำตาล":["th/4627132712fa.mp3","th/ac650391090c.mp3","th/3a3c977654a3.mp3","th/8d63e2dff565.mp3"],"น้ำร้อน":["th/90a287718b46.mp3","th/c1ebb43f0302.mp3","th/276f4345b094.mp3","th/49e04e33b7ea.mp3"],"น้ำแข็ง":["th/503fb266638f.mp3","th/bd61076db54f.mp3","th/b40c206039f5.mp3","th/6a3d1f68f7f1.mp3"],"บ้าน":["th/63dccd01d37b.mp3","th/52199685c6c6.mp3","th/61721048a789.mp3","th/301ff4a5fa0f.mp3"],"ปี":["th/ab17c41e96fa.mp3","th/0bcc669e4f71.mp3","th/8d78a754ca22.mp3","th/105c8f616fc6.mp3"],"ปี่":["th/c7eb7535e2cc.mp3","th/0ca53b3f7096.mp3","th/87d9d78dd97e.mp3","th/1f308063390a.mp3"],"ป่า":["th/ccb31ed5c90d.mp3","th/5246f9df9d65.mp3","th/73886c9027b2.mp3","th/838ee3ef8e60.mp3"],"ป้า":["th/848f7a88d2eb.mp3","th/07502a628f2c.mp3","th/b09b76411b3d.mp3","th/906126b5b478.mp3"],"มา":["th/75b471b4e2ba.mp3","th/38ac83708232.mp3","th/fe6ed25afb4f.mp3","th/3df1acabba75.mp3"],"มาก":["th/27114aa3710b.mp3","th/6ef423dfc1d7.mp3","th/ed1909194220.mp3","th/dc0c1f470f9d.mp3"],"ม้า":["th/010108645662.mp3","th/7ccf8ca2bebf.mp3","th/3f5f959c6a4b.mp3","th/3fb4f002e03b.mp3"],"รถ":["th/cc53357568ff.mp3","th/6c66cae51e6e.mp3","th/d2072f4cc302.mp3","th/3fc4eb464738.mp3"],"รถติด":["th/88ec7235d9a5.mp3","th/0c247996aec0.mp3","th/935e7feed983.mp3","th/fa77082870e7.mp3"],"รัก":["th/cf86ceb1e42f.mp3","th/de1cf38b9f83.mp3","th/9700b9947133.mp3","th/c8e9a8ade08c.mp3"],"รักเด็ก":["th/29565264864b.mp3","th/131cdb3b634c.mp3","th/2815fa0b2f9f.mp3","th/bb4ad7128b2e.mp3"],"ร้อน":["th/5bf2f98a441f.mp3","th/facf3f1924d7.mp3","th/a56c968d52be.mp3","th/ad7e5af0792e.mp3"],"วันนี้":["th/c3a57c3f9894.mp3","th/a35eca4a1824.mp3","th/4ff08b7219b9.mp3","th/fd470ff5de05.mp3"],"วันหยุด":["th/21e0c31bc3b0.mp3","th/a04c6b7355e7.mp3","th/d5191c950b6d.mp3","th/8fae265079f7.mp3"],"วันเสาร์":["th/d62030ef217d.mp3","th/622d3126ff84.mp3","th/6db7d1654db9.mp3","th/3b9061904cb0.mp3"],"สวย":["th/5e978d561b56.mp3","th/293cd9f46d32.mp3","th/27bea379398c.mp3","th/f1c8e712b74d.mp3"],"สวัสดี":["th/5e23e28fec91.mp3","th/fdfd97cc5a04.mp3","th/64a9bac506a6.mp3","th/58f13b2081e4.mp3"],"สองคน":["th/a852a53b1be3.mp3","th/fd086721afbf.mp3","th/90c656e04fae.mp3","th/587d597d3a1f.mp3"],"สาม":["th/4ad823b18910.mp3","th/ad592b709176.mp3","th/d75eb00a0cc1.mp3","th/888220445eeb.mp3"],"สีขาว":["th/39f6cdc0fb86.mp3","th/97712e1ac375.mp3","th/8fb38948ff39.mp3","th/dc5a20b9b9fc.mp3"],"สีฟ้า":["th/2cec0967c37e.mp3","th/d2884ef12be9.mp3","th/70d5203317d6.mp3","th/956085f07b6e.mp3"],"สีส้ม":["th/7bd94911bf34.mp3","th/fa44402ec97f.mp3","th/cf408819358b.mp3","th/9eb199c7ba3e.mp3"],"สีแดง":["th/3277c4a7164d.mp3","th/d185b5ea7452.mp3","th/c4ca0ff5e975.mp3","th/314fcd0f221b.mp3"],"สี่":["th/ae02a8e6d02e.mp3","th/0e0166c4f5db.mp3","th/ad8c1f076f69.mp3","th/68f7fcb2e6fd.mp3"],"สี่ทุ่ม":["th/2639d7ed13e1.mp3","th/b72497628465.mp3","th/cc777d6dec11.mp3","th/e9be12f5f7e9.mp3"],"หนังสือ":["th/8398c150ce48.mp3","th/811419b5da49.mp3","th/b49d19933e5b.mp3","th/aab0bfcf6cb0.mp3"],"หนาว":["th/1fec3e185755.mp3","th/4b13bc1a38b8.mp3","th/ce959372aedf.mp3","th/04d44e8f7564.mp3"],"หน้า":["th/e40120aaa68e.mp3","th/0f95e46bba6a.mp3","th/bebd8b256552.mp3","th/b7ea3944ca7a.mp3"],"หมอเก่ง":["th/b6f3108a63e5.mp3","th/6b1c58e4c628.mp3","th/456e46ed838f.mp3","th/602f9c709f09.mp3"],"หมา":["th/e3214d1c38c2.mp3","th/298ee791bb50.mp3","th/64b9c60d2690.mp3","th/b3a609a0576b.mp3"],"หลัง":["th/c97f7f8e1421.mp3","th/2d6660ed76a7.mp3","th/b56fc294222c.mp3","th/1515e8f76601.mp3"],"หิวข้าว":["th/996e43a5bb0d.mp3","th/8404c907043b.mp3","th/ef0e7a87379c.mp3","th/06fc9825e217.mp3"],"หิวน้ำ":["th/9e680651962a.mp3","th/b272f366dba7.mp3","th/bb1fde538ce5.mp3","th/e19d53deebca.mp3"],"ห้องนอน":["th/9a84d795cbbf.mp3","th/ba547b322cf7.mp3","th/b6e6495946b4.mp3","th/0ff8c13940c8.mp3"],"ห้องน้ำ":["th/1cba658e5fb8.mp3","th/df3e1283c337.mp3","th/2706127addeb.mp3","th/da274eac0d31.mp3"],"ห้า":["th/c3bbea9ba10c.mp3","th/8eb8088845ca.mp3","th/6cade25a1eec.mp3","th/5f9adf2c7bad.mp3"],"อยากได้":["th/b9c6291877b8.mp3","th/f96c9bb06a6c.mp3","th/283fa40c047e.mp3","th/7c39af1e5ec2.mp3"],"อร่อย":["th/c8f4e5244c81.mp3","th/d0cef6d3987f.mp3","th/16ee672412be.mp3","th/30b7cce7d2c1.mp3"],"เก่า":["th/7d078231e360.mp3","th/53330fed3561.mp3","th/2aee0c5bc605.mp3","th/531b52f8fbd4.mp3"],"เก้า":["th/daad7bff8355.mp3","th/cd61f1d2a32a.mp3","th/54014b8fe234.mp3","th/e13060fefc52.mp3"],"เก้าอี้":["th/6dbdf33edb2c.mp3","th/c495cfe54845.mp3","th/219d01eac09a.mp3","th/a3a6fd697b96.mp3"],"เจ็ด":["th/07a58f646c10.mp3","th/1232ddf0804d.mp3","th/17b949ccf9cf.mp3","th/91987ca8d358.mp3"],"เจ็ดสิบ":["th/8a997d5b2031.mp3","th/6e7dbeae2dc9.mp3","th/4c236d192f18.mp3","th/f78189fe226b.mp3"],"เสือ":["th/b15954f65d33.mp3","th/4c50ce8bd066.mp3","th/a99675382f99.mp3","th/b1d97d6ebc7c.mp3"],"เสื้อ":["th/d120b96428e4.mp3","th/24bb97bd29c3.mp3","th/0673d4133571.mp3","th/2185cf13621f.mp3"],"แต่งงาน":["th/df354d454fcd.mp3","th/fc182061e961.mp3","th/95109860b57c.mp3","th/df9673968af9.mp3"],"แปด":["th/89f7b188ec8b.mp3","th/e70daab60be2.mp3","th/bfeef1d61d9b.mp3","th/d471195b7a46.mp3"],"แมว":["th/2401163790cb.mp3","th/738bdb16e88f.mp3","th/9d85670b9a89.mp3","th/ac407224e752.mp3"],"โรงแรม":["th/148823c327db.mp3","th/5ec02cedf8f3.mp3","th/f9d9686aee93.mp3","th/3b9202370d31.mp3"],"ใกล้":["th/de6b623c932d.mp3","th/d4b9ca008318.mp3","th/fc340186d6e7.mp3","th/2f0519e7703b.mp3"],"ใช่":["th/bc060aa63758.mp3","th/4a224512f5b7.mp3","th/94f829073b1a.mp3","th/2b2c0495cfca.mp3"],"ใหม่":["th/c9c037b44861.mp3","th/07f6db879357.mp3","th/96df406b051c.mp3","th/f6debb1dbad4.mp3"],"ไกล":["th/295d8aaacbde.mp3","th/786dd9b1d98e.mp3","th/5c873088bdd6.mp3","th/a4aaacb138e6.mp3"],"ไข่":["th/ab4f4f2977bb.mp3","th/b75d29a69f87.mp3","th/0a51975a34f0.mp3","th/78605ce8cefc.mp3"],"ไข่ขาว":["th/37d785d8f8ba.mp3","th/03f00cfcb6f1.mp3","th/bcabde84866b.mp3","th/bfc0b4ce5f29.mp3"],"ไข้":["th/5912d54a81bd.mp3","th/763f52d59dcf.mp3","th/6cdf6197bd28.mp3","th/b2e5f0592c0d.mp3"],"ไป":["th/48778e770727.mp3","th/46d27362f50a.mp3","th/020bb8f10621.mp3","th/8e41e593c6aa.mp3"],"ไปบ้าน":["th/45f3c9334d15.mp3","th/1b55203f4c60.mp3","th/bb2a56f31cf5.mp3","th/f00a240f1b0c.mp3"],"ไม่":["th/1e024298e3fd.mp3","th/a0fcf8c64a24.mp3","th/cbffe686c1d2.mp3","th/19823c3a62bf.mp3"],"ไม่ร้อน":["th/2378c39731a2.mp3","th/b7839c31f0b3.mp3","th/f73e004e324c.mp3","th/418d198bfa74.mp3"],"ไม่สวย":["th/c764ac75468c.mp3","th/7e86d8fec785.mp3","th/458d09560290.mp3","th/950920637653.mp3"],"ไม่แพง":["th/a1ac8fadfc5f.mp3","th/71c6cc862820.mp3","th/7bb3d7ce5811.mp3","th/18aa5dc5e7da.mp3"],"ไหม":["th/21a2bff639f2.mp3","th/837319b26eab.mp3","th/010b09e42115.mp3","th/87734dcee210.mp3"]},"el-GR":{"Αθήνα":["el/4398000c008b.mp3","el/ba088f267f47.mp3","el/716800c24083.mp3","el/7a3ffc9c7d26.mp3"],"Ελλάδα":["el/fca0701da00d.mp3","el/79d4557b5a10.mp3","el/f9e0789a6d89.mp3","el/99e01659972c.mp3"],"άνθρωπος":["el/17ef58e4c120.mp3","el/38ce56182a37.mp3","el/a6c730ac8822.mp3","el/c8aaa915c2d0.mp3"],"αγγλικά":["el/44f7582c3b68.mp3","el/124d435ae8e5.mp3","el/488caa48f5cd.mp3","el/e648128c3a28.mp3"],"αδελφός":["el/978db8e46084.mp3","el/b91983442cfa.mp3","el/76174d26dd6c.mp3","el/eae1ee5b0549.mp3"],"αύριο":["el/71f33b042c62.mp3","el/59476167c993.mp3","el/69a7f88cb072.mp3","el/54a3e210df1b.mp3"],"γέρος":["el/41652598ec3f.mp3","el/b67e63d5e3c2.mp3","el/55c2ef78fd19.mp3","el/f7b4cd690c4b.mp3"],"γέφυρα":["el/c09d3ee44dd8.mp3","el/aee522b90c82.mp3","el/eea67654687f.mp3","el/812a241ce632.mp3"],"γερός":["el/f69b95b0eb14.mp3","el/29f1743b9576.mp3","el/e9c7a911f27b.mp3","el/ec970028494e.mp3"],"γεφύρι":["el/11d1cd3b3112.mp3","el/05c1ed52cedf.mp3","el/7430402dbf7c.mp3","el/e4bf1356c1aa.mp3"],"γκρίζος":["el/49943e51c7cf.mp3","el/8fa9c810f79d.mp3","el/31e32972225b.mp3","el/6856e1b605b4.mp3"],"δρόμος":["el/de5cd04f9380.mp3","el/0d9d0a277f38.mp3","el/27265873c426.mp3","el/dfbabf3ee476.mp3"],"δυνατός":["el/54b2dbb4c69c.mp3","el/87a79fc7178f.mp3","el/ecfcc49324ae.mp3","el/67aa873270ab.mp3"],"δώρο":["el/2e376051d0b9.mp3","el/668e50eaf036.mp3","el/9116c538a3f4.mp3","el/ee6172592077.mp3"],"είμαι":["el/3b3effb3be8b.mp3","el/809d72f76788.mp3","el/165f2db4f699.mp3","el/a2abb8005c27.mp3"],"ευχαριστώ":["el/16cffd8cb22a.mp3","el/d7a47374dfcb.mp3","el/847b0674c2e4.mp3","el/fb913bf1a556.mp3"],"ζέστη":["el/7d9593675508.mp3","el/3b11d5c2550f.mp3","el/6be1781c2fff.mp3","el/bed365561185.mp3"],"ζεστή":["el/947ea637930a.mp3","el/7a2ea80331f9.mp3","el/9c832a2cf7a9.mp3","el/81b59f13461a.mp3"],"θάλασσα":["el/ca338ea6e1a6.mp3","el/a929e07c1ada.mp3","el/d6a068f6dd98.mp3","el/51a77ba7a14d.mp3"],"θέαμα":["el/eda6c449f66c.mp3","el/1edb5651706c.mp3","el/ff5458b02290.mp3","el/4760ba5a1f29.mp3"],"θέλω":["el/798171591fa1.mp3","el/f1e93de50e0e.mp3","el/71ffd8692158.mp3","el/22f4b19b99e1.mp3"],"θέμα":["el/cd75b4799a50.mp3","el/9c27974df666.mp3","el/f725a573b89b.mp3","el/f859653a1b79.mp3"],"κάλπες":["el/593919293787.mp3","el/85e75d3e8066.mp3","el/e01958eb9602.mp3","el/bc56c122e249.mp3"],"κάνω":["el/7aedf34f1739.mp3","el/49f15d98156b.mp3","el/f5c9e8a4b7f8.mp3","el/b73124b21553.mp3"],"καθαρός":["el/c043c08cac53.mp3","el/1e327ffe936b.mp3","el/a51424225a41.mp3","el/ee69f01ab0ca.mp3"],"καιρός":["el/b005cc019cda.mp3","el/1fe963d0d6be.mp3","el/7c8d1c5a05aa.mp3","el/3f6d3c20aaa6.mp3"],"καλές":["el/f7f5625844c1.mp3","el/a22b4ab891a7.mp3","el/10005f2cc38f.mp3","el/4bbc8f926b49.mp3"],"καλημέρα":["el/8e4c9d3baf08.mp3","el/f7281e6f4acd.mp3","el/e3de9711050c.mp3","el/23091dabe7d8.mp3"],"κανό":["el/bb87bff3d355.mp3","el/0a7e74a45761.mp3","el/4201af42b582.mp3","el/76440ae05d2c.mp3"],"καφές":["el/f345977c86e8.mp3","el/9dedc9b8e020.mp3","el/5546d44fd56d.mp3","el/6864218272cf.mp3"],"κρασί":["el/b66f9dc0c336.mp3","el/8c963969f8d2.mp3","el/27f710bf2e33.mp3","el/4fb5bfe5aa7b.mp3"],"κυρίως":["el/f8315135ce5b.mp3","el/d6d64384f1af.mp3","el/a91ed441b672.mp3","el/0e39242a0b47.mp3"],"κύριος":["el/639bd51da39b.mp3","el/51cdcfd60fd7.mp3","el/7bf0176dcea6.mp3","el/bbf0fc0e4f53.mp3"],"μάθημα":["el/506c62e2b2a3.mp3","el/bd77461d86f4.mp3","el/293f7ae44b32.mp3","el/ec2cdcc409d3.mp3"],"μάτια":["el/7a32f5b2c148.mp3","el/63d7cdaf6bce.mp3","el/b5a0527d4461.mp3","el/eacc09b9d845.mp3"],"μήλο":["el/a8c5eeb9691b.mp3","el/8b9ea80d21c8.mp3","el/a31dfa9fd11e.mp3","el/4ac522fbf16c.mp3"],"ματιά":["el/2ce745f3bbd8.mp3","el/727e518c67a0.mp3","el/deb27ca68d1f.mp3","el/288555048ae7.mp3"],"μητέρα":["el/c77e0bbbf50b.mp3","el/ed0c1054c648.mp3","el/acb9d068a1aa.mp3","el/4016748d26a7.mp3"],"μιλώ":["el/77150e666f55.mp3","el/300f73611c8a.mp3","el/ebe819548340.mp3","el/f28a0a5fd7de.mp3"],"μονό":["el/1a6e5e9e775c.mp3","el/8e8c46e0584a.mp3","el/14102f197f10.mp3","el/c9de80b47192.mp3"],"μουσική":["el/f93172142f9e.mp3","el/1e9793fe5add.mp3","el/e23a9c60b991.mp3","el/eea406cd2bce.mp3"],"μπαμπάς":["el/0d3e02753b65.mp3","el/4aff3dd205e8.mp3","el/aa9bba58f7b1.mp3","el/9b3d381a7219.mp3"],"μπύρα":["el/6123346e2f8e.mp3","el/f981477859aa.mp3","el/0dd3bf01ef29.mp3","el/88f0ce0dcee9.mp3"],"μόνο":["el/6d1988950e8a.mp3","el/e5f51562eb1d.mp3","el/0e6b144f7dee.mp3","el/b7e896983e65.mp3"],"νερό":["el/993764d84f57.mp3","el/1f02dd8bf3ef.mp3","el/f27f7062c2b4.mp3","el/fc0d02971285.mp3"],"νησί":["el/7ee99332c300.mp3","el/f0debde96414.mp3","el/c0dc933459ef.mp3","el/f17508a21044.mp3"],"νομός":["el/e2dfc7df6763.mp3","el/a109224737bb.mp3","el/cf90abf86428.mp3","el/4a739ab2363f.mp3"],"ντομάτα":["el/801c5ba3c5ed.mp3","el/a95c421d5d1c.mp3","el/5515038a1496.mp3","el/aa68a87e77d8.mp3"],"ντουλάπα":["el/a9af6be97b33.mp3","el/d94ce5ae1c93.mp3","el/587b5095cabb.mp3","el/0ca02a689f82.mp3"],"νόμος":["el/4d4989348562.mp3","el/36a3d2d3d4fb.mp3","el/b57fdc7e51db.mp3","el/8a3bff050a45.mp3"],"ξέρω":["el/7384dbaebb81.mp3","el/c553133d10ff.mp3","el/b5c99e0284df.mp3","el/e1a3e82b55b0.mp3"],"ξενοδοχείο":["el/0b911ec142ad.mp3","el/b2d703f86e64.mp3","el/f140e9edfe44.mp3","el/6719be03c2fd.mp3"],"οικογένεια":["el/d4b18167cf45.mp3","el/9c4630f91f53.mp3","el/7d677ce33453.mp3","el/b890595c2d4d.mp3"],"ουρανός":["el/71b201f7cf6f.mp3","el/bb200acd325c.mp3","el/4df50ca51325.mp3","el/0f8ae37fff58.mp3"],"πάρα":["el/21db4afa9263.mp3","el/7722d47927b0.mp3","el/b439c33396d1.mp3","el/0c80090d4c9e.mp3"],"πίνω":["el/a145269a2ac2.mp3","el/34fac6c144d7.mp3","el/a9b6a426e461.mp3","el/96d9f43ba73d.mp3"],"παιδί":["el/9439b5ee145b.mp3","el/4e1f2e541059.mp3","el/641a8570a92b.mp3","el/3649f567af36.mp3"],"παρά":["el/459c6781c98a.mp3","el/b3ce237b6153.mp3","el/574455f88e9f.mp3","el/90d5ef918a18.mp3"],"πατέρας":["el/c2064137c562.mp3","el/001272a4f1d3.mp3","el/84f6a95bc1e4.mp3","el/aa00621c14a6.mp3"],"πεινώ":["el/de6f8b44102d.mp3","el/243a90b940f8.mp3","el/becd92c932a5.mp3","el/0c673f149cca.mp3"],"πολύ":["el/2a850802d40d.mp3","el/84ee98e8fed9.mp3","el/b3c780055ae3.mp3","el/9229ede54920.mp3"],"ποτέ":["el/388276174546.mp3","el/d94b035d91d4.mp3","el/622afd28227d.mp3","el/9e7bed9698cd.mp3"],"πόλη":["el/c76b51b5dd34.mp3","el/4c1645cb5f7b.mp3","el/71a2008162e2.mp3","el/fd564487151e.mp3"],"πότε":["el/8dff09fe97a1.mp3","el/8cd3b67c9f9b.mp3","el/e80e13626886.mp3","el/c618e117d4a0.mp3"],"σήμερα":["el/617b4c5a0fb5.mp3","el/ed4028e3595f.mp3","el/4d6b0646fe99.mp3","el/7b51f15a31b4.mp3"],"σπίτι":["el/371e0370a78c.mp3","el/214be2d64a7d.mp3","el/db9bc90eca6e.mp3","el/c66d0ba17f94.mp3"],"ταβέρνα":["el/76bf3562f3c4.mp3","el/b3f8951c43ff.mp3","el/527cc18cc72f.mp3","el/d1d95f554ac8.mp3"],"φίλος":["el/826a7f117b23.mp3","el/8dbe13613dd8.mp3","el/c6570765e7e2.mp3","el/47a46c4e5433.mp3"],"φύλλο":["el/8988f941733b.mp3","el/20f881b70d4e.mp3","el/8df64fda6f46.mp3","el/c5d0e9d445bb.mp3"],"χέρι":["el/592340b0286e.mp3","el/19fb48c8012a.mp3","el/40ae055a8ab6.mp3","el/30de0a614edf.mp3"],"χορός":["el/d8a816ea1ad8.mp3","el/211328f61046.mp3","el/872c5f85987f.mp3","el/313fda94acbb.mp3"],"χρόνος":["el/b5077faa8496.mp3","el/6a4914df408f.mp3","el/46132ab52444.mp3","el/aee16460b5cc.mp3"],"χώρος":["el/7ba15b269432.mp3","el/34028b73c573.mp3","el/1d6ff6d3c9be.mp3","el/3c8d5e3bc8a5.mp3"],"ψάρι":["el/25cd12e7bc82.mp3","el/c27317097dbb.mp3","el/ba81ec6ac728.mp3","el/2f004ab43435.mp3"],"ψωμί":["el/a54138fceab5.mp3","el/62aa0889945b.mp3","el/96b1ef0aa06d.mp3","el/77db8e84e4bf.mp3"],"όνομα":["el/394c9a4b70d6.mp3","el/9395cf00f805.mp3","el/5cf40ed0377f.mp3","el/8e9cae1da82a.mp3"],"όρια":["el/af0fc2a372cd.mp3","el/7210499084fe.mp3","el/caefe582ece6.mp3","el/564a5ea8ca7d.mp3"],"ώρα":["el/837159acf4b4.mp3","el/f060da4df084.mp3","el/fa07d0537809.mp3","el/3b0f97535868.mp3"]}}; try { const p = new URLSearchParams(location.search).get("lang"); if (m[p]) return m[p]; } catch (e) {} return m["zh-CN"]; })();</script>
 <script>
 // Listen on the detached clip element without changing the shared player or global Audio.
 function listening(active) {
@@ -260,6 +277,352 @@ const SANDHI = [
 const SPOKEN = [...new Set([...PAIRS.flatMap(p => [p.a.hz, p.b.hz]), ...ONE, ...TWO, ...Object.values(TONE_PAIRS).flat(), ...SANDHI].map(x => typeof x === 'string' ? x : x.hz))];
 if (typeof module !== 'undefined') module.exports = { PAIRS, ONE, TWO, TONE_PAIRS, CELLS, SANDHI, RULES, SPOKEN };
 </script>
+<script>const PACKS = {};</script>
+<script>// Thai 5-Tone Trainer data pack (th-TH).
+// Tones: 1 = mid (33), 2 = low (21), 3 = falling (41), 4 = high (35), 5 = rising (214).
+// "." joins the syllables of one word; spaces separate words.
+const PACK_TH = (() => {
+  const w = (hz, py, t, en) => ({ id: hz, hz, py, t: String(t).split('').map(Number), en });
+
+  const NAME = ['', 'mid', 'low', 'falling', 'high', 'rising'];
+  const SHORT = ['', 'mid', 'low', 'fall', 'high', 'rise'];
+  const MODES = {
+    pairs: ['Mix-ups', 'Two Thai words that differ by tone. Which did you hear?'],
+    one: ['One syllable', 'Pick which of the 5 Thai tones you heard.'],
+    two: ['Two syllables', 'Pick a tone for each syllable.'],
+    tonepairs: ['Tone pairs', 'All 25 two-syllable Thai tone pairs. Weak pairs come up more.'],
+    sandhi: ['Thai Tone Rules', 'Consonant class, silent ห นำ, and dead syllables.']
+  };
+
+  // 18 classic Thai minimal tone pairs
+  const PAIRS = [
+    { hot: 1, a: w('มา', 'maa', 1, 'come'), b: w('ม้า', 'máa', 4, 'horse'), tip: 'Come stays mid and level. Horse rises high at the end.' },
+    { hot: 1, a: w('ม้า', 'máa', 4, 'horse'), b: w('หมา', 'mǎa', 5, 'dog'), tip: 'Horse climbs high. Dog dips low first, then scoops up.' },
+    { hot: 1, a: w('ใกล้', 'klâi', 3, 'near'), b: w('ไกล', 'klai', 1, 'far'), tip: 'Near peaks high and drops sharply. Far stays flat in the middle.' },
+    { hot: 1, a: w('ข้าว', 'khâao', 3, 'rice'), b: w('ขาว', 'khǎao', 5, 'white'), tip: 'Rice falls sharply from high. White dips low and scoops up.' },
+    { a: w('ขาว', 'khǎao', 5, 'white'), b: w('ข่าว', 'khàao', 2, 'news'), tip: 'White scoops up from low. News stays low and sinks gently.' },
+    { hot: 1, a: w('สวย', 'sǔay', 5, 'pretty'), b: w('ซวย', 'suay', 1, 'unlucky'), tip: 'Pretty dips low then rises. Unlucky stays flat mid.' },
+    { hot: 1, a: w('เสือ', 'sǔea', 5, 'tiger'), b: w('เสื้อ', 'sûea', 3, 'shirt'), tip: 'Tiger dips low and rises. Shirt peaks high and falls.' },
+    { hot: 1, a: w('ไม่', 'mâi', 3, 'not'), b: w('ใหม่', 'mài', 2, 'new'), tip: 'Not peaks and falls sharply. New starts low and stays low.' },
+    { a: w('ไม่', 'mâi', 3, 'not'), b: w('ไหม', 'mǎi', 5, 'question / silk'), tip: 'Not falls sharply. The question word dips low and rises.' },
+    { a: w('เก่า', 'kào', 2, 'old (things)'), b: w('เก้า', 'kâo', 3, 'nine'), tip: 'Old sits low. Nine peaks high and drops.' },
+    { a: w('ป้า', 'pâa', 3, 'aunt'), b: w('ป่า', 'pàa', 2, 'forest'), tip: 'Aunt falls from high. Forest stays low.' },
+    { a: w('คา', 'khaa', 1, 'stuck'), b: w('ข่า', 'khàa', 2, 'galangal'), tip: 'Stuck stays flat mid. Galangal drops low.' },
+    { a: w('ค่า', 'khâa', 3, 'price / value'), b: w('ค้า', 'kháa', 4, 'trade'), tip: 'Price falls sharply. Trade climbs high.' },
+    { a: w('ขาย', 'khǎai', 5, 'sell'), b: w('ค่าย', 'khâai', 3, 'camp'), tip: 'Sell dips low and rises. Camp peaks and falls.' },
+    { a: w('ปี', 'pii', 1, 'year'), b: w('ปี่', 'pìi', 2, 'flute'), tip: 'Year stays flat mid. Flute stays low.' },
+    { a: w('ช้าง', 'cháang', 4, 'elephant'), b: w('ช่าง', 'châang', 3, 'craftsman'), tip: 'Elephant climbs high. Craftsman falls sharply.' },
+    { a: w('น้ำ', 'nám', 4, 'water'), b: w('นำ', 'nam', 1, 'lead'), tip: 'Water climbs high and crisp. Lead stays mid and level.' },
+    { a: w('ไข่', 'khài', 2, 'egg'), b: w('ไข้', 'khâi', 3, 'fever'), tip: 'Egg sits low. Fever peaks high and falls.' }
+  ];
+
+  // 30 single-syllable Thai words (6 per tone across all 5 tones)
+  const ONE = [
+    w('มา', 'maa', 1, 'come'), w('ไป', 'pai', 1, 'go'), w('กิน', 'kin', 1, 'eat'), w('ดี', 'dii', 1, 'good'), w('แมว', 'maeo', 1, 'cat'), w('คน', 'khon', 1, 'person'),
+    w('สี่', 'sìi', 2, 'four'), w('เจ็ด', 'jèt', 2, 'seven'), w('แปด', 'pàet', 2, 'eight'), w('ใหม่', 'mài', 2, 'new'), w('ไข่', 'khài', 2, 'egg'), w('เก่า', 'kào', 2, 'old'),
+    w('ห้า', 'hâa', 3, 'five'), w('เก้า', 'kâo', 3, 'nine'), w('บ้าน', 'bâan', 3, 'house'), w('ข้าว', 'khâao', 3, 'rice'), w('ไม่', 'mâi', 3, 'not'), w('ใช่', 'châi', 3, 'yes, correct'),
+    w('น้ำ', 'nám', 4, 'water'), w('ร้อน', 'rón', 4, 'hot'), w('ซื้อ', 'súe', 4, 'buy'), w('ม้า', 'máa', 4, 'horse'), w('ช้าง', 'cháang', 4, 'elephant'), w('ช้า', 'cháa', 4, 'slow'),
+    w('หมา', 'mǎa', 5, 'dog'), w('สาม', 'sǎam', 5, 'three'), w('สวย', 'sǔay', 5, 'pretty'), w('ขาว', 'khǎao', 5, 'white'), w('เสือ', 'sǔea', 5, 'tiger'), w('หนาว', 'nǎao', 5, 'cold')
+  ];
+
+  // All 25 two-syllable Thai tone pairs (5x5), 2 words per cell
+  const CELLS = [];
+  const TONE_PAIRS = {
+    '1-1': [w('กาแฟ', 'kaa.fae', 11, 'coffee'), w('โรงแรม', 'roong.raem', 11, 'hotel')],
+    '1-2': [w('วันหยุด', 'wan.yùt', 12, 'holiday'), w('กินไข่', 'kin khài', 12, 'eat egg')],
+    '1-3': [w('กินข้าว', 'kin khâao', 13, 'eat a meal'), w('ไปบ้าน', 'pai bâan', 13, 'go home')],
+    '1-4': [w('วันนี้', 'wan.níi', 14, 'today'), w('ตอนเช้า', 'toon.cháo', 14, 'morning')],
+    '1-5': [w('วันเสาร์', 'wan sǎo', 15, 'Saturday'), w('ทางขวา', 'thaang khwǎa', 15, 'right side')],
+    '2-1': [w('กี่โมง', 'kìi moong', 21, 'what time'), w('แต่งงาน', 'tàeng.ngaan', 21, 'get married')],
+    '2-2': [w('อร่อย', 'à.ròi', 22, 'delicious'), w('เจ็ดสิบ', 'jèt.sìp', 22, 'seventy')],
+    '2-3': [w('อยากได้', 'yàak dâai', 23, 'want to get'), w('สี่ทุ่ม', 'sìi thûm', 23, '10 PM')],
+    '2-4': [w('ตื่นเช้า', 'tùen cháo', 24, 'wake up early'), w('ดื่มน้ำ', 'dùem nám', 24, 'drink water')],
+    '2-5': [w('ไข่ขาว', 'khài khǎao', 25, 'egg white'), w('ตื่นสาย', 'tùen sǎai', 25, 'wake up late')],
+    '3-1': [w('ห้องนอน', 'hông.noon', 31, 'bedroom'), w('ไม่แพง', 'mâi phaeng', 31, 'not expensive')],
+    '3-2': [w('ข้าวผัด', 'khâao.phàt', 32, 'fried rice'), w('ญี่ปุ่น', 'yîi.pùn', 32, 'Japan')],
+    '3-3': [w('เก้าอี้', 'kâo.îi', 33, 'chair'), w('ข้างหน้า', 'khâang.nâa', 33, 'in front')],
+    '3-4': [w('ห้องน้ำ', 'hông.nám', 34, 'restroom'), w('ไม่ร้อน', 'mâi rón', 34, 'not hot')],
+    '3-5': [w('ไม่สวย', 'mâi sǔay', 35, 'not pretty'), w('ข้างหลัง', 'khâang.lǎng', 35, 'behind')],
+    '4-1': [w('น้ำตาล', 'nám.taan', 41, 'sugar'), w('นักเรียน', 'nák.rian', 41, 'student')],
+    '4-2': [w('รถติด', 'rót.tìt', 42, 'traffic jam'), w('รักเด็ก', 'rák dèk', 42, 'love kids')],
+    '4-3': [w('ช้อนส้อม', 'chón.sôm', 43, 'spoon and fork'), w('ซื้อข้าว', 'súe khâao', 43, 'buy food')],
+    '4-4': [w('น้ำร้อน', 'nám rón', 44, 'hot water'), w('ซื้อน้ำ', 'súe nám', 44, 'buy water')],
+    '4-5': [w('น้ำแข็ง', 'nám.khǎeng', 45, 'ice'), w('ซื้อของ', 'súe khǒong', 45, 'go shopping')],
+    '5-1': [w('สีแดง', 'sǐi daeng', 51, 'red'), w('สองคน', 'sǒong khon', 51, 'two people')],
+    '5-2': [w('ของใหม่', 'khǒong mài', 52, 'new thing'), w('หมอเก่ง', 'mǒo kèng', 52, 'good doctor')],
+    '5-3': [w('หิวข้าว', 'hǐu khâao', 53, 'hungry'), w('สีส้ม', 'sǐi sôm', 53, 'orange')],
+    '5-4': [w('สีฟ้า', 'sǐi fáa', 54, 'sky blue'), w('หิวน้ำ', 'hǐu nám', 54, 'thirsty')],
+    '5-5': [w('หนังสือ', 'nǎng.sǔe', 55, 'book'), w('สีขาว', 'sǐi khǎao', 55, 'white')]
+  };
+  for (const [cell, list] of Object.entries(TONE_PAIRS)) {
+    CELLS.push(cell);
+    list.forEach(x => x.cell = cell);
+  }
+
+  // Two-syllable drill uses one flagship everyday word from each of the 25 cells
+  const TWO = CELLS.map(c => TONE_PAIRS[c][0]);
+
+  // Thai Tone Rules gauntlet (consonant classes, silent ห นำ, dead syllables)
+  const RULES = {
+    low_mark: ['Low-class tone marks', 'On a low-class consonant (ค น ม พ ร ล ซ ช ท ฟ), ไม้เอก (่) gives Falling and ไม้โท (้) gives High — one step higher than mid-class.'],
+    high_live: ['High-class live syllable', 'A high-class consonant (ข ฉ ถ ผ ฝ ศ ษ ส ห) with a live ending and no tone mark is always Rising, never Mid.'],
+    ho_nam: ['Silent ห นำ', 'A silent ห before น ม ย ร ล ว ง turns a low-class consonant into high-class: unmarked becomes Rising, ่ becomes Low, ้ becomes Falling.'],
+    dead: ['Dead syllables (k/p/t)', 'Syllables ending in a short vowel or k/p/t stop take Low on mid/high class, High on low-class short, and Falling on low-class long.']
+  };
+  const tr = (rule, hz, py, t, en, clue) => ({ ...w(hz, py, t, en), k: 0, rule, clue });
+  const SANDHI = [
+    tr('low_mark', 'ไม่', 'mâi', 3, 'not', 'Low-class ม + ไม้เอก (่) → Falling'),
+    tr('low_mark', 'ค่า', 'khâa', 3, 'price', 'Low-class ค + ไม้เอก (่) → Falling'),
+    tr('low_mark', 'ใช่', 'châi', 3, 'yes, correct', 'Low-class ช + ไม้เอก (่) → Falling'),
+    tr('low_mark', 'ม้า', 'máa', 4, 'horse', 'Low-class ม + ไม้โท (้) → High'),
+    tr('low_mark', 'น้ำ', 'nám', 4, 'water', 'Low-class น + ไม้โท (้) → High'),
+    tr('low_mark', 'ช้าง', 'cháang', 4, 'elephant', 'Low-class ช + ไม้โท (้) → High'),
+    tr('high_live', 'ขาว', 'khǎao', 5, 'white', 'High-class ข + live ending, no mark → Rising'),
+    tr('high_live', 'สวย', 'sǔay', 5, 'pretty', 'High-class ส + live ending, no mark → Rising'),
+    tr('high_live', 'สาม', 'sǎam', 5, 'three', 'High-class ส + live ending, no mark → Rising'),
+    tr('high_live', 'เสือ', 'sǔea', 5, 'tiger', 'High-class ส + live vowel, no mark → Rising'),
+    tr('high_live', 'ขาย', 'khǎai', 5, 'sell', 'High-class ข + live ending, no mark → Rising'),
+    tr('ho_nam', 'หมา', 'mǎa', 5, 'dog', 'Silent ห + ม acts as high-class live → Rising'),
+    tr('ho_nam', 'ใหม่', 'mài', 2, 'new', 'Silent ห + ม + ไม้เอก (่) → Low'),
+    tr('ho_nam', 'หนาว', 'nǎao', 5, 'cold', 'Silent ห + น acts as high-class live → Rising'),
+    tr('ho_nam', 'หลัง', 'lǎng', 5, 'back / behind', 'Silent ห + ล acts as high-class live → Rising'),
+    tr('ho_nam', 'หน้า', 'nâa', 3, 'front / face', 'Silent ห + น + ไม้โท (้) → Falling'),
+    tr('dead', 'เจ็ด', 'jèt', 2, 'seven', 'Mid-class จ + dead stop → Low'),
+    tr('dead', 'แปด', 'pàet', 2, 'eight', 'Mid-class ป + dead stop → Low'),
+    tr('dead', 'รัก', 'rák', 4, 'love', 'Low-class ร + short dead stop → High'),
+    tr('dead', 'มาก', 'mâak', 3, 'very / much', 'Low-class ม + long dead stop → Falling'),
+    tr('dead', 'รถ', 'rót', 4, 'car', 'Low-class ร + short dead stop → High')
+  ];
+
+  // 5 Thai target contours on the 1..5 calibrated pitch scale
+  function target(t) {
+    const one = n =>
+      n === 1 ? [[0, 3.1], [1, 3.0]] :
+      n === 2 ? [[0, 2.2], [.55, 1.4], [1, 1.2]] :
+      n === 3 ? [[0, 4.0], [.28, 4.6], [1, 1.3]] :
+      n === 4 ? [[0, 3.3], [.65, 4.4], [1, 4.8]] :
+      [[0, 2.3], [.38, 1.2], [1, 4.5]];
+    if (t.length === 1) return [one(t[0])];
+    const gap = .06, wd = (1 - gap * (t.length - 1)) / t.length;
+    return t.map((n, i) => one(n).map(([x, y]) => [i * (wd + gap) + x * wd, y]));
+  }
+
+  const ICON_PATH = [
+    '',
+    'M6 16h32',                  // 1 mid (33)
+    'M6 20L22 25L38 26',         // 2 low (21)
+    'M6 12Q16 5 22 10L38 27',    // 3 falling (41)
+    'M6 19Q22 15 38 6',          // 4 high (35)
+    'M6 20L16 27L38 7'           // 5 rising (214)
+  ];
+
+  const WANT = [
+    '',
+    'stay flat in the middle',
+    'start low and dip gently',
+    'peak high, then drop sharply',
+    'climb up toward the top',
+    'dip low first, then scoop up'
+  ];
+
+  function fits5(tone, sh) {
+    if (tone === 2 && sh === 'level') return 'maybe';
+    if (tone === 4 && sh === 'level') return 'maybe';
+    return ({
+      1: ['level'],
+      2: ['fall'],
+      3: ['fall'],
+      4: ['rise'],
+      5: ['scoop', 'rise']
+    }[tone] || []).includes(sh) ? 'yes' : 'no';
+  }
+
+  const PREVIEW = 'สวัสดี';
+  const SPOKEN = [...new Set([
+    PREVIEW,
+    ...PAIRS.flatMap(p => [p.a.hz, p.b.hz]),
+    ...ONE.map(x => x.hz),
+    ...TWO.map(x => x.hz),
+    ...Object.values(TONE_PAIRS).flat().map(x => x.hz),
+    ...SANDHI.map(x => x.hz)
+  ])];
+
+  return {
+    lang: 'th-TH',
+    kind: 'tone5',
+    badge: 'ไทย · 5 Tones',
+    title: 'Tone Trainer',
+    subtitle: 'Hear a Thai word, pick which of the 5 tones you heard, then say it and see your pitch curve.',
+    noVoiceNote: 'No Thai voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Thai voice under Settings, Accessibility, Spoken Content.',
+    mapTitle: 'Tone pair map',
+    mapSub: 'See which of the 25 Thai pairs are weak, hear them, drill one.',
+    mapHint: 'Rows are the first tone, columns the second. Red pairs are weak, green are strong.',
+    summaryTitle: 'My Thai tones',
+    reportHeading: 'Tone Trainer (Thai)',
+    sandhiLabel: 'Thai tone rules',
+    preview: PREVIEW,
+    tones: [1, 2, 3, 4, 5],
+    NAME, SHORT, MODES, PAIRS, ONE, TWO, TONE_PAIRS, CELLS, SANDHI, RULES, SPOKEN,
+    target, ICON_PATH, WANT, fits5
+  };
+})();
+if (typeof PACKS !== 'undefined') PACKS['th-TH'] = PACK_TH;
+if (typeof module !== 'undefined') module.exports = PACK_TH;
+</script>
+<script>// Greek Stress & Script Trainer data pack (el-GR).
+// Greek is non-tonal: this pack trains lexical stress (´), minimal stress pairs, and Greek digraphs/letters.
+const PACK_EL = (() => {
+  const w = (hz, py, syl, stress, en, extras = {}) => ({
+    id: hz, hz, py, syl, stress, en, ...extras
+  });
+
+  const MODES = {
+    pairs: ['Stress Mix-ups', 'Two Greek words that differ by stress or a tricky sound. Which did you hear?'],
+    stress: ['Find the Stress (´)', 'Hear a 2- or 3-syllable word and tap the stressed syllable.'],
+    digraphs: ['Greek Digraphs & Letters', 'Hear a Greek word and pick the right digraph or letter spelling.']
+  };
+
+  // 18 authentic Greek minimal pairs differing by stress or tricky vowels/consonants
+  const PAIRS = [
+    { hot: 1, a: w('πότε', 'pó-te', ['πό', 'τε'], 0, 'when'), b: w('ποτέ', 'po-té', ['πο', 'τέ'], 1, 'never'), tip: 'Stress on the first syllable means when (πότε). Stress on the last means never (ποτέ).' },
+    { hot: 1, a: w('μόνο', 'mó-no', ['μό', 'νο'], 0, 'only'), b: w('μονό', 'mo-nó', ['μο', 'νό'], 1, 'single / odd'), tip: 'Mó-no (stress first) means only. Mo-nó (stress last) means single or odd.' },
+    { hot: 1, a: w('γέρος', 'yé-ros', ['γέ', 'ρος'], 0, 'old man'), b: w('γερός', 'ye-rós', ['γε', 'ρός'], 1, 'strong / healthy'), tip: 'First-syllable stress is an old man (γέρος). Last-syllable stress means strong (γερός).' },
+    { hot: 1, a: w('νόμος', 'nó-mos', ['νό', 'μος'], 0, 'law'), b: w('νομός', 'no-mós', ['νο', 'μός'], 1, 'prefecture / region'), tip: 'Nó-mos is law. No-mós is a region of Greece.' },
+    { hot: 1, a: w('κύριος', 'ký-ri-os', ['κύ', 'ρι', 'ος'], 0, 'sir / Mr.'), b: w('κυρίως', 'ky-rí-os', ['κυ', 'ρί', 'ως'], 1, 'mainly'), tip: 'Ký-ri-os stresses the 1st syllable (sir). Ky-rí-os shifts stress to the 2nd (mainly).' },
+    { hot: 1, a: w('πίνω', 'pí-no', ['πί', 'νω'], 0, 'I drink'), b: w('πεινώ', 'pi-nó', ['πει', 'νώ'], 1, 'I am hungry'), tip: 'Both start with pi-! Drink stresses the 1st syllable (πίνω); hungry stresses the 2nd (πεινώ).' },
+    { a: w('παρά', 'pa-rá', ['πα', 'ρά'], 1, 'minus / to'), b: w('πάρα', 'pá-ra', ['πά', 'ρα'], 0, 'very / too'), tip: 'Pa-rá (stress last) is used for time (ten to five). Pá-ra (stress first) means very.' },
+    { hot: 1, a: w('χώρος', 'khó-ros', ['χώ', 'ρος'], 0, 'space / room'), b: w('χορός', 'kho-rós', ['χο', 'ρός'], 1, 'dance'), tip: 'Khó-ros stresses the 1st syllable (space). Kho-rós stresses the 2nd (dance).' },
+    { a: w('θέμα', 'thé-ma', ['θέ', 'μα'], 0, 'topic / issue'), b: w('θέαμα', 'thé-a-ma', ['θέ', 'α', 'μα'], 0, 'sight / spectacle'), tip: 'Θέμα has two syllables (topic). Θέαμα adds a middle a-syllable (spectacle).' },
+    { a: w('ώρα', 'ó-ra', ['ώ', 'ρα'], 0, 'hour / time'), b: w('όρια', 'ó-ri-a', ['ό', 'ρι', 'α'], 0, 'limits / borders'), tip: 'Ώρα has two syllables (hour). Όρια has an extra i sound in the middle (limits).' },
+    { a: w('φίλος', 'fí-los', ['φί', 'λος'], 0, 'friend'), b: w('φύλλο', 'fí-lo', ['φύλ', 'λο'], 0, 'leaf / pastry sheet'), tip: 'Friend ends in -os (φίλος). Leaf ends in -o (φύλλο) and uses υ + λλ.' },
+    { a: w('κάλπες', 'kál-pes', ['κάλ', 'πες'], 0, 'ballot boxes'), b: w('καλές', 'ka-lés', ['κα', 'λές'], 1, 'good (fem. pl.)'), tip: 'Κάλπες stresses the 1st syllable with -lp-. Καλές stresses the last syllable.' },
+    { hot: 1, a: w('πολύ', 'po-lí', ['πο', 'λύ'], 1, 'very / much'), b: w('πόλη', 'pó-li', ['πό', 'λη'], 0, 'city'), tip: 'Po-lí (stress last) means very. Pó-li (stress first) means city.' },
+    { hot: 1, a: w('μήλο', 'mí-lo', ['μή', 'λο'], 0, 'apple'), b: w('μιλώ', 'mi-ló', ['μι', 'λώ'], 1, 'I speak'), tip: 'Mí-lo (stress first) is apple. Mi-ló (stress last) means I speak.' },
+    { a: w('κάνω', 'ká-no', ['κά', 'νω'], 0, 'I do / make'), b: w('κανό', 'ka-nó', ['κα', 'νό'], 1, 'canoe'), tip: 'Ká-no stresses the 1st syllable (I do). Ka-nó stresses the last (canoe).' },
+    { a: w('γέφυρα', 'yé-fi-ra', ['γέ', 'φυ', 'ρα'], 0, 'bridge'), b: w('γεφύρι', 'ye-fí-ri', ['γε', 'φύ', 'ρι'], 1, 'small bridge'), tip: 'Γέφυρα stresses the 1st syllable. Γεφύρι shifts stress to the 2nd.' },
+    { a: w('μάτια', 'má-tia', ['μά', 'τια'], 0, 'eyes'), b: w('ματιά', 'ma-tiá', ['μα', 'τιά'], 1, 'glance'), tip: 'Má-tia (stress first) means eyes. Ma-tiá (stress last) means a quick glance.' },
+    { a: w('ζέστη', 'zé-sti', ['ζέ', 'στη'], 0, 'heat'), b: w('ζεστή', 'ze-stí', ['ζε', 'στή'], 1, 'warm / hot (fem.)'), tip: 'Zé-sti (stress first) is the noun heat. Ze-stí (stress last) is the adjective warm.' }
+  ];
+
+  // Find the Stress (´): 27 everyday 2- and 3-syllable Greek words across all 5 stress slots
+  const STRESS_BUCKETS = {
+    '2-1': { label: '1st of 2', desc: 'Two-syllable words stressed on the 1st syllable (paroxytone).' },
+    '2-2': { label: '2nd of 2', desc: 'Two-syllable words stressed on the last syllable (oxytone).' },
+    '3-1': { label: '1st of 3', desc: 'Three-syllable words stressed on the 1st syllable (proparoxytone).' },
+    '3-2': { label: '2nd of 3', desc: 'Three-syllable words stressed on the middle syllable (paroxytone).' },
+    '3-3': { label: '3rd of 3', desc: 'Three-syllable words stressed on the final syllable (oxytone).' }
+  };
+
+  const sw = (hz, py, syl, stress, en) => w(hz, py, syl, stress, en, { bucket: `${syl.length}-${stress + 1}` });
+  const STRESS = [
+    // 2-1
+    sw('σπίτι', 'spí-ti', ['σπί', 'τι'], 0, 'house'),
+    sw('μήλο', 'mí-lo', ['μή', 'λο'], 0, 'apple'),
+    sw('πόλη', 'pó-li', ['πό', 'λη'], 0, 'city'),
+    sw('ώρα', 'ó-ra', ['ώ', 'ρα'], 0, 'hour'),
+    sw('φίλος', 'fí-los', ['φί', 'λος'], 0, 'friend'),
+    sw('χρόνος', 'khró-nos', ['χρό', 'νος'], 0, 'year / time'),
+    // 2-2
+    sw('καφές', 'ka-fés', ['κα', 'φές'], 1, 'coffee'),
+    sw('νερό', 'ne-ró', ['νε', 'ρό'], 1, 'water'),
+    sw('ψωμί', 'pso-mí', ['ψω', 'μί'], 1, 'bread'),
+    sw('κρασί', 'kra-sí', ['κρα', 'σί'], 1, 'wine'),
+    sw('νησί', 'ni-sí', ['νη', 'σί'], 1, 'island'),
+    sw('παιδί', 'pe-dhí', ['παι', 'δί'], 1, 'child'),
+    // 3-1
+    sw('θάλασσα', 'thá-la-sa', ['θά', 'λασ', 'σα'], 0, 'sea'),
+    sw('άνθρωπος', 'án-thro-pos', ['άν', 'θρω', 'πος'], 0, 'person'),
+    sw('όνομα', 'ó-no-ma', ['ό', 'νο', 'μα'], 0, 'name'),
+    sw('σήμερα', 'sí-me-ra', ['σή', 'με', 'ρα'], 0, 'today'),
+    sw('μάθημα', 'má-thi-ma', ['μά', 'θη', 'μα'], 0, 'lesson'),
+    // 3-2
+    sw('Ελλάδα', 'e-lá-dha', ['Ελ', 'λά', 'δα'], 1, 'Greece'),
+    sw('Αθήνα', 'a-thí-na', ['Α', 'θή', 'να'], 1, 'Athens'),
+    sw('πατέρας', 'pa-té-ras', ['πα', 'τέ', 'ρας'], 1, 'father'),
+    sw('μητέρα', 'mi-té-ra', ['μη', 'τέ', 'ρα'], 1, 'mother'),
+    sw('ταβέρνα', 'ta-vér-na', ['τα', 'βέρ', 'να'], 1, 'taverna'),
+    // 3-3
+    sw('αδελφός', 'a-dhel-fós', ['α', 'δελ', 'φός'], 2, 'brother'),
+    sw('ουρανός', 'u-ra-nós', ['ου', 'ρα', 'νός'], 2, 'sky'),
+    sw('μουσική', 'mu-si-kí', ['μου', 'σι', 'κή'], 2, 'music'),
+    sw('καθαρός', 'ka-tha-rós', ['κα', 'θα', 'ρός'], 2, 'clean'),
+    sw('δυνατός', 'dhi-na-tós', ['δυ', 'να', 'τός'], 2, 'strong')
+  ];
+
+  // Greek Digraphs & Letters: 12 core spelling/sound groups, 2 words each (24 items)
+  const DIGRAPH_GROUPS = {
+    mp: { label: 'μπ', sound: '[b]', rule: 'μπ makes a [b] sound at the start of a word (and [mb] or [b] inside).' },
+    nt: { label: 'ντ', sound: '[d]', rule: 'ντ makes a [d] sound at the start of a word (and [nd] or [d] inside).' },
+    gk: { label: 'γκ/γγ', sound: '[g]', rule: 'γκ and γγ make a hard [g] sound (since plain γ is a soft gh/y).' },
+    ai: { label: 'αι', sound: '[e]', rule: 'αι is pronounced like plain [e] (just like ε), never "eye".' },
+    ei: { label: 'ει/οι', sound: '[i]', rule: 'ει and οι are both pronounced [i] ("ee"), just like ι, η, υ.' },
+    ou: { label: 'ου', sound: '[u]', rule: 'ου makes the [u] ("oo") sound — Greek has no single letter for "u".' },
+    au: { label: 'αυ/ευ', sound: '[av/ef]', rule: 'αυ and ευ sound like av/ev before voiced sounds, and af/ef before voiceless ones (like χ, τ, π, σ).' },
+    th: { label: 'θ', sound: '[th]', rule: 'θ (theta) is the voiceless "th" as in "think".' },
+    dh: { label: 'δ', sound: '[dh]', rule: 'δ (delta) is the voiced "th" as in "this", never a hard English "d".' },
+    kh: { label: 'χ', sound: '[kh]', rule: 'χ (chi) is a breathy "kh" / German "ch" sound (softer before e/i).' },
+    ps: { label: 'ψ', sound: '[ps]', rule: 'ψ (psi) is a single letter for the [ps] cluster, even at the start of a word.' },
+    ks: { label: 'ξ', sound: '[ks]', rule: 'ξ (xi) is a single letter for the [ks] ("x") sound.' }
+  };
+
+  const dg = (group, hz, py, syl, stress, en, target, choices, mask) => ({
+    ...w(hz, py, syl, stress, en),
+    group, target, choices, mask
+  });
+
+  const DIGRAPHS = [
+    dg('mp', 'μπύρα', 'bí-ra', ['μπύ', 'ρα'], 0, 'beer', 'μπ', ['μπ', 'β', 'π', 'ντ'], '___ύρα'),
+    dg('mp', 'μπαμπάς', 'ba-bás', ['μπα', 'μπάς'], 1, 'dad', 'μπ', ['μπ', 'π', 'β', 'γκ'], '___αμπάς'),
+    dg('nt', 'ντομάτα', 'do-má-ta', ['ντο', 'μά', 'τα'], 1, 'tomato', 'ντ', ['ντ', 'δ', 'τ', 'μπ'], '___ομάτα'),
+    dg('nt', 'ντουλάπα', 'du-lá-pa', ['ντου', 'λά', 'πα'], 1, 'closet', 'ντ', ['ντ', 'δ', 'τ', 'γκ'], '___ουλάπα'),
+    dg('gk', 'γκρίζος', 'grí-zos', ['γκρί', 'ζος'], 0, 'gray', 'γκ', ['γκ', 'γ', 'κ', 'ντ'], '___ρίζος'),
+    dg('gk', 'αγγλικά', 'a-gli-ká', ['αγ', 'γλι', 'κά'], 2, 'English', 'γγ', ['γγ', 'γκ', 'γ', 'ντ'], 'α___λικά'),
+    dg('ai', 'παιδί', 'pe-dhí', ['παι', 'δί'], 1, 'child', 'αι', ['αι', 'ει', 'οι', 'ου'], 'π___δί'),
+    dg('ai', 'καιρός', 'ke-rós', ['και', 'ρός'], 1, 'weather', 'αι', ['αι', 'ει', 'αυ', 'ου'], 'κ___ρός'),
+    dg('ei', 'είμαι', 'í-me', ['εί', 'μαι'], 0, 'I am', 'εί', ['εί', 'αί', 'ού', 'αύ'], '___μαι'),
+    dg('ei', 'οικογένεια', 'i-ko-yé-ni-a', ['οι', 'κο', 'γέ', 'νει', 'α'], 2, 'family', 'οι', ['οι', 'αι', 'ου', 'αυ'], '___κογένεια'),
+    dg('ou', 'ουρανός', 'u-ra-nós', ['ου', 'ρα', 'νός'], 2, 'sky', 'ου', ['ου', 'οι', 'αι', 'ευ'], '___ρανός'),
+    dg('ou', 'μουσική', 'mu-si-kí', ['μου', 'σι', 'κή'], 2, 'music', 'ου', ['ου', 'οι', 'ει', 'αυ'], 'μ___σική'),
+    dg('au', 'αύριο', 'áv-ri-o', ['αύ', 'ρι', 'ο'], 0, 'tomorrow', 'αύ', ['αύ', 'ού', 'εί', 'αί'], '___ριο'),
+    dg('au', 'ευχαριστώ', 'ef-kha-ri-stó', ['ευ', 'χα', 'ρι', 'στώ'], 3, 'thank you', 'ευ', ['ευ', 'ου', 'ει', 'αι'], '___χαριστώ'),
+    dg('th', 'θάλασσα', 'thá-la-sa', ['θά', 'λασ', 'σα'], 0, 'sea', 'θ', ['θ', 'δ', 'τ', 'χ'], '___άλασσα'),
+    dg('th', 'θέλω', 'thé-lo', ['θέ', 'λω'], 0, 'I want', 'θ', ['θ', 'δ', 'χ', 'φ'], '___έλω'),
+    dg('dh', 'δρόμος', 'dhró-mos', ['δρό', 'μος'], 0, 'road / street', 'δ', ['δ', 'θ', 'ντ', 'γ'], '___ρόμος'),
+    dg('dh', 'δώρο', 'dhó-ro', ['δώ', 'ρο'], 0, 'gift', 'δ', ['δ', 'θ', 'ντ', 'τ'], '___ώρο'),
+    dg('kh', 'χέρι', 'khé-ri', ['χέ', 'ρι'], 0, 'hand', 'χ', ['χ', 'κ', 'γ', 'θ'], '___έρι'),
+    dg('kh', 'χρόνος', 'khró-nos', ['χρό', 'νος'], 0, 'year / time', 'χ', ['χ', 'κ', 'γ', 'ξ'], '___ρόνος'),
+    dg('ps', 'ψωμί', 'pso-mí', ['ψω', 'μί'], 1, 'bread', 'ψ', ['ψ', 'ξ', 'π', 'φ'], '___ωμί'),
+    dg('ps', 'ψάρι', 'psá-ri', ['ψά', 'ρι'], 0, 'fish', 'ψ', ['ψ', 'ξ', 'π', 'σ'], '___άρι'),
+    dg('ks', 'ξέρω', 'ksé-ro', ['ξέ', 'ρω'], 0, 'I know', 'ξ', ['ξ', 'ψ', 'χ', 'κ'], '___έρω'),
+    dg('ks', 'ξενοδοχείο', 'kse-no-dho-khí-o', ['ξε', 'νο', 'δο', 'χεί', 'ο'], 3, 'hotel', 'ξ', ['ξ', 'ψ', 'χ', 'σ'], '___ενοδοχείο')
+  ];
+
+  const PREVIEW = 'καλημέρα';
+  const SPOKEN = [...new Set([
+    PREVIEW,
+    ...PAIRS.flatMap(p => [p.a.hz, p.b.hz]),
+    ...STRESS.map(x => x.hz),
+    ...DIGRAPHS.map(x => x.hz)
+  ])];
+
+  return {
+    lang: 'el-GR',
+    kind: 'greek',
+    badge: 'Ελληνικά',
+    title: 'Stress & Script',
+    subtitle: 'Hear a Greek word, spot the stress mark and tricky letters, then say it back.',
+    noVoiceNote: 'No Greek voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Greek voice under Settings, Accessibility, Spoken Content.',
+    mapTitle: 'Weak Spots Map',
+    mapSub: 'See which stress positions and Greek digraphs need practice, hear examples, drill one.',
+    summaryTitle: 'My Greek',
+    reportHeading: 'Stress & Script (Greek)',
+    preview: PREVIEW,
+    MODES, PAIRS, STRESS, STRESS_BUCKETS, DIGRAPHS, DIGRAPH_GROUPS, SPOKEN
+  };
+})();
+if (typeof PACKS !== 'undefined') PACKS['el-GR'] = PACK_EL;
+if (typeof module !== 'undefined') module.exports = PACK_EL;
+</script>
 <script>// Reads the pitch of a short recording. Pure functions: samples in, numbers out.
 const HOP = .01;
 function pitchTrack(input, inRate) {
@@ -326,21 +689,32 @@ function fits(tone, sh) {
 }
 if (typeof module !== 'undefined') module.exports = { pitchTrack, contour, shape, fits };
 </script>
-<script>// One list of missed words, shared by the Mandarin games that are served from the same site.
+<script>// One list of missed words per language, shared by the Daily games served from the same site.
 // Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
+// Mandarin (zh-CN) keeps its exact original keys ('mandarin-shared.v1') so existing progress is untouched.
 const Shared = (() => {
-  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
+  const SUPPORTED = ['zh-CN', 'th-TH', 'el-GR'];
+  const LANG = (() => {
+    try {
+      const p = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : '';
+      if (SUPPORTED.includes(p)) return p;
+    } catch (e) {}
+    return 'zh-CN';
+  })();
+  const key = (base, lang = LANG) => lang && lang !== 'zh-CN' ? `${base}:${lang}` : base;
+  const KEY = key('mandarin-shared.v1', LANG);
+  const NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
   const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-  function read() {
+  function read(lang = LANG) {
     const out = { words: Object.create(null), days: {} };
     try {
-      const o = JSON.parse(localStorage.getItem(KEY)) || {};
+      const o = JSON.parse(localStorage.getItem(key('mandarin-shared.v1', lang))) || {};
       for (const [hz, w] of Object.entries(o.words || {})) if (w && w.n > 0 && typeof w.py === 'string' && typeof w.en === 'string' && NAMES[w.from]) out.words[hz] = { n: Math.min(9, w.n), py: w.py, en: w.en, from: w.from, at: +w.at || 0, seen: w.seen && typeof w.seen === 'object' ? w.seen : {} };
       for (const [d, list] of Object.entries(o.days || {})) if (Array.isArray(list)) out.days[d] = list.filter(g => NAMES[g]);
     } catch (e) {}
     return out;
   }
-  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function write(o, lang = LANG) { try { localStorage.setItem(key('mandarin-shared.v1', lang), JSON.stringify(o)); return true; } catch (e) { return false; } }
   // ok: true = right, false = missed, null = seen but not judged. Right answers in any game clear a word.
   function note(game, word, ok) {
     const o = read(), now = Date.now(); let w = o.words[word.hz];
@@ -360,55 +734,87 @@ const Shared = (() => {
   }
   function done(game) {
     const o = read(), list = o.days[day()] || (o.days[day()] = []); if (!list.includes(game)) list.push(game); write(o);
-    try { if (parent !== window) parent.postMessage({ mandarinDone: game }, '*'); } catch (e) {}
+    try { if (parent !== window) parent.postMessage({ mandarinDone: game, lang: LANG }, '*'); } catch (e) {}
   }
-  return { KEY, NAMES, day, read, write, note, boost, wanted, done };
+  return { KEY, LANG, SUPPORTED, NAMES, key, day, read, write, note, boost, wanted, done };
 })();
 if (typeof module !== 'undefined') module.exports = Shared;
 </script>
 <script>{
-const $app = document.getElementById('app'), KEY = 'tone-trainer.v1', ROUND = 10;
-const NAME = ['light', 'high', 'rising', 'low', 'falling'];
-const MODES = {
+const $app = document.getElementById('app'), ROUND = 10;
+const LANG = typeof Shared !== 'undefined' && Shared.LANG ? Shared.LANG : 'zh-CN';
+const KEY = typeof Shared !== 'undefined' && Shared.key ? Shared.key('tone-trainer.v1') : 'tone-trainer.v1';
+const PACK = LANG !== 'zh-CN' && typeof PACKS !== 'undefined' ? PACKS[LANG] : null;
+const IS_TH = LANG === 'th-TH' && !!PACK;
+const IS_EL = LANG === 'el-GR' && !!PACK;
+if (IS_TH) document.title = 'Tone Trainer · ไทย';
+else if (IS_EL) document.title = 'Stress & Script · Ελληνικά';
+
+const NAME = IS_TH ? PACK.NAME : ['light', 'high', 'rising', 'low', 'falling'];
+const SHORT = IS_TH ? PACK.SHORT : NAME;
+const TONES_LIST = IS_TH ? PACK.tones : [1, 2, 3, 4];
+const ACTIVE_PAIRS = PACK ? PACK.PAIRS : PAIRS;
+const ACTIVE_ONE = IS_TH ? PACK.ONE : ONE;
+const ACTIVE_TWO = IS_TH ? PACK.TWO : TWO;
+const ACTIVE_TONE_PAIRS = IS_TH ? PACK.TONE_PAIRS : TONE_PAIRS;
+const ACTIVE_CELLS = IS_TH ? PACK.CELLS : CELLS;
+const ACTIVE_SANDHI = IS_TH ? PACK.SANDHI : SANDHI;
+const ACTIVE_RULES = IS_TH ? PACK.RULES : RULES;
+
+const MODES = IS_EL ? PACK.MODES : IS_TH ? PACK.MODES : {
   pairs: ['Mix-ups', 'Two words that get confused. Which did you hear?'],
   one: ['One syllable', 'Pick the tone you hear.'],
   two: ['Two syllables', 'Pick a tone for each syllable.'],
   tonepairs: ['Tone pairs', 'All 20 two-syllable tone pairs. Weak pairs come up more.'],
   sandhi: ['Sandhi gauntlet', 'Tones that change when spoken: 3+3, 一 and 不.']
 };
+
 // Pairs start heavier when they are active trouble spots.
-const POOL = {
-  pairs: PAIRS.map(p => ({ id: `${p.a.hz}/${p.b.hz}`, start: p.hot ? 4 : 2, pair: p })),
-  one: ONE.map(w => ({ id: w.hz, start: 2, word: w })), two: TWO.map(w => ({ id: w.hz, start: 2, word: w })),
-  tonepairs: Object.values(TONE_PAIRS).flat().map(w => ({ id: 'tp:' + w.hz, start: w.cell === '3-3' ? 3 : 2, word: w })),
-  sandhi: SANDHI.map(w => ({ id: 's:' + w.hz, start: w.rule === 3 ? 2 : 3, word: w }))
+const POOL = IS_EL ? {
+  pairs: PACK.PAIRS.map(p => ({ id: `${p.a.hz}/${p.b.hz}`, start: p.hot ? 4 : 2, pair: p })),
+  stress: PACK.STRESS.map(w => ({ id: 'st:' + w.hz, start: 2, word: w })),
+  digraphs: PACK.DIGRAPHS.map(w => ({ id: 'dg:' + w.hz, start: 2, word: w }))
+} : {
+  pairs: ACTIVE_PAIRS.map(p => ({ id: `${p.a.hz}/${p.b.hz}`, start: p.hot ? 4 : 2, pair: p })),
+  one: ACTIVE_ONE.map(w => ({ id: w.hz, start: 2, word: w })),
+  two: ACTIVE_TWO.map(w => ({ id: w.hz, start: 2, word: w })),
+  tonepairs: Object.values(ACTIVE_TONE_PAIRS).flat().map(w => ({ id: 'tp:' + w.hz, start: !IS_TH && w.cell === '3-3' ? 3 : 2, word: w })),
+  sandhi: ACTIVE_SANDHI.map(w => ({ id: 's:' + w.hz, start: !IS_TH && w.rule === 3 ? 2 : 3, word: w }))
 };
+
 const flat = w => w.py.replace(/\./g, '');
 const sylls = py => py.split(/[.\s]+/);
 const same = (a, b) => !!a && a.length === b.length && a.every((x, i) => x === b[i]);
 const tn = n => n ? String(n) : 'light', plus = t => t.map(tn).join('+');
-const bare = s => s.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
+const bare = s => s.normalize('NFD').replace(IS_TH ? /[\u0300\u0301\u0302\u0304\u030c]/g : /[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
+const stripTonos = s => s.normalize('NFD').replace(/[\u0301\u0384]/g, '').normalize('NFC');
+const ord = n => ['1st', '2nd', '3rd', '4th', '5th'][n] || `${n + 1}th`;
 
 /* ---------- saved progress (never includes recordings) ---------- */
-let S = { weight: {}, modes: {}, tones: {}, mix: {}, cells: {}, sandhi: {}, rounds: 0, voice: 'mix' }, canSave = true;
+let S = IS_EL
+  ? { weight: {}, modes: {}, stress: {}, digraphs: {}, rounds: 0, voice: 'mix' }
+  : { weight: {}, modes: {}, tones: {}, mix: {}, cells: {}, sandhi: {}, rounds: 0, voice: 'mix' };
+let canSave = true;
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k of Object.keys(S)) if (o[k] && typeof o[k] === typeof S[k]) S[k] = o[k]; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
 function tally(box, key, ok) { const v = box[key] || (box[key] = [0, 0]); v[1]++; if (ok) v[0]++; }
 
-/* ---------- Chinese voice ---------- */
+/* ---------- language voice ---------- */
 let voice = null, voicesKnown = false, talk = 0, player = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) { voicesKnown = true; return; }
   const vs = speechSynthesis.getVoices(); if (vs.length) voicesKnown = true;
-  voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
+  if (IS_TH) voice = vs.find(v => /th[-_]TH/i.test(v.lang)) || vs.find(v => /^th/i.test(v.lang)) || null;
+  else if (IS_EL) voice = vs.find(v => /el[-_]GR/i.test(v.lang)) || vs.find(v => /^el/i.test(v.lang)) || null;
+  else voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
 }
 pickVoice();
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); };
-setTimeout(() => { if (!voicesKnown) { voicesKnown = true; if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); } }, 2500);
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (!R && !$app.querySelector('.grid,.wmap,[data-act=again]')) home(); };
+setTimeout(() => { if (!voicesKnown) { voicesKnown = true; if (!R && !$app.querySelector('.grid,.wmap,[data-act=again]')) home(); } }, 2500);
 function hush() { talk++; listening(false); Clips.stop(); try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = player.onerror = null; player.pause(); player = null; } }
 function speak(text, rate) {
   if (!('speechSynthesis' in window)) return; if (!voice) pickVoice();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate;
+  const u = new SpeechSynthesisUtterance(text); u.lang = LANG; if (voice) u.voice = voice; u.rate = rate;
   const mine = talk;
   u.onstart = u.onresume = () => { if (mine === talk) listening(true); };
   u.onend = u.onerror = u.onpause = () => { if (mine === talk) listening(false); };
@@ -422,9 +828,19 @@ function say(text, rate = .8) { hush(); if (!Clips.play(text, [text], rate < .6,
 /* ---------- recording: kept in memory for one word only ---------- */
 let rec = null, stream = null, url = null, timer = 0, attempt = 0;
 const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-function dropTake() { if (url) URL.revokeObjectURL(url); url = null; if (R) { R.line = null; R.read = ''; R.msg = ''; } }
+function dropTake() { if (url) URL.revokeObjectURL(url); url = null; if (R) { R.line = null; R.env = null; R.read = ''; R.msg = ''; } }
 function freeMic() { clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
 function cancelRec() { attempt++; if (rec) { rec.onstop = rec.ondataavailable = null; try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} rec = null; } freeMic(); if (R) R.mic = ''; }
+function energyEnvelope(track) {
+  const top = Math.max(...track.map(f => f.level), 0);
+  if (top < .004) return null;
+  const voiced = track.filter(f => f.level >= top * .18);
+  if (voiced.length < 6) return null;
+  const a = voiced[0].t, b = voiced[voiced.length - 1].t, span = b - a;
+  if (span < .08) return null;
+  const slice = track.filter(f => f.t >= a && f.t <= b);
+  return slice.map(f => ({ x: (f.t - a) / span, v: Math.min(1, f.level / top) }));
+}
 async function startRec() {
   hush(); cancelRec(); dropTake(); const mine = attempt; R.mic = 'asking'; draw();
   try {
@@ -434,16 +850,26 @@ async function startRec() {
     rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
     rec.onstop = async () => {
       const type = (rec && rec.mimeType) || (parts[0] && parts[0].type) || ''; rec = null; freeMic();
-      const blob = new Blob(parts, { type }); let line = null, failed = !parts.length;
+      const blob = new Blob(parts, { type }); let line = null, env = null, failed = !parts.length;
       if (parts.length) try {
         const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, buf = await blob.arrayBuffer();
         const a = await new Promise((ok, no) => { const p = new C(1, 1, 44100).decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
-        line = contour(pitchTrack(a.getChannelData(0), a.sampleRate), R ? R.word.t.length : 1);
+        const tr = pitchTrack(a.getChannelData(0), a.sampleRate);
+        if (IS_EL) env = energyEnvelope(tr);
+        else line = contour(tr, R ? R.word.t.length : 1);
       } catch (e) { failed = true; }
       if (mine !== attempt || !R) return;
       R.mic = ''; if (parts.length) url = URL.createObjectURL(blob);
-      R.line = line; R.msg = line ? '' : failed ? 'This browser could not read the recording, so there is no line this time.' : 'Not enough voice to draw a line. Hold the word a little longer and stay close to the microphone.';
-      R.read = line ? verdict(R.word, line) : ''; draw(); document.getElementById('live').textContent = R.read || R.msg;
+      if (IS_EL) {
+        R.env = env;
+        R.msg = env ? '' : failed ? 'This browser could not read the recording, so there is no curve this time.' : 'Not enough voice to draw a curve. Speak clearly and stay close to the microphone.';
+        R.read = env ? 'Red shows where your voice peaked. Compare your peak with the blue stressed syllable.' : '';
+      } else {
+        R.line = line;
+        R.msg = line ? '' : failed ? 'This browser could not read the recording, so there is no line this time.' : 'Not enough voice to draw a line. Hold the word a little longer and stay close to the microphone.';
+        R.read = line ? verdict(R.word, line) : '';
+      }
+      draw(); document.getElementById('live').textContent = R.read || R.msg;
     };
     rec.start(); R.mic = 'on'; draw(); timer = setTimeout(stopRec, 4000);
   } catch (e) {
@@ -462,6 +888,7 @@ addEventListener('pagehide', () => { hush(); cancelRec(); });
 
 /* ---------- tone shapes on the usual 1 (low) to 5 (high) scale ---------- */
 function target(t) {
+  if (IS_TH) return PACK.target(t);
   const one = (n, last, prev) => n === 1 ? [[0, 5], [1, 5]] : n === 2 ? [[0, 3], [1, 5]] : n === 4 ? [[0, 5], [1, last ? 1 : 2]] : n === 3 ? (last ? [[0, 2], [.35, 1], [.65, 1], [1, 3]] : [[0, 2], [.5, 1], [1, 1]]) : (l => [[0, l], [.55, l]])([0, 2, 3, 4, 1][prev]);
   if (t.length === 1) return [one(t[0], true)];
   const gap = .06, wd = (1 - gap * (t.length - 1)) / t.length;
@@ -503,12 +930,43 @@ function chart(word, line) {
     </g></svg>
     <div class="legend"><span>Target</span>${line ? '<span class="learner">Your voice</span>' : ''}</div></div>`;
 }
-const icon = n => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="${['M20 18h4', 'M6 7h32', 'M7 24L37 7', 'M6 16L15 26H26L38 15', 'M8 6L36 27'][n]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function stressChart(word, env) {
+  const n = word.syl.length, pad = 22, inner = 276, gap = 10, bw = (inner - gap * (n - 1)) / n;
+  const bars = word.syl.map((s, i) => {
+    const x = pad + i * (bw + gap), hit = i === word.stress;
+    const h = hit ? 56 : 24, y = 84 - h, cx = x + bw / 2;
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="${h}" rx="8" fill="${hit ? 'var(--sky)' : '#e7dfc9'}" stroke="${hit ? '#18254b' : '#b7aa8f'}" stroke-width="${hit ? 2 : 1.3}"/>
+      ${hit ? `<text x="${cx.toFixed(1)}" y="${y - 6}" text-anchor="middle" fill="#18254b" font-size="16" font-weight="800">´</text>` : ''}
+      <text x="${cx.toFixed(1)}" y="104" text-anchor="middle" fill="#18254b" font-size="${n > 3 ? 13 : 15}" font-weight="${hit ? 800 : 600}">${s}</text>
+    </g>`;
+  }).join('');
+  let you = '';
+  if (env && env.length > 2) {
+    const pts = env.map(p => `${(pad + p.x * inner).toFixed(1)} ${(84 - p.v * 58).toFixed(1)}`);
+    const d = 'M' + pts.join('L');
+    you = `<path d="${d}" fill="none" stroke="#fffdf7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="trace" d="${d}" fill="none" stroke="#c4204f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<div><svg class="chart" viewBox="0 0 320 116" role="img" aria-label="Stress on ${ord(word.stress)} syllable: ${word.syl.join(' ')}">
+    <defs><pattern id="gpaper" width="14" height="14" y="4" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" fill="none" stroke="#eee6d2" stroke-width="1.5"/></pattern></defs>
+    <rect x="8" y="4" width="304" height="108" rx="6" fill="url(#gpaper)" stroke="#d4c9ad"/>
+    <path d="M16 84H304" stroke="#b7aa8f" stroke-width="1.2"/>
+    ${bars}${you}
+  </svg>
+  <div class="legend"><span>Stressed beat (´)</span>${env ? '<span class="learner">Your voice</span>' : ''}</div></div>`;
+}
+const icon = n => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="${(IS_TH ? PACK.ICON_PATH : ['M20 18h4', 'M6 7h32', 'M7 24L37 7', 'M6 16L15 26H26L38 15', 'M8 6L36 27'])[n]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const DID = { level: 'stayed level', rise: 'went up', fall: 'went down', scoop: 'dipped, then went up' };
 const WANT = ['', 'stay level', 'go up', 'stay low, or dip and come back up', 'drop quickly'];
 function verdict(word, line) {
   if (word.t.length > 1) return 'Red is you, blue is the target. Compare where each syllable goes up or down.';
-  const t = word.t[0], sh = shape(line), f = fits(t, sh);
+  const t = word.t[0], sh = shape(line);
+  if (IS_TH) {
+    const f = PACK.fits5(t, sh);
+    if (f === 'maybe') return t === 2 ? 'Yours stayed level. That suits Thai low tone only if it sat low in your voice.' : 'Yours stayed level. That suits Thai high tone only if it sat high in your voice.';
+    return f === 'yes' ? `Yours ${DID[sh]}. That is the right shape.` : `Yours ${DID[sh]}. This tone should ${PACK.WANT[t]}.`;
+  }
+  const f = fits(t, sh);
   if (f === 'maybe') return 'Yours stayed level. That suits this tone only if it was low in your voice.';
   if (t === 3 && sh === 'fall') return 'Yours went down. That suits a short low tone. Start low, so it doesn’t sound like tone 4.';
   return f === 'yes' ? `Yours ${DID[sh]}. That is the right shape.` : `Yours ${DID[sh]}. This one should ${WANT[t]}.`;
@@ -522,6 +980,8 @@ const modeArt = {
   two: '<rect x="3" y="10" width="17" height="28" rx="8.5"/><rect x="28" y="10" width="17" height="28" rx="8.5"/><path d="M20 24h8M9 21v6m5-9v12m20-9v6m5-9v12"/>',
   tonepairs: '<rect x="3" y="10" width="19" height="28" rx="4"/><rect x="26" y="10" width="19" height="28" rx="4"/><path d="M8 28l9-8m14-1 9 10" stroke-width="3"/>',
   sandhi: '<path d="M4 12l5 10h6l6-12m5 28 16-12" stroke-width="3"/><path d="M29 12h10v7m-5-5 5 5 5-5M18 36H8v-7"/>',
+  stress: '<rect x="6" y="25" width="9" height="14" rx="3"/><rect x="19" y="14" width="10" height="25" rx="3" fill="var(--sky)"/><rect x="33" y="25" width="9" height="14" rx="3"/><path d="M26 6l-4 5" stroke-width="3"/>',
+  digraphs: '<rect x="5" y="9" width="38" height="30" rx="6"/><path d="M14 31V18h7v13m6-13h8m-4 0v13" stroke-width="2.6"/>',
   map: Array.from({length:20}, (_, i) => `<rect x="${6+i%5*8}" y="${10+Math.floor(i/5)*8}" width="4" height="4" rx="1" stroke-width="1.7"/>`).join('')
 };
 const dial = `<div class="dial" aria-hidden="true">${drawing(240, `
@@ -551,45 +1011,136 @@ const replay = `<div class="row replay">
 let R = null;
 function on(a, fn) { $app.querySelectorAll(`[data-act="${a}"]`).forEach(b => b.onclick = () => fn(b)); }
 const pct = v => v && v[1] ? `${v[0]} of ${v[1]} right` : 'New';
-// A tone pair cell is weak after 3 tries below 70% right.
+// A cell is weak after 3 tries below 70% right.
 const rate_ = v => v && v[1] ? v[0] / v[1] : null;
-const weakCells = () => CELLS.filter(c => S.cells[c] && S.cells[c][1] >= 3 && rate_(S.cells[c]) < .7).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b]));
-const worstMix = () => Object.entries(S.mix).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [a, b] = k.split('>'); return [`${NAME[a]} heard as ${NAME[b]}`, n]; });
+const cellCls = v => { const r = rate_(v); return !v || v[1] < 3 ? '' : r < .7 ? 'weak' : r < .9 ? 'fair' : 'strong'; };
+const weakCells = () => IS_EL
+  ? [...Object.keys(PACK.STRESS_BUCKETS).filter(k => S.stress[k] && S.stress[k][1] >= 3 && rate_(S.stress[k]) < .7),
+     ...Object.keys(PACK.DIGRAPH_GROUPS).filter(k => S.digraphs[k] && S.digraphs[k][1] >= 3 && rate_(S.digraphs[k]) < .7)]
+  : ACTIVE_CELLS.filter(c => S.cells[c] && S.cells[c][1] >= 3 && rate_(S.cells[c]) < .7).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b]));
+const worstMix = () => IS_EL ? [] : Object.entries(S.mix).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [a, b] = k.split('>'); return [`${NAME[a]} heard as ${NAME[b]}`, n]; });
 const heavy = () => POOL.pairs.filter(p => (S.weight[p.id] || 0) > p.start).sort((a, b) => S.weight[b.id] - S.weight[a.id]).slice(0, 3);
+
 function home() {
   R = null; const mix = worstMix(), hv = heavy(), played = Object.keys(S.modes).length, wc = weakCells();
-  const rules = Object.keys(RULES).filter(k => S.sandhi[k]);
-  $app.innerHTML = `<header class="intro"><div><h1>Tone Trainer</h1><p>Hear it, pick the tone, then say it and see the shape of your voice.</p></div></header>
-  ${voicesKnown && !voice && !Clips.any ? '<p class="note">No Mandarin voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
+  const title = PACK ? PACK.title : 'Tone Trainer';
+  const subtitle = PACK ? PACK.subtitle : 'Hear it, pick the tone, then say it and see the shape of your voice.';
+  const noVoice = PACK ? PACK.noVoiceNote : 'No Mandarin voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.';
+  const mapTitle = PACK ? PACK.mapTitle : 'Tone pair map';
+  const mapSub = PACK ? PACK.mapSub : 'See which of the 20 pairs are weak, hear them, drill one.';
+  const previewWord = PACK ? PACK.preview : '你好';
+
+  const keyCard = IS_EL
+    ? `<section class="card"><div class="greek-key"><span>´ stress</span><span>μπ [b]</span><span>ντ [d]</span><span>γκ [g]</span><span>αι [e]</span><span>ου [u]</span><span>θ [th]</span><span>δ [dh]</span><span>ψ [ps]</span><span>ξ [ks]</span></div></section>`
+    : `<section class="card"><div class="mini key${IS_TH ? ' k5' : ''}">${TONES_LIST.map(n => `<span>${icon(n)}<b>${n}</b> ${SHORT[n]}</span>`).join('')}</div></section>`;
+
+  let statsHtml = '';
+  if (played) {
+    if (IS_EL) {
+      const stRows = Object.entries(PACK.STRESS_BUCKETS).filter(([k]) => S.stress[k]).map(([k, b]) => `<li><span>Stress: ${b.label}</span><span>${pct(S.stress[k])}</span></li>`).join('');
+      const dgRows = Object.entries(PACK.DIGRAPH_GROUPS).filter(([k]) => S.digraphs[k]).map(([k, g]) => `<li><span>${g.label} ${g.sound}</span><span>${pct(S.digraphs[k])}</span></li>`).join('');
+      const hvRows = hv.map(p => `<li><span>${p.pair.a.hz} and ${p.pair.b.hz}</span><span>needs work</span></li>`).join('');
+      statsHtml = `<details class="card"><summary>${PACK.summaryTitle}</summary><ul>${stRows}${dgRows}${hvRows}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>`;
+    } else {
+      const toneKeys = IS_TH ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, 0];
+      const rules = Object.keys(ACTIVE_RULES).filter(k => S.sandhi[k]);
+      statsHtml = `<details class="card"><summary>${IS_TH ? PACK.summaryTitle : 'My tones'}</summary><ul>${toneKeys.filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${wc.slice(0, 4).map(c => `<li><span>Tone pair ${c.replace('-', '+').replace('0', 'light')}</span><span>${pct(S.cells[c])}</span></li>`).join('')}${rules.map(k => `<li><span>${ACTIVE_RULES[k][0]}</span><span>${pct(S.sandhi[k])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>`;
+    }
+  } else {
+    statsHtml = '<p class="privacy">Recordings are never saved or sent anywhere.</p>';
+  }
+
+  $app.innerHTML = `<header class="intro"><div>${PACK ? `<span class="tag-lang">${PACK.badge}</span>` : ''}<h1>${title}</h1><p>${subtitle}</p></div></header>
+  ${voicesKnown && !voice && !Clips.any ? `<p class="note">${noVoice}</p>` : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
   ${Object.entries(MODES).map(([m, [n, d]]) => `<button class="mode menu" data-act="go" data-mode="${m}">${drawing(48, modeArt[m])}<span>${n}</span><span class="status">${pct(S.modes[m])}</span><small>${d}</small></button>`).join('')}
-  <button class="mode menu" data-act="map">${drawing(48, modeArt.map)}<span>Tone pair map</span><span class="status">${wc.length ? `${wc.length} weak` : 'Open'}</span><small>See which of the 20 pairs are weak, hear them, drill one.</small></button>
-  <section class="card"><div class="mini key">${[1, 2, 3, 4].map(n => `<span>${icon(n)}<b>${n}</b> ${NAME[n]}</span>`).join('')}</div></section>
-  ${played ? `<details class="card"><summary>My tones</summary><ul>${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${wc.slice(0, 4).map(c => `<li><span>Tone pair ${c.replace('-', '+').replace('0', 'light')}</span><span>${pct(S.cells[c])}</span></li>`).join('')}${rules.map(k => `<li><span>${RULES[k][0]}</span><span>${pct(S.sandhi[k])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>` : '<p class="privacy">Recordings are never saved or sent anywhere.</p>'}
+  <button class="mode menu" data-act="map">${drawing(48, modeArt.map)}<span>${mapTitle}</span><span class="status">${wc.length ? `${wc.length} weak` : 'Open'}</span><small>${mapSub}</small></button>
+  ${keyCard}
+  ${statsHtml}
   ${Clips.any ? `<button data-act="voice">Voice: ${VOICES[S.voice] || VOICES.mix}</button>` : ''}`;
   on('go', b => begin(b.dataset.mode)); on('copy', copy); on('map', () => map());
-  on('voice', () => { S.voice = { mix: 'f', f: 'm', m: 'mix' }[S.voice] || 'mix'; save(); home(); say('你好'); });
+  on('voice', () => { S.voice = { mix: 'f', f: 'm', m: 'mix' }[S.voice] || 'mix'; save(); home(); say(previewWord); });
 }
-/* ---------- the tone pair map: 4 first tones by 5 second tones ---------- */
+
+/* ---------- map screen (Mandarin 4x5, Thai 5x5, Greek Weak Spots) ---------- */
 function map(sel) {
-  hush(); R = null; const cls = c => { const v = S.cells[c], r = rate_(v); return !v || v[1] < 3 ? '' : r < .7 ? 'weak' : r < .9 ? 'fair' : 'strong'; };
+  hush(); R = null;
+  if (IS_EL) {
+    const stKeys = Object.keys(PACK.STRESS_BUCKETS), dgKeys = Object.keys(PACK.DIGRAPH_GROUPS);
+    let detail = '<p class="note">Tap any stress position or digraph to hear examples and drill it.</p>';
+    let exWords = [];
+    if (sel) {
+      const [kind, id] = sel.split(':');
+      if (kind === 'st' && PACK.STRESS_BUCKETS[id]) {
+        const b = PACK.STRESS_BUCKETS[id];
+        exWords = PACK.STRESS.filter(w => w.bucket === id).slice(0, 4);
+        detail = `<section class="card"><h2>Stress: ${b.label}</h2><p class="soft">${b.desc} · ${pct(S.stress[id])}</p>
+        ${exWords.map((w, i) => `<div class="row"><button class="mode" data-act="hw" data-i="${i}"><span>${w.hz} <span class="soft">${w.py}</span><small>${w.en}</small></span></button><button style="flex:none" data-act="hs" data-i="${i}">Slowly</button></div>`).join('')}
+        ${stressChart(exWords[0], null)}
+        <button class="main" data-act="drill">Drill ${b.label} stress</button></section>`;
+      } else if (kind === 'dg' && PACK.DIGRAPH_GROUPS[id]) {
+        const g = PACK.DIGRAPH_GROUPS[id];
+        exWords = PACK.DIGRAPHS.filter(w => w.group === id);
+        detail = `<section class="card"><h2>${g.label} ${g.sound}</h2><p class="soft">${g.rule} · ${pct(S.digraphs[id])}</p>
+        ${exWords.map((w, i) => `<div class="row"><button class="mode" data-act="hw" data-i="${i}"><span>${w.hz} <span class="soft">${w.py}</span><small>${w.en}</small></span></button><button style="flex:none" data-act="hs" data-i="${i}">Slowly</button></div>`).join('')}
+        <button class="main" data-act="drill">Drill ${g.label} ${g.sound}</button></section>`;
+      }
+    }
+    $app.innerHTML = `<div class="top"><button data-act="home">Back</button><span>Weak Spots Map</span></div>
+    <p>Red items are weak (below 70% after 3 tries), green are strong. Tap any tile to listen and drill.</p>
+    <div class="map-head">Stress positions (´)</div>
+    <div class="wmap" role="group" aria-label="Stress positions">${stKeys.map(k => {
+      const b = PACK.STRESS_BUCKETS[k], v = S.stress[k], id = `st:${k}`;
+      return `<button data-act="cell" data-c="${id}" class="${cellCls(v)}" aria-pressed="${sel === id}">${b.label}<small>${v ? Math.round(100 * v[0] / v[1]) + '%' : '–'}</small></button>`;
+    }).join('')}</div>
+    <div class="map-head">Digraphs &amp; letters</div>
+    <div class="wmap" role="group" aria-label="Greek digraphs">${dgKeys.map(k => {
+      const g = PACK.DIGRAPH_GROUPS[k], v = S.digraphs[k], id = `dg:${k}`;
+      return `<button data-act="cell" data-c="${id}" class="${cellCls(v)}" aria-pressed="${sel === id}">${g.label}<small>${v ? Math.round(100 * v[0] / v[1]) + '%' : g.sound}</small></button>`;
+    }).join('')}</div>
+    ${detail}`;
+    on('home', () => { hush(); home(); }); on('cell', b => map(b.dataset.c));
+    if (sel && exWords.length) {
+      on('hw', b => say(exWords[+b.dataset.i].hz));
+      on('hs', b => say(exWords[+b.dataset.i].hz, .45));
+      on('drill', () => { const [kind, id] = sel.split(':'); begin(kind === 'st' ? 'stress' : 'digraphs', id); });
+    }
+    scrollTo(0, 0);
+    return;
+  }
+
+  const rows = IS_TH ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+  const cols = IS_TH ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, 0];
   const lab = c => c.replace('-', '+').replace('0', '·');
+  const mapHint = IS_TH ? PACK.mapHint : 'Rows are the first tone, columns the second. · is the light tone. Red pairs are weak, green are strong.';
   $app.innerHTML = `<div class="top"><button data-act="home">Back</button><span>Tone pair map</span></div>
-  <p>Rows are the first tone, columns the second. · is the light tone. Red pairs are weak, green are strong.</p>
-  <div class="grid" role="group" aria-label="Tone pairs"><span></span>${[1, 2, 3, 4, 0].map(n => `<b>${n || '·'}</b>`).join('')}
-  ${[1, 2, 3, 4].map(a => `<b>${a}</b>${[1, 2, 3, 4, 0].map(b => { const c = `${a}-${b}`, v = S.cells[c]; return `<button data-act="cell" data-c="${c}" class="${cls(c)}" aria-pressed="${sel === c}" aria-label="Tone pair ${c}, ${pct(v)}">${lab(c)}<small>${v ? Math.round(100 * v[0] / v[1]) + '%' : '–'}</small></button>`; }).join('')}`).join('')}</div>
-  ${sel ? `<section class="card"><h2>Tone pair ${lab(sel)}${sel === '3-3' ? ', said as 2+3' : ''}</h2><p class="soft">${pct(S.cells[sel])}</p>
-  ${TONE_PAIRS[sel].map((w, i) => `<div class="row"><button class="mode" data-act="hw" data-i="${i}"><span>${flat(w)} ${w.hz}<small>${w.en}</small></span></button><button style="flex:none" data-act="hs" data-i="${i}">Slowly</button></div>`).join('')}
-  ${chart(TONE_PAIRS[sel][0], null)}
+  <p>${mapHint}</p>
+  <div class="grid" role="group" aria-label="Tone pairs"><span></span>${cols.map(n => `<b>${n || '·'}</b>`).join('')}
+  ${rows.map(a => `<b>${a}</b>${cols.map(b => { const c = `${a}-${b}`, v = S.cells[c]; return `<button data-act="cell" data-c="${c}" class="${cellCls(v)}" aria-pressed="${sel === c}" aria-label="Tone pair ${c}, ${pct(v)}">${lab(c)}<small>${v ? Math.round(100 * v[0] / v[1]) + '%' : '–'}</small></button>`; }).join('')}`).join('')}</div>
+  ${sel ? `<section class="card"><h2>Tone pair ${lab(sel)}${!IS_TH && sel === '3-3' ? ', said as 2+3' : ''}</h2><p class="soft">${pct(S.cells[sel])}</p>
+  ${ACTIVE_TONE_PAIRS[sel].map((w, i) => `<div class="row"><button class="mode" data-act="hw" data-i="${i}"><span>${flat(w)} ${w.hz}<small>${w.en}</small></span></button><button style="flex:none" data-act="hs" data-i="${i}">Slowly</button></div>`).join('')}
+  ${chart(ACTIVE_TONE_PAIRS[sel][0], null)}
   <button class="main" data-act="drill">Drill ${lab(sel)} against its row</button></section>` : '<p class="note">Tap a pair to hear its words and drill it.</p>'}`;
   on('home', () => { hush(); home(); }); on('cell', b => map(b.dataset.c));
-  if (sel) { on('hw', b => say(TONE_PAIRS[sel][+b.dataset.i].hz)); on('hs', b => say(TONE_PAIRS[sel][+b.dataset.i].hz, .45)); on('drill', () => begin('tonepairs', sel)); }
+  if (sel) { on('hw', b => say(ACTIVE_TONE_PAIRS[sel][+b.dataset.i].hz)); on('hs', b => say(ACTIVE_TONE_PAIRS[sel][+b.dataset.i].hz, .45)); on('drill', () => begin('tonepairs', sel)); }
   scrollTo(0, 0);
 }
-// focus: drill one tone pair cell against the other cells that start with the same tone.
+
+// focus: drill one weak spot or tone pair cell against its peers.
 function begin(mode, focus) {
-  const pool = focus ? POOL[mode].filter(p => p.word.cell[0] === focus[0]) : POOL[mode];
+  let pool = POOL[mode];
+  if (focus) {
+    if (IS_EL) pool = POOL[mode];
+    else pool = POOL[mode].filter(p => p.word.cell[0] === focus[0]);
+  }
   const left = pool.slice(), queue = [], more = Shared.boost('tone-trainer'), wc = weakCells();
-  const extra = p => p.word && p.word.cell ? (focus ? (p.word.cell === focus ? 8 : 0) : wc.includes(p.word.cell) ? 2 : 0) : 0;
+  const extra = p => {
+    if (IS_EL) {
+      if (mode === 'stress') return focus ? (p.word.bucket === focus ? 10 : 0) : wc.includes(p.word.bucket) ? 3 : 0;
+      if (mode === 'digraphs') return focus ? (p.word.group === focus ? 10 : 0) : wc.includes(p.word.group) ? 3 : 0;
+      return 0;
+    }
+    return p.word && p.word.cell ? (focus ? (p.word.cell === focus ? 8 : 0) : wc.includes(p.word.cell) ? 2 : 0) : 0;
+  };
   while (queue.length < ROUND) {
     if (!left.length) left.push(...pool.filter(p => p !== queue[queue.length - 1]));
     const wt = p => (S.weight[p.id] || p.start) + extra(p) + Math.max(...(p.pair ? [p.pair.a, p.pair.b] : [p.word]).map(w => more(w.hz))); let x = Math.random() * left.reduce((s, p) => s + wt(p), 0), i = 0;
@@ -598,46 +1149,112 @@ function begin(mode, focus) {
   }
   R = { mode, focus, queue, n: 0, right: 0, missed: [], mic: '' }; ask();
 }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
 function ask() {
   cancelRec(); dropTake(); const q = R.queue[R.n];
-  Object.assign(R, { q, word: q.pair ? (Math.random() < .5 ? q.pair.a : q.pair.b) : q.word, picks: [], done: false }); draw(); scrollTo(0, 0); say(R.word.hz);
+  const word = q.pair ? (Math.random() < .5 ? q.pair.a : q.pair.b) : q.word;
+  const choices = IS_EL && R.mode === 'digraphs' ? shuffle(word.choices) : null;
+  Object.assign(R, { q, word, picks: [], pick: null, choices, done: false }); draw(); scrollTo(0, 0); say(R.word.hz);
 }
 function answer(ok, picked) {
   const w = R.word; R.done = true; R.ok = ok; if (ok) R.right++; else R.missed.push(w);
   S.weight[R.q.id] = Math.max(1, Math.min(8, (S.weight[R.q.id] || R.q.start) + (ok ? -1 : 2))); tally(S.modes, R.mode, ok);
-  if (R.mode === 'sandhi') tally(S.sandhi, w.rule, ok);
-  else if (picked) w.t.forEach((t, i) => { const good = ok || t === picked[i]; tally(S.tones, t, good); if (!good) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
-  if (w.cell) tally(S.cells, w.cell, ok);
+  if (IS_EL) {
+    if (R.mode === 'stress') tally(S.stress, w.bucket, ok);
+    else if (R.mode === 'digraphs') tally(S.digraphs, w.group, ok);
+  } else {
+    if (R.mode === 'sandhi') tally(S.sandhi, w.rule, ok);
+    else if (picked) w.t.forEach((t, i) => { const good = ok || t === picked[i]; tally(S.tones, t, good); if (!good) { const k = `${t}>${picked[i]}`; S.mix[k] = (S.mix[k] || 0) + 1; } });
+    if (w.cell) tally(S.cells, w.cell, ok);
+  }
   Shared.note('tone-trainer', { hz: w.hz, py: flat(w), en: w.en }, ok);
-  save(); draw(); scrollTo(0, 0); document.getElementById('live').textContent = `${ok ? 'Right' : 'Not quite'}. ${flat(w)}, ${w.en}`;
+  save(); draw(); scrollTo(0, 0); document.getElementById('live').textContent = `${ok ? 'Right' : 'Not quite'}. ${IS_EL ? w.hz : flat(w)}, ${w.en}`;
 }
 function next() { hush(); R.n++; if (R.n < ROUND) ask(); else finish(); }
 function leave() { hush(); cancelRec(); dropTake(); R = null; home(); }
 // Which syllables are asked: one in the sandhi gauntlet, all of them otherwise.
 const asked = w => R.mode === 'sandhi' ? [w.k] : w.t.map((_, i) => i);
+
+function drawGreek(top) {
+  const w = R.word, p = R.q.pair;
+  if (!R.done) {
+    let head = '', pick = '';
+    if (p) {
+      head = '<h2>Which word did you hear?</h2>';
+      pick = `<div class="row pair">${['a', 'b'].map(k => `<button data-act="pair" data-k="${k}">${p[k].hz}<small>${p[k].py} · ${p[k].en}</small></button>`).join('')}</div>`;
+    } else if (R.mode === 'stress') {
+      head = `<div class="bare">${stripTonos(w.hz)}</div><h2>Which syllable is stressed (´)?</h2>`;
+      pick = `<div class="stress-picks">${w.syl.map((s, i) => `<button data-act="stress" data-i="${i}">${stripTonos(s)}<small>${ord(i)} syllable</small></button>`).join('')}</div>`;
+    } else {
+      const masked = w.mask.replace('___', '<span class="blank">__</span>');
+      head = `<div class="bare">${masked}</div><div class="soft">${w.en}</div><h2>Which spelling matches what you heard?</h2>`;
+      pick = `<div class="digraphs">${R.choices.map(ch => `<button data-act="digraph" data-v="${ch}">${ch}</button>`).join('')}</div>`;
+    }
+    $app.innerHTML = `${top}<section class="card stage">${dial}${head}${replay}</section>${pick}`;
+  } else {
+    const info = R.mode === 'stress'
+      ? `${w.en}. Stressed on the ${ord(w.stress)} syllable (${w.syl.join('·')}).${R.ok ? '' : ` You picked ${ord(R.pick)}.`}`
+      : R.mode === 'digraphs'
+      ? `${w.en}. Target: ${w.target} (${PACK.DIGRAPH_GROUPS[w.group].sound}).${R.ok ? '' : ` You picked ${R.pick}.`}`
+      : `${w.en}. Stress on the ${ord(w.stress)} syllable (${w.syl.join('·')}).`;
+    const note = R.read ? `<p class="verdict">${R.read}</p>`
+      : R.mode === 'digraphs' ? `<p class="verdict"><b>${PACK.DIGRAPH_GROUPS[w.group].label} ${PACK.DIGRAPH_GROUPS[w.group].sound}:</b> ${PACK.DIGRAPH_GROUPS[w.group].rule}</p>`
+      : p ? `<p class="verdict">${p.tip}</p>` : '';
+    $app.innerHTML = `${top}<section class="card"><div><b class="${R.ok ? 'good' : 'bad'}">${R.ok ? 'Right' : 'Not quite'}</b><div class="word">${w.hz} <span class="soft">${w.py}</span></div><span class="soft">${info}</span></div>
+    ${stressChart(w, R.env)}
+    ${note}
+    ${R.mic ? '' : `<div class="row">${p ? `<button data-act="ha">Hear ${p.a.hz}</button><button data-act="hb">Hear ${p.b.hz}</button>` : '<button data-act="hear">Hear it</button><button data-act="slow">Slowly</button>'}</div>`}
+    ${url ? '<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>' : ''}
+    ${!canRecord ? '' : R.mic === 'on' ? '<button class="say rec" data-act="stop">Recording. Tap when done</button>' : R.mic ? '<button class="say" disabled>Waiting for the microphone</button>' : `<button class="say" data-act="rec">${url ? 'Say it again' : 'Now say it'}</button>`}</section>
+    ${R.msg ? `<p class="note">${R.msg}</p>` : ''}<button class="main" data-act="next">${R.n + 1 < ROUND ? 'Next' : 'See results'}</button>`;
+  }
+  on('leave', leave); on('hear', () => say(w.hz)); on('slow', () => say(w.hz, .45)); on('next', next); on('rec', startRec); on('stop', stopRec);
+  on('mine', () => playMine(false)); on('both', () => playMine(true));
+  if (p) { on('ha', () => say(p.a.hz)); on('hb', () => say(p.b.hz)); }
+  on('pair', b => { if (!R.done) { const c = p[b.dataset.k]; answer(c === w, null); } });
+  on('stress', b => { if (!R.done) { R.pick = +b.dataset.i; answer(R.pick === w.stress, null); } });
+  on('digraph', b => { if (!R.done) { R.pick = b.dataset.v; answer(R.pick === w.target, null); } });
+}
+
 function draw() {
-  if (!R) return; const w = R.word, p = R.q.pair, sh = R.mode === 'sandhi';
+  if (!R) return;
   const top = `<div class="top"><button data-act="leave">Stop</button><div class="bar" role="progressbar" aria-label="Words finished" aria-valuemin="0" aria-valuemax="${ROUND}" aria-valuenow="${R.n}"><i style="width:${100 * R.n / ROUND}%"></i></div><span>${R.n + 1}/${ROUND}</span></div>`;
+  if (IS_EL) return drawGreek(top);
+  const w = R.word, p = R.q.pair, sh = R.mode === 'sandhi';
   if (!R.done) {
     const syl = sylls(w.py).map(bare);
     const head = p ? '<h2>Which word did you hear?</h2>'
-      : sh ? `<div class="word">${w.hz}</div><div class="bare">${syl.map((s, i) => i === w.k ? `<u>${s}</u>` : s).join(' ')}</div><h2>Which tone does “${syl[w.k]}” have here?</h2>`
-      : `<div class="bare">${syl.join('')}</div><h2>${w.t.length > 1 ? 'Which tones did you hear?' : 'Which tone did you hear?'}</h2>`;
-    const pick = p ? `<div class="row pair">${['a', 'b'].map(k => `<button data-act="pair" data-k="${k}">${flat(p[k])}<small>${p[k].en}</small></button>`).join('')}</div>`
-      : w.t.length === 1 || sh ? `<div class="tones">${[1, 2, 3, 4].map(n => `<button data-act="tone" data-i="${sh ? w.k : 0}" data-n="${n}">${icon(n)}<span>${n} ${NAME[n]}</span></button>`).join('')}</div>`
-      : `<section class="card">${syl.map((s, i) => `<b>${s}</b><div class="mini" role="group" aria-label="Tone for ${s}"${i ? '' : ' style="grid-template-columns:repeat(4,1fr)"'}>${[1, 2, 3, 4, ...(i ? [0] : [])].map(n => `<button data-act="tone" data-i="${i}" data-n="${n}" aria-pressed="${R.picks[i] === n}">${icon(n)}${NAME[n]}</button>`).join('')}</div>`).join('')}</section>`;
+      : sh ? (IS_TH
+        ? `<div class="word">${w.hz}</div><div class="bare">${syl.join(' ')}</div><h2>Which tone does this word have?</h2>`
+        : `<div class="word">${w.hz}</div><div class="bare">${syl.map((s, i) => i === w.k ? `<u>${s}</u>` : s).join(' ')}</div><h2>Which tone does “${syl[w.k]}” have here?</h2>`)
+      : `<div class="bare">${IS_TH ? syl.join(' ') : syl.join('')}</div><h2>${w.t.length > 1 ? 'Which tones did you hear?' : 'Which tone did you hear?'}</h2>`;
+    const pairLabel = k => IS_TH ? `${p[k].hz}<small>${flat(p[k])} · ${p[k].en}</small>` : `${flat(p[k])}<small>${p[k].en}</small>`;
+    const pick = p ? `<div class="row pair">${['a', 'b'].map(k => `<button data-act="pair" data-k="${k}">${pairLabel(k)}</button>`).join('')}</div>`
+      : w.t.length === 1 || sh ? `<div class="tones${IS_TH ? ' t5' : ''}">${TONES_LIST.map(n => `<button data-act="tone" data-i="${sh ? w.k : 0}" data-n="${n}">${icon(n)}<span>${n} ${NAME[n]}</span></button>`).join('')}</div>`
+      : `<section class="card">${syl.map((s, i) => {
+          const opts = IS_TH ? TONES_LIST : [1, 2, 3, 4, ...(i ? [0] : [])];
+          const colsStyle = !IS_TH && !i ? ' style="grid-template-columns:repeat(4,1fr)"' : '';
+          return `<b>${s}</b><div class="mini" role="group" aria-label="Tone for ${s}"${colsStyle}>${opts.map(n => `<button data-act="tone" data-i="${i}" data-n="${n}" aria-pressed="${R.picks[i] === n}">${icon(n)}${SHORT[n]}</button>`).join('')}</div>`;
+        }).join('')}</section>`;
     $app.innerHTML = `${top}<section class="card stage">${dial}${head}${replay}</section>${pick}`;
   } else {
     const tones = w.t.map(n => n ? `${n} ${NAME[n]}` : 'light').join(', then ');
     const got = R.ok || p ? '' : sh ? ` You picked ${NAME[R.picks[w.k]]}.` : ` You picked ${R.picks.map(n => NAME[n]).join(', then ')}.`;
     const changed = w.b && !same(w.b, w.t);
-    const written = sh ? `<p class="verdict"><b>Written</b> ${w.pb} (${plus(w.b)})<br><b>Said</b> ${w.py} (${plus(w.t)})<br>${RULES[w.rule][1]}</p>`
+    const written = sh
+      ? (IS_TH
+        ? `<p class="verdict"><b>${ACTIVE_RULES[w.rule][0]}:</b> ${w.clue}<br>${ACTIVE_RULES[w.rule][1]}</p>`
+        : `<p class="verdict"><b>Written</b> ${w.pb} (${plus(w.b)})<br><b>Said</b> ${w.py} (${plus(w.t)})<br>${ACTIVE_RULES[w.rule][1]}</p>`)
       : changed ? `<p class="verdict"><b>Written</b> ${plus(w.b)}, <b>said</b> ${plus(w.t)}. A third tone before a third tone rises.</p>` : '';
     const cell = w.cell ? ` Tone pair ${w.cell.replace('-', '+').replace('0', 'light')}.` : '';
     $app.innerHTML = `${top}<section class="card"><div><b class="${R.ok ? 'good' : 'bad'}">${R.ok ? 'Right' : 'Not quite'}</b><div class="word">${flat(w)} <span class="soft">${w.hz}</span></div><span class="soft">${w.en}. Tone ${tones}.${cell}${got}</span></div>
     ${written}${chart(w, R.line)}
     ${R.read ? `<p class="verdict">${R.read}</p>` : p ? `<p class="verdict">${p.tip}</p>` : ''}
-    ${R.mic ? '' : `<div class="row">${p ? `<button data-act="ha">Hear ${flat(p.a)}</button><button data-act="hb">Hear ${flat(p.b)}</button>` : '<button data-act="hear">Hear it</button><button data-act="slow">Slowly</button>'}</div>`}
+    ${R.mic ? '' : `<div class="row">${p ? `<button data-act="ha">Hear ${IS_TH ? p.a.hz : flat(p.a)}</button><button data-act="hb">Hear ${IS_TH ? p.b.hz : flat(p.b)}</button>` : '<button data-act="hear">Hear it</button><button data-act="slow">Slowly</button>'}</div>`}
     ${url ? '<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>' : ''}
     ${!canRecord ? '' : R.mic === 'on' ? '<button class="say rec" data-act="stop">Recording. Tap when done</button>' : R.mic ? '<button class="say" disabled>Waiting for the microphone</button>' : `<button class="say" data-act="rec">${url ? 'Say it again' : 'Now say it'}</button>`}</section>
     ${R.msg ? `<p class="note">${R.msg}</p>` : ''}<button class="main" data-act="next">${R.n + 1 < ROUND ? 'Next' : 'See results'}</button>`;
@@ -654,23 +1271,37 @@ function draw() {
     else answer(same(R.picks, w.t) || (!!w.b && same(R.picks, w.b)), R.picks.slice());
   });
 }
+
 function finish() {
   const { right, missed, mode, focus } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
+  const mapBtn = IS_EL
+    ? (mode === 'stress' || mode === 'digraphs' ? '<button data-act="map">Weak Spots Map</button>' : '')
+    : (mode === 'tonepairs' ? '<button data-act="map">Tone pair map</button>' : '');
+  const mapFocus = IS_EL && focus ? `${mode === 'stress' ? 'st' : 'dg'}:${focus}` : focus;
   $app.innerHTML = `<header class="result">${seal}<h1>${right} of ${ROUND}</h1></header><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
-  ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${flat(w)}<small>${w.en}</small></span><span>${w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
-  <button class="main" data-act="again">Another round</button>${mode === 'tonepairs' ? '<button data-act="map">Tone pair map</button>' : ''}<button data-act="home">Finish</button>`;
-  const list = [...new Set(missed)]; on('w', b => say(list[+b.dataset.i].hz)); on('again', () => begin(mode, focus)); on('home', () => { hush(); home(); }); on('map', () => map(focus)); scrollTo(0, 0);
+  ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${IS_EL ? w.hz : flat(w)}<small>${w.en}</small></span><span>${IS_EL ? `${ord(w.stress)} syl` : w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
+  <button class="main" data-act="again">Another round</button>${mapBtn}<button data-act="home">Finish</button>`;
+  const list = [...new Set(missed)]; on('w', b => say(list[+b.dataset.i].hz)); on('again', () => begin(mode, focus)); on('home', () => { hush(); home(); }); on('map', () => map(mapFocus)); scrollTo(0, 0);
 }
+
 function report() {
   const d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const cells = CELLS.filter(c => S.cells[c]).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b])).slice(0, 5);
-  return `### ${iso}: Tone Trainer\n- Rounds: ${S.rounds}\n${Object.entries(MODES).map(([m, [n]]) => `- ${n}: ${pct(S.modes[m])}`).join('\n')}\n- By tone: ${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `${NAME[n]} ${pct(S.tones[n])}`).join('; ') || 'none yet'}\n- Weakest tone pairs: ${cells.map(c => `${c.replace('-', '+')} ${pct(S.cells[c])}`).join('; ') || 'none yet'}\n- Sandhi: ${Object.keys(RULES).filter(k => S.sandhi[k]).map(k => `${RULES[k][0]} ${pct(S.sandhi[k])}`).join('; ') || 'none yet'}\n- Mixed up most: ${[...heavy().map(p => `${flat(p.pair.a)}/${flat(p.pair.b)}`), ...worstMix().map(([t, n]) => `${t} x${n}`)].join('; ') || 'none'}\n- Listening scores only. Speaking is not scored.`;
+  if (IS_EL) {
+    const st = Object.entries(PACK.STRESS_BUCKETS).filter(([k]) => S.stress[k]).map(([k, b]) => `${b.label} ${pct(S.stress[k])}`).join('; ') || 'none yet';
+    const dg = Object.entries(PACK.DIGRAPH_GROUPS).filter(([k]) => S.digraphs[k]).map(([k, g]) => `${g.label} ${pct(S.digraphs[k])}`).join('; ') || 'none yet';
+    return `### ${iso}: ${PACK.reportHeading}\n- Rounds: ${S.rounds}\n${Object.entries(MODES).map(([m, [n]]) => `- ${n}: ${pct(S.modes[m])}`).join('\n')}\n- Stress positions: ${st}\n- Digraphs: ${dg}\n- Mixed up most: ${heavy().map(p => `${p.pair.a.hz}/${p.pair.b.hz}`).join('; ') || 'none'}\n- Listening scores only. Speaking is not scored.`;
+  }
+  const cells = ACTIVE_CELLS.filter(c => S.cells[c]).sort((a, b) => rate_(S.cells[a]) - rate_(S.cells[b])).slice(0, 5);
+  const toneKeys = IS_TH ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, 0];
+  return `### ${iso}: ${IS_TH ? PACK.reportHeading : 'Tone Trainer'}\n- Rounds: ${S.rounds}\n${Object.entries(MODES).map(([m, [n]]) => `- ${n}: ${pct(S.modes[m])}`).join('\n')}\n- By tone: ${toneKeys.filter(n => S.tones[n]).map(n => `${NAME[n]} ${pct(S.tones[n])}`).join('; ') || 'none yet'}\n- Weakest tone pairs: ${cells.map(c => `${c.replace('-', '+')} ${pct(S.cells[c])}`).join('; ') || 'none yet'}\n- ${IS_TH ? PACK.sandhiLabel : 'Sandhi'}: ${Object.keys(ACTIVE_RULES).filter(k => S.sandhi[k]).map(k => `${ACTIVE_RULES[k][0]} ${pct(S.sandhi[k])}`).join('; ') || 'none yet'}\n- Mixed up most: ${[...heavy().map(p => `${flat(p.pair.a)}/${flat(p.pair.b)}`), ...worstMix().map(([t, n]) => `${t} x${n}`)].join('; ') || 'none'}\n- Listening scores only. Speaking is not scored.`;
 }
+
 async function copy() {
   const box = document.getElementById('copied'), text = report();
   try { await navigator.clipboard.writeText(text); box.innerHTML = '<p class="note" role="status">Copied. Paste it into your study notes.</p>'; }
   catch (e) { box.innerHTML = '<p class="note">Copying was blocked. Select the text below instead.</p><textarea rows="7" readonly></textarea>'; const a = box.querySelector('textarea'); a.value = text; a.focus(); a.select(); }
 }
+
 home();
 }
 </script>

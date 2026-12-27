@@ -1,0 +1,482 @@
+{
+ "lang": "el-GR",
+ "voices": [
+  "el-GR-AthinaNeural",
+  "el-GR-NestorasNeural"
+ ],
+ "rates": [
+  "+0%",
+  "-25%"
+ ],
+ "order": "normal female, normal male, slow female, slow male",
+ "clips": {
+  "Αθήνα": [
+   "el/4398000c008b.mp3",
+   "el/ba088f267f47.mp3",
+   "el/716800c24083.mp3",
+   "el/7a3ffc9c7d26.mp3"
+  ],
+  "Ελλάδα": [
+   "el/fca0701da00d.mp3",
+   "el/79d4557b5a10.mp3",
+   "el/f9e0789a6d89.mp3",
+   "el/99e01659972c.mp3"
+  ],
+  "άνθρωπος": [
+   "el/17ef58e4c120.mp3",
+   "el/38ce56182a37.mp3",
+   "el/a6c730ac8822.mp3",
+   "el/c8aaa915c2d0.mp3"
+  ],
+  "αγγλικά": [
+   "el/44f7582c3b68.mp3",
+   "el/124d435ae8e5.mp3",
+   "el/488caa48f5cd.mp3",
+   "el/e648128c3a28.mp3"
+  ],
+  "αδελφός": [
+   "el/978db8e46084.mp3",
+   "el/b91983442cfa.mp3",
+   "el/76174d26dd6c.mp3",
+   "el/eae1ee5b0549.mp3"
+  ],
+  "αύριο": [
+   "el/71f33b042c62.mp3",
+   "el/59476167c993.mp3",
+   "el/69a7f88cb072.mp3",
+   "el/54a3e210df1b.mp3"
+  ],
+  "γέρος": [
+   "el/41652598ec3f.mp3",
+   "el/b67e63d5e3c2.mp3",
+   "el/55c2ef78fd19.mp3",
+   "el/f7b4cd690c4b.mp3"
+  ],
+  "γέφυρα": [
+   "el/c09d3ee44dd8.mp3",
+   "el/aee522b90c82.mp3",
+   "el/eea67654687f.mp3",
+   "el/812a241ce632.mp3"
+  ],
+  "γερός": [
+   "el/f69b95b0eb14.mp3",
+   "el/29f1743b9576.mp3",
+   "el/e9c7a911f27b.mp3",
+   "el/ec970028494e.mp3"
+  ],
+  "γεφύρι": [
+   "el/11d1cd3b3112.mp3",
+   "el/05c1ed52cedf.mp3",
+   "el/7430402dbf7c.mp3",
+   "el/e4bf1356c1aa.mp3"
+  ],
+  "γκρίζος": [
+   "el/49943e51c7cf.mp3",
+   "el/8fa9c810f79d.mp3",
+   "el/31e32972225b.mp3",
+   "el/6856e1b605b4.mp3"
+  ],
+  "δρόμος": [
+   "el/de5cd04f9380.mp3",
+   "el/0d9d0a277f38.mp3",
+   "el/27265873c426.mp3",
+   "el/dfbabf3ee476.mp3"
+  ],
+  "δυνατός": [
+   "el/54b2dbb4c69c.mp3",
+   "el/87a79fc7178f.mp3",
+   "el/ecfcc49324ae.mp3",
+   "el/67aa873270ab.mp3"
+  ],
+  "δώρο": [
+   "el/2e376051d0b9.mp3",
+   "el/668e50eaf036.mp3",
+   "el/9116c538a3f4.mp3",
+   "el/ee6172592077.mp3"
+  ],
+  "είμαι": [
+   "el/3b3effb3be8b.mp3",
+   "el/809d72f76788.mp3",
+   "el/165f2db4f699.mp3",
+   "el/a2abb8005c27.mp3"
+  ],
+  "ευχαριστώ": [
+   "el/16cffd8cb22a.mp3",
+   "el/d7a47374dfcb.mp3",
+   "el/847b0674c2e4.mp3",
+   "el/fb913bf1a556.mp3"
+  ],
+  "ζέστη": [
+   "el/7d9593675508.mp3",
+   "el/3b11d5c2550f.mp3",
+   "el/6be1781c2fff.mp3",
+   "el/bed365561185.mp3"
+  ],
+  "ζεστή": [
+   "el/947ea637930a.mp3",
+   "el/7a2ea80331f9.mp3",
+   "el/9c832a2cf7a9.mp3",
+   "el/81b59f13461a.mp3"
+  ],
+  "θάλασσα": [
+   "el/ca338ea6e1a6.mp3",
+   "el/a929e07c1ada.mp3",
+   "el/d6a068f6dd98.mp3",
+   "el/51a77ba7a14d.mp3"
+  ],
+  "θέαμα": [
+   "el/eda6c449f66c.mp3",
+   "el/1edb5651706c.mp3",
+   "el/ff5458b02290.mp3",
+   "el/4760ba5a1f29.mp3"
+  ],
+  "θέλω": [
+   "el/798171591fa1.mp3",
+   "el/f1e93de50e0e.mp3",
+   "el/71ffd8692158.mp3",
+   "el/22f4b19b99e1.mp3"
+  ],
+  "θέμα": [
+   "el/cd75b4799a50.mp3",
+   "el/9c27974df666.mp3",
+   "el/f725a573b89b.mp3",
+   "el/f859653a1b79.mp3"
+  ],
+  "κάλπες": [
+   "el/593919293787.mp3",
+   "el/85e75d3e8066.mp3",
+   "el/e01958eb9602.mp3",
+   "el/bc56c122e249.mp3"
+  ],
+  "κάνω": [
+   "el/7aedf34f1739.mp3",
+   "el/49f15d98156b.mp3",
+   "el/f5c9e8a4b7f8.mp3",
+   "el/b73124b21553.mp3"
+  ],
+  "καθαρός": [
+   "el/c043c08cac53.mp3",
+   "el/1e327ffe936b.mp3",
+   "el/a51424225a41.mp3",
+   "el/ee69f01ab0ca.mp3"
+  ],
+  "καιρός": [
+   "el/b005cc019cda.mp3",
+   "el/1fe963d0d6be.mp3",
+   "el/7c8d1c5a05aa.mp3",
+   "el/3f6d3c20aaa6.mp3"
+  ],
+  "καλές": [
+   "el/f7f5625844c1.mp3",
+   "el/a22b4ab891a7.mp3",
+   "el/10005f2cc38f.mp3",
+   "el/4bbc8f926b49.mp3"
+  ],
+  "καλημέρα": [
+   "el/8e4c9d3baf08.mp3",
+   "el/f7281e6f4acd.mp3",
+   "el/e3de9711050c.mp3",
+   "el/23091dabe7d8.mp3"
+  ],
+  "κανό": [
+   "el/bb87bff3d355.mp3",
+   "el/0a7e74a45761.mp3",
+   "el/4201af42b582.mp3",
+   "el/76440ae05d2c.mp3"
+  ],
+  "καφές": [
+   "el/f345977c86e8.mp3",
+   "el/9dedc9b8e020.mp3",
+   "el/5546d44fd56d.mp3",
+   "el/6864218272cf.mp3"
+  ],
+  "κρασί": [
+   "el/b66f9dc0c336.mp3",
+   "el/8c963969f8d2.mp3",
+   "el/27f710bf2e33.mp3",
+   "el/4fb5bfe5aa7b.mp3"
+  ],
+  "κυρίως": [
+   "el/f8315135ce5b.mp3",
+   "el/d6d64384f1af.mp3",
+   "el/a91ed441b672.mp3",
+   "el/0e39242a0b47.mp3"
+  ],
+  "κύριος": [
+   "el/639bd51da39b.mp3",
+   "el/51cdcfd60fd7.mp3",
+   "el/7bf0176dcea6.mp3",
+   "el/bbf0fc0e4f53.mp3"
+  ],
+  "μάθημα": [
+   "el/506c62e2b2a3.mp3",
+   "el/bd77461d86f4.mp3",
+   "el/293f7ae44b32.mp3",
+   "el/ec2cdcc409d3.mp3"
+  ],
+  "μάτια": [
+   "el/7a32f5b2c148.mp3",
+   "el/63d7cdaf6bce.mp3",
+   "el/b5a0527d4461.mp3",
+   "el/eacc09b9d845.mp3"
+  ],
+  "μήλο": [
+   "el/a8c5eeb9691b.mp3",
+   "el/8b9ea80d21c8.mp3",
+   "el/a31dfa9fd11e.mp3",
+   "el/4ac522fbf16c.mp3"
+  ],
+  "ματιά": [
+   "el/2ce745f3bbd8.mp3",
+   "el/727e518c67a0.mp3",
+   "el/deb27ca68d1f.mp3",
+   "el/288555048ae7.mp3"
+  ],
+  "μητέρα": [
+   "el/c77e0bbbf50b.mp3",
+   "el/ed0c1054c648.mp3",
+   "el/acb9d068a1aa.mp3",
+   "el/4016748d26a7.mp3"
+  ],
+  "μιλώ": [
+   "el/77150e666f55.mp3",
+   "el/300f73611c8a.mp3",
+   "el/ebe819548340.mp3",
+   "el/f28a0a5fd7de.mp3"
+  ],
+  "μονό": [
+   "el/1a6e5e9e775c.mp3",
+   "el/8e8c46e0584a.mp3",
+   "el/14102f197f10.mp3",
+   "el/c9de80b47192.mp3"
+  ],
+  "μουσική": [
+   "el/f93172142f9e.mp3",
+   "el/1e9793fe5add.mp3",
+   "el/e23a9c60b991.mp3",
+   "el/eea406cd2bce.mp3"
+  ],
+  "μπαμπάς": [
+   "el/0d3e02753b65.mp3",
+   "el/4aff3dd205e8.mp3",
+   "el/aa9bba58f7b1.mp3",
+   "el/9b3d381a7219.mp3"
+  ],
+  "μπύρα": [
+   "el/6123346e2f8e.mp3",
+   "el/f981477859aa.mp3",
+   "el/0dd3bf01ef29.mp3",
+   "el/88f0ce0dcee9.mp3"
+  ],
+  "μόνο": [
+   "el/6d1988950e8a.mp3",
+   "el/e5f51562eb1d.mp3",
+   "el/0e6b144f7dee.mp3",
+   "el/b7e896983e65.mp3"
+  ],
+  "νερό": [
+   "el/993764d84f57.mp3",
+   "el/1f02dd8bf3ef.mp3",
+   "el/f27f7062c2b4.mp3",
+   "el/fc0d02971285.mp3"
+  ],
+  "νησί": [
+   "el/7ee99332c300.mp3",
+   "el/f0debde96414.mp3",
+   "el/c0dc933459ef.mp3",
+   "el/f17508a21044.mp3"
+  ],
+  "νομός": [
+   "el/e2dfc7df6763.mp3",
+   "el/a109224737bb.mp3",
+   "el/cf90abf86428.mp3",
+   "el/4a739ab2363f.mp3"
+  ],
+  "ντομάτα": [
+   "el/801c5ba3c5ed.mp3",
+   "el/a95c421d5d1c.mp3",
+   "el/5515038a1496.mp3",
+   "el/aa68a87e77d8.mp3"
+  ],
+  "ντουλάπα": [
+   "el/a9af6be97b33.mp3",
+   "el/d94ce5ae1c93.mp3",
+   "el/587b5095cabb.mp3",
+   "el/0ca02a689f82.mp3"
+  ],
+  "νόμος": [
+   "el/4d4989348562.mp3",
+   "el/36a3d2d3d4fb.mp3",
+   "el/b57fdc7e51db.mp3",
+   "el/8a3bff050a45.mp3"
+  ],
+  "ξέρω": [
+   "el/7384dbaebb81.mp3",
+   "el/c553133d10ff.mp3",
+   "el/b5c99e0284df.mp3",
+   "el/e1a3e82b55b0.mp3"
+  ],
+  "ξενοδοχείο": [
+   "el/0b911ec142ad.mp3",
+   "el/b2d703f86e64.mp3",
+   "el/f140e9edfe44.mp3",
+   "el/6719be03c2fd.mp3"
+  ],
+  "οικογένεια": [
+   "el/d4b18167cf45.mp3",
+   "el/9c4630f91f53.mp3",
+   "el/7d677ce33453.mp3",
+   "el/b890595c2d4d.mp3"
+  ],
+  "ουρανός": [
+   "el/71b201f7cf6f.mp3",
+   "el/bb200acd325c.mp3",
+   "el/4df50ca51325.mp3",
+   "el/0f8ae37fff58.mp3"
+  ],
+  "πάρα": [
+   "el/21db4afa9263.mp3",
+   "el/7722d47927b0.mp3",
+   "el/b439c33396d1.mp3",
+   "el/0c80090d4c9e.mp3"
+  ],
+  "πίνω": [
+   "el/a145269a2ac2.mp3",
+   "el/34fac6c144d7.mp3",
+   "el/a9b6a426e461.mp3",
+   "el/96d9f43ba73d.mp3"
+  ],
+  "παιδί": [
+   "el/9439b5ee145b.mp3",
+   "el/4e1f2e541059.mp3",
+   "el/641a8570a92b.mp3",
+   "el/3649f567af36.mp3"
+  ],
+  "παρά": [
+   "el/459c6781c98a.mp3",
+   "el/b3ce237b6153.mp3",
+   "el/574455f88e9f.mp3",
+   "el/90d5ef918a18.mp3"
+  ],
+  "πατέρας": [
+   "el/c2064137c562.mp3",
+   "el/001272a4f1d3.mp3",
+   "el/84f6a95bc1e4.mp3",
+   "el/aa00621c14a6.mp3"
+  ],
+  "πεινώ": [
+   "el/de6f8b44102d.mp3",
+   "el/243a90b940f8.mp3",
+   "el/becd92c932a5.mp3",
+   "el/0c673f149cca.mp3"
+  ],
+  "πολύ": [
+   "el/2a850802d40d.mp3",
+   "el/84ee98e8fed9.mp3",
+   "el/b3c780055ae3.mp3",
+   "el/9229ede54920.mp3"
+  ],
+  "ποτέ": [
+   "el/388276174546.mp3",
+   "el/d94b035d91d4.mp3",
+   "el/622afd28227d.mp3",
+   "el/9e7bed9698cd.mp3"
+  ],
+  "πόλη": [
+   "el/c76b51b5dd34.mp3",
+   "el/4c1645cb5f7b.mp3",
+   "el/71a2008162e2.mp3",
+   "el/fd564487151e.mp3"
+  ],
+  "πότε": [
+   "el/8dff09fe97a1.mp3",
+   "el/8cd3b67c9f9b.mp3",
+   "el/e80e13626886.mp3",
+   "el/c618e117d4a0.mp3"
+  ],
+  "σήμερα": [
+   "el/617b4c5a0fb5.mp3",
+   "el/ed4028e3595f.mp3",
+   "el/4d6b0646fe99.mp3",
+   "el/7b51f15a31b4.mp3"
+  ],
+  "σπίτι": [
+   "el/371e0370a78c.mp3",
+   "el/214be2d64a7d.mp3",
+   "el/db9bc90eca6e.mp3",
+   "el/c66d0ba17f94.mp3"
+  ],
+  "ταβέρνα": [
+   "el/76bf3562f3c4.mp3",
+   "el/b3f8951c43ff.mp3",
+   "el/527cc18cc72f.mp3",
+   "el/d1d95f554ac8.mp3"
+  ],
+  "φίλος": [
+   "el/826a7f117b23.mp3",
+   "el/8dbe13613dd8.mp3",
+   "el/c6570765e7e2.mp3",
+   "el/47a46c4e5433.mp3"
+  ],
+  "φύλλο": [
+   "el/8988f941733b.mp3",
+   "el/20f881b70d4e.mp3",
+   "el/8df64fda6f46.mp3",
+   "el/c5d0e9d445bb.mp3"
+  ],
+  "χέρι": [
+   "el/592340b0286e.mp3",
+   "el/19fb48c8012a.mp3",
+   "el/40ae055a8ab6.mp3",
+   "el/30de0a614edf.mp3"
+  ],
+  "χορός": [
+   "el/d8a816ea1ad8.mp3",
+   "el/211328f61046.mp3",
+   "el/872c5f85987f.mp3",
+   "el/313fda94acbb.mp3"
+  ],
+  "χρόνος": [
+   "el/b5077faa8496.mp3",
+   "el/6a4914df408f.mp3",
+   "el/46132ab52444.mp3",
+   "el/aee16460b5cc.mp3"
+  ],
+  "χώρος": [
+   "el/7ba15b269432.mp3",
+   "el/34028b73c573.mp3",
+   "el/1d6ff6d3c9be.mp3",
+   "el/3c8d5e3bc8a5.mp3"
+  ],
+  "ψάρι": [
+   "el/25cd12e7bc82.mp3",
+   "el/c27317097dbb.mp3",
+   "el/ba81ec6ac728.mp3",
+   "el/2f004ab43435.mp3"
+  ],
+  "ψωμί": [
+   "el/a54138fceab5.mp3",
+   "el/62aa0889945b.mp3",
+   "el/96b1ef0aa06d.mp3",
+   "el/77db8e84e4bf.mp3"
+  ],
+  "όνομα": [
+   "el/394c9a4b70d6.mp3",
+   "el/9395cf00f805.mp3",
+   "el/5cf40ed0377f.mp3",
+   "el/8e9cae1da82a.mp3"
+  ],
+  "όρια": [
+   "el/af0fc2a372cd.mp3",
+   "el/7210499084fe.mp3",
+   "el/caefe582ece6.mp3",
+   "el/564a5ea8ca7d.mp3"
+  ],
+  "ώρα": [
+   "el/837159acf4b4.mp3",
+   "el/f060da4df084.mp3",
+   "el/fa07d0537809.mp3",
+   "el/3b0f97535868.mp3"
+  ]
+ }
+}
