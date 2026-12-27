@@ -37,10 +37,14 @@ function pickVoice() {
 pickVoice();
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); };
 setTimeout(() => { if (!voicesKnown) { voicesKnown = true; if (!R && !$app.querySelector('.grid,[data-act=again]')) home(); } }, 2500);
-function hush() { talk++; Clips.stop(); try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = player.onerror = null; player.pause(); player = null; } }
+function hush() { talk++; listening(false); Clips.stop(); try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = player.onerror = null; player.pause(); player = null; } }
 function speak(text, rate) {
   if (!('speechSynthesis' in window)) return; if (!voice) pickVoice();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate; speechSynthesis.speak(u);
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate;
+  const mine = talk;
+  u.onstart = u.onresume = () => { if (mine === talk) listening(true); };
+  u.onend = u.onerror = u.onpause = () => { if (mine === talk) listening(false); };
+  speechSynthesis.speak(u);
 }
 // Recorded neural voices first (female and male take turns by question), then the device voice.
 const VOICES = { mix: 'female and male', f: 'female', m: 'male' };
@@ -95,7 +99,7 @@ function target(t) {
   const gap = .06, wd = (1 - gap * (t.length - 1)) / t.length;
   return t.map((n, i) => one(n, i === t.length - 1, t[i - 1]).map(([x, y]) => [i * (wd + gap) + x * wd, y]));
 }
-const X = x => 14 + x * 292, Y = l => 136 - (l - 1) * 29;
+const X = x => 32 + x * 274, Y = l => 136 - (l - 1) * 29;
 const path = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
 function yourLine(word, line) {
   const segs = target(word.t), end = segs[segs.length - 1].slice(-1)[0][0];
@@ -105,9 +109,31 @@ function yourLine(word, line) {
   return line.map(p => [p.x * end, Math.max(.75, Math.min(5.25, p.st / 2.6 + shift))]);
 }
 function chart(word, line) {
-  let you = ''; if (line) { const pts = yourLine(word, line); const gap = 3.5 * pts.slice(1).map((q, i) => q[0] - pts[i][0]).sort((a, b) => a - b)[(pts.length - 1) >> 1]; let seg = [pts[0]]; const segs = [seg]; for (let i = 1; i < pts.length; i++) { if (pts[i][0] - pts[i - 1][0] > gap) segs.push(seg = []); seg.push(pts[i]); } you = segs.map(s => `<path d="${path(s)}" fill="none" stroke="#c4204f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join(''); }
-  return `<svg class="chart" viewBox="0 0 320 152" role="img" aria-label="Target: ${word.t.map(n => NAME[n]).join(', then ')}${line ? '. Your line is drawn on top.' : ''}">${[1, 2, 3, 4, 5].map(l => `<path d="M8 ${Y(l)}H312" stroke="#e3e7f2"/>`).join('')}
-  ${target(word.t).map(s => `<path d="${path(s)}" fill="none" stroke="#a9c8f5" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}${you}</svg>`;
+  let you = '';
+  if (line) {
+    const pts = yourLine(word, line);
+    const gap = 3.5 * pts.slice(1).map((q, i) => q[0] - pts[i][0]).sort((a, b) => a - b)[(pts.length - 1) >> 1];
+    let seg = [pts[0]];
+    const segs = [seg];
+    for (let i = 1; i < pts.length; i++) {
+      if (pts[i][0] - pts[i - 1][0] > gap) segs.push(seg = []);
+      seg.push(pts[i]);
+    }
+    const d = segs.map(path).join('');
+    you = `<path d="${d}" stroke="#fffdf7" stroke-width="7"/><path class="trace" d="${d}" stroke="#c4204f" stroke-width="4"/>`;
+  }
+  const levels = [5, 4, 3, 2, 1].map(l => `<g transform="translate(0 ${Y(l)})">
+    <text x="7" y="4" text-anchor="middle" fill="#676555" font-size="11">${l}</text>
+    <path d="M16 0h6" stroke="#95876e"/><path d="M22 0H316" stroke="#dfd5bd"/></g>`).join('');
+  return `<div><svg class="chart" viewBox="0 0 320 152" role="img" aria-label="Target: ${word.t.map(n => NAME[n]).join(', then ')}${line ? '. Your line is drawn on top.' : ''}">
+    <defs><pattern id="paper" width="14" height="14.5" y="5.5" patternUnits="userSpaceOnUse"><path d="M0 14.5V0H14" fill="none" stroke="#eee6d2" stroke-width="1.5"/></pattern></defs>
+    <rect x="22" y="5.5" width="294" height="145" rx="6" fill="url(#paper)" stroke="#d4c9ad"/>
+    ${levels}
+    ${word.t.length === 2 ? `<path d="M${X(.5)} 8V148" stroke="#887d67" stroke-dasharray="3 4"/>` : ''}
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      ${target(word.t).map(s => `<path d="${path(s)}" stroke="var(--sky)" stroke-width="15"/>`).join('')}${you}
+    </g></svg>
+    <div class="legend"><span>Target</span>${line ? '<span class="learner">Your voice</span>' : ''}</div></div>`;
 }
 const icon = n => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="${['M20 18h4', 'M6 7h32', 'M7 24L37 7', 'M6 16L15 26H26L38 15', 'M8 6L36 27'][n]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const DID = { level: 'stayed level', rise: 'went up', fall: 'went down', scoop: 'dipped, then went up' };
@@ -119,6 +145,39 @@ function verdict(word, line) {
   if (t === 3 && sh === 'fall') return 'Yours went down. That suits a short low tone. Start low, so it doesn’t sound like tone 4.';
   return f === 'yes' ? `Yours ${DID[sh]}. That is the right shape.` : `Yours ${DID[sh]}. This one should ${WANT[t]}.`;
 }
+
+/* ---------- instrument artwork ---------- */
+const drawing = (size, content) => `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`;
+const modeArt = {
+  pairs: '<g transform="rotate(-12 18 23)"><rect x="6" y="8" width="23" height="29" rx="4"/><path d="M12 21v4m4-8v12m4-10v8"/></g><g transform="rotate(10 30 26)"><rect x="19" y="12" width="23" height="29" rx="4" fill="var(--face)"/><path d="M25 25v4m5-10v15m5-12v9"/></g>',
+  one: '<rect x="4" y="11" width="40" height="26" rx="13"/><path d="M12 23v2m6-5v8m6-12v16m6-13v10m6-7v4"/>',
+  two: '<rect x="3" y="10" width="17" height="28" rx="8.5"/><rect x="28" y="10" width="17" height="28" rx="8.5"/><path d="M20 24h8M9 21v6m5-9v12m20-9v6m5-9v12"/>',
+  tonepairs: '<rect x="3" y="10" width="19" height="28" rx="4"/><rect x="26" y="10" width="19" height="28" rx="4"/><path d="M8 28l9-8m14-1 9 10" stroke-width="3"/>',
+  sandhi: '<path d="M4 12l5 10h6l6-12m5 28 16-12" stroke-width="3"/><path d="M29 12h10v7m-5-5 5 5 5-5M18 36H8v-7"/>',
+  map: Array.from({length:20}, (_, i) => `<rect x="${6+i%5*8}" y="${10+Math.floor(i/5)*8}" width="4" height="4" rx="1" stroke-width="1.7"/>`).join('')
+};
+const dial = `<div class="dial" aria-hidden="true">${drawing(240, `
+  <g transform="translate(120 120)" stroke-width="1">
+    <circle r="115" stroke="#d2b370"/>
+    <circle r="110" stroke="#ac8949" stroke-width="4" stroke-dasharray="1 4.76" stroke-linecap="butt"/>
+    <path d="M-120 0h15m210 0h15M0-120v15M0 105v15" stroke-width="2"/>
+  </g>
+  <g class="rings" stroke-width="1.4">
+    <circle cx="120" cy="120" r="101" stroke="#d2b370"/>
+    <circle cx="120" cy="120" r="92" stroke="#b2b7c3"/>
+    <circle cx="120" cy="120" r="83" stroke="#d7d9de"/>
+  </g>`)}</div>`;
+const seal = `<div class="seal">${drawing(80, `
+  <circle cx="40" cy="40" r="38" fill="var(--face)"/>
+  <circle cx="40" cy="40" r="33" stroke-width="3" stroke-dasharray="1 4.18"/>
+  <path d="M18 45v-7a22 22 0 0 1 44 0v7M23 30q17-22 34 0" stroke-width="3"/>
+  <rect x="16" y="39" width="10" height="18" rx="4" fill="var(--sun)"/>
+  <rect x="54" y="39" width="10" height="18" rx="4" fill="var(--sun)"/>
+  <path d="M32 46l6 7 11-16" stroke-width="5"/>`)}</div>`;
+const replay = `<div class="row replay">
+  <button data-act="hear">${drawing(24, '<path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/>')}Hear it again</button>
+  <button data-act="slow">${drawing(24, '<path d="M3 18a10 10 0 1 1 18 0M12 6v2M5 10l2 1m12-1-2 1m-5 5-4-3"/><circle cx="12" cy="16" r="1"/>')}Slowly</button>
+</div>`;
 
 /* ---------- screens ---------- */
 let R = null;
@@ -132,12 +191,12 @@ const heavy = () => POOL.pairs.filter(p => (S.weight[p.id] || 0) > p.start).sort
 function home() {
   R = null; const mix = worstMix(), hv = heavy(), played = Object.keys(S.modes).length, wc = weakCells();
   const rules = Object.keys(RULES).filter(k => S.sandhi[k]);
-  $app.innerHTML = `<h1>Tone Trainer</h1><p>Hear it, pick the tone, then say it and see the shape of your voice.</p>
+  $app.innerHTML = `<header class="intro"><div><h1>Tone Trainer</h1><p>Hear it, pick the tone, then say it and see the shape of your voice.</p></div></header>
   ${voicesKnown && !voice && !Clips.any ? '<p class="note">No Mandarin voice found, so words may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
-  ${Object.entries(MODES).map(([m, [n, d]]) => `<button class="mode" data-act="go" data-mode="${m}"><span>${n}<small>${d}</small></span><span>${pct(S.modes[m])}</span></button>`).join('')}
-  <button class="mode" data-act="map"><span>Tone pair map<small>See which of the 20 pairs are weak, hear them, drill one.</small></span><span>${wc.length ? `${wc.length} weak` : 'Open'}</span></button>
-  <section class="card"><div class="mini" style="grid-template-columns:repeat(4,1fr);text-align:center">${[1, 2, 3, 4].map(n => `<span>${icon(n)}<br><b>${n}</b> ${NAME[n]}</span>`).join('')}</div></section>
-  ${played ? `<details class="card"><summary>My tones</summary><ul>${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${wc.slice(0, 4).map(c => `<li><span>Tone pair ${c.replace('-', '+').replace('0', 'light')}</span><span>${pct(S.cells[c])}</span></li>`).join('')}${rules.map(k => `<li><span>${RULES[k][0]}</span><span>${pct(S.sandhi[k])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>` : '<p>Recordings are never saved or sent anywhere.</p>'}
+  ${Object.entries(MODES).map(([m, [n, d]]) => `<button class="mode menu" data-act="go" data-mode="${m}">${drawing(48, modeArt[m])}<span>${n}</span><span class="status">${pct(S.modes[m])}</span><small>${d}</small></button>`).join('')}
+  <button class="mode menu" data-act="map">${drawing(48, modeArt.map)}<span>Tone pair map</span><span class="status">${wc.length ? `${wc.length} weak` : 'Open'}</span><small>See which of the 20 pairs are weak, hear them, drill one.</small></button>
+  <section class="card"><div class="mini key">${[1, 2, 3, 4].map(n => `<span>${icon(n)}<b>${n}</b> ${NAME[n]}</span>`).join('')}</div></section>
+  ${played ? `<details class="card"><summary>My tones</summary><ul>${[1, 2, 3, 4, 0].filter(n => S.tones[n]).map(n => `<li><span>${n ? `Tone ${n}, ` : ''}${NAME[n]}</span><span>${pct(S.tones[n])}</span></li>`).join('')}${wc.slice(0, 4).map(c => `<li><span>Tone pair ${c.replace('-', '+').replace('0', 'light')}</span><span>${pct(S.cells[c])}</span></li>`).join('')}${rules.map(k => `<li><span>${RULES[k][0]}</span><span>${pct(S.sandhi[k])}</span></li>`).join('')}${hv.map(p => `<li><span>${flat(p.pair.a)} and ${flat(p.pair.b)}</span><span>needs work</span></li>`).join('')}${mix.map(([t, n]) => `<li><span>${t}</span><span>${n}×</span></li>`).join('')}</ul></details><button data-act="copy">Copy my progress</button><div id="copied"></div>` : '<p class="privacy">Recordings are never saved or sent anywhere.</p>'}
   ${Clips.any ? `<button data-act="voice">Voice: ${VOICES[S.voice] || VOICES.mix}</button>` : ''}`;
   on('go', b => begin(b.dataset.mode)); on('copy', copy); on('map', () => map());
   on('voice', () => { S.voice = { mix: 'f', f: 'm', m: 'mix' }[S.voice] || 'mix'; save(); home(); say('你好'); });
@@ -192,14 +251,14 @@ function draw() {
   if (!R) return; const w = R.word, p = R.q.pair, sh = R.mode === 'sandhi';
   const top = `<div class="top"><button data-act="leave">Stop</button><div class="bar" role="progressbar" aria-label="Words finished" aria-valuemin="0" aria-valuemax="${ROUND}" aria-valuenow="${R.n}"><i style="width:${100 * R.n / ROUND}%"></i></div><span>${R.n + 1}/${ROUND}</span></div>`;
   if (!R.done) {
-    const syl = sylls(w.py).map(bare), hear = `<div class="row" style="width:100%"><button data-act="hear">Hear it again</button><button data-act="slow">Slowly</button></div>`;
+    const syl = sylls(w.py).map(bare);
     const head = p ? '<h2>Which word did you hear?</h2>'
       : sh ? `<div class="word">${w.hz}</div><div class="bare">${syl.map((s, i) => i === w.k ? `<u>${s}</u>` : s).join(' ')}</div><h2>Which tone does “${syl[w.k]}” have here?</h2>`
       : `<div class="bare">${syl.join('')}</div><h2>${w.t.length > 1 ? 'Which tones did you hear?' : 'Which tone did you hear?'}</h2>`;
     const pick = p ? `<div class="row pair">${['a', 'b'].map(k => `<button data-act="pair" data-k="${k}">${flat(p[k])}<small>${p[k].en}</small></button>`).join('')}</div>`
       : w.t.length === 1 || sh ? `<div class="tones">${[1, 2, 3, 4].map(n => `<button data-act="tone" data-i="${sh ? w.k : 0}" data-n="${n}">${icon(n)}<span>${n} ${NAME[n]}</span></button>`).join('')}</div>`
       : `<section class="card">${syl.map((s, i) => `<b>${s}</b><div class="mini" role="group" aria-label="Tone for ${s}"${i ? '' : ' style="grid-template-columns:repeat(4,1fr)"'}>${[1, 2, 3, 4, ...(i ? [0] : [])].map(n => `<button data-act="tone" data-i="${i}" data-n="${n}" aria-pressed="${R.picks[i] === n}">${icon(n)}${NAME[n]}</button>`).join('')}</div>`).join('')}</section>`;
-    $app.innerHTML = `${top}<section class="card grow">${head}${hear}</section>${pick}`;
+    $app.innerHTML = `${top}<section class="card stage">${dial}${head}${replay}</section>${pick}`;
   } else {
     const tones = w.t.map(n => n ? `${n} ${NAME[n]}` : 'light').join(', then ');
     const got = R.ok || p ? '' : sh ? ` You picked ${NAME[R.picks[w.k]]}.` : ` You picked ${R.picks.map(n => NAME[n]).join(', then ')}.`;
@@ -229,7 +288,7 @@ function draw() {
 }
 function finish() {
   const { right, missed, mode, focus } = R; cancelRec(); dropTake(); R = null; S.rounds++; save(); Shared.done('tone-trainer');
-  $app.innerHTML = `<h1>${right} of ${ROUND}</h1><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
+  $app.innerHTML = `<header class="result">${seal}<h1>${right} of ${ROUND}</h1></header><p>${missed.length ? 'Tap a word to hear it again. These come up more often next time.' : 'You heard every one.'}</p>
   ${missed.length ? `<section class="card">${[...new Set(missed)].map((w, i) => `<button class="mode" data-act="w" data-i="${i}"><span>${flat(w)}<small>${w.en}</small></span><span>${w.t.map(n => NAME[n]).join(', ')}</span></button>`).join('')}</section>` : ''}
   <button class="main" data-act="again">Another round</button>${mode === 'tonepairs' ? '<button data-act="map">Tone pair map</button>' : ''}<button data-act="home">Finish</button>`;
   const list = [...new Set(missed)]; on('w', b => say(list[+b.dataset.i].hz)); on('again', () => begin(mode, focus)); on('home', () => { hush(); home(); }); on('map', () => map(focus)); scrollTo(0, 0);
